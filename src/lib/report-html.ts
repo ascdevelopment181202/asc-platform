@@ -96,6 +96,15 @@ function funnel(f: ReportData["funnel"]): string {
     .join("");
 }
 
+/** Keep Claude's text inside its box: whole sentences up to a character budget. */
+function fit(t: string, max: number): string {
+  if (t.length <= max) return t;
+  const parts = t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
+  let out = "";
+  for (const p of parts) { if ((out + p).length > max) break; out += p; }
+  return out.trim() || t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+}
+
 export function renderReportHtml(d: ReportData): string {
   const w = d.stats.cur, p = d.stats.prev;
   const total = leadTotal(w), prevTotal = leadTotal(p);
@@ -169,8 +178,8 @@ table{width:100%;border-collapse:collapse;font-size:9pt}th{text-align:left;font-
     <div class="kpi"><div class="k">Google reviews</div><div class="v">${d.reviews.count ?? "–"}</div><div class="s">${d.reviews.rating ? `${d.reviews.rating} stars · ` : ""}${w.reviews} new this week</div></div>
     <div class="kpi"><div class="k">Website visitors</div><div class="v">${n(w.visits)}</div><div class="s">${delta(w.visits, p.visits) || "this week"}</div></div>
   </div>
-  ${dx ? `<div class="sec"><div class="sh"><span class="no">SUMMARY</span><h2>How the week went</h2></div><div class="sheet"><p style="margin:0 0 8px">${esc(dx.summary)}</p>
-  <div class="grid2"><div><b style="color:${C.good}">What went well</b><ul class="bul">${dx.wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div><b style="color:${C.poor}">What's holding it back</b><ul class="bul">${dx.issues.slice(0, 4).map((x) => `<li>${esc(x.title)}</li>`).join("")}</ul></div></div></div></div>` : ""}
+  ${dx ? `<div class="sec"><div class="sh"><span class="no">SUMMARY</span><h2>How the week went</h2></div><div class="sheet"><p style="margin:0 0 8px">${esc(fit(dx.summary, 380))}</p>
+  <div class="grid2"><div><b style="color:${C.good}">What went well</b><ul class="bul">${dx.wins.slice(0, 3).map((x) => `<li>${esc(fit(x, 110))}</li>`).join("")}</ul></div><div><b style="color:${C.poor}">What's holding it back</b><ul class="bul">${dx.issues.slice(0, 3).map((x) => `<li>${esc(fit(x.title, 70))}</li>`).join("")}</ul></div></div></div></div>` : ""}
   <div class="sec avoid"><div class="sh"><span class="no">01</span><h2>Leads</h2><span class="sub">Last 12 weeks, by source</span></div>
     <div class="sheet">${leadChart(d.weeks)}<div class="legend">${SRC.map((s) => `<span><i style="background:${s.color}"></i>${s.label}</span>`).join("")}</div></div>
   </div>
@@ -235,7 +244,7 @@ table{width:100%;border-collapse:collapse;font-size:9pt}th{text-align:left;font-
 
 <section class="page">
   ${dx ? `<div class="sec" style="margin-top:0"><div class="sh"><span class="no">07</span><h2>Diagnosis</h2><span class="sub">What's holding results back, and the fix</span></div>
-    <div class="sheet">${dx.issues.map((i) => `<div class="issue avoid" style="border-left-color:${C[impactTone(i.impact) as "good"]}"><h3>${esc(i.title)} <span class="pill ${impactTone(i.impact)}">${esc(i.impact)} impact</span></h3><p><b>Why:</b> ${esc(i.cause)}</p><p><b>Fix:</b> ${esc(i.fix)}</p></div>`).join("")}</div></div>
+    <div class="sheet">${dx.issues.slice(0, 4).map((i) => `<div class="issue avoid" style="border-left-color:${C[impactTone(i.impact) as "good"]}"><h3>${esc(i.title)} <span class="pill ${impactTone(i.impact)}">${esc(i.impact)} impact</span></h3><p><b>Why:</b> ${esc(fit(i.cause, 230))}</p><p><b>Fix:</b> ${esc(fit(i.fix, 200))}</p></div>`).join("")}</div></div>
   <div class="sec avoid"><div class="sh"><span class="no">08</span><h2>Next week</h2></div><div class="sheet"><ol class="bul">${dx.next.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div></div>` : ""}
   <div class="sec avoid"><div class="sh"><span class="no">${dx ? "09" : "07"}</span><h2>Work done this week</h2></div><div class="sheet">
     ${d.done.length ? `<ul class="bul">${d.done.slice(0, 12).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">Nothing logged automatically this week. We'll go through it on the Monday call.</p>`}

@@ -166,7 +166,7 @@ export async function gatherReport(c: Client, now = new Date(), opts: { refresh?
 
 /** A plain-English read of the numbers: what's working, what isn't, why, and what we do next. Cached for the week. */
 async function diagnose(clientId: string, d: ReportData, now: Date): Promise<Diagnosis | null> {
-  const key = `report-diagnosis:${clientId}:${mondayOf(now)}:${d.stats.cur.enquiries}-${d.stats.cur.reviews}-${d.ai.measured?.named ?? "x"}`;
+  const key = `report-diagnosis:v2:${clientId}:${mondayOf(now)}:${d.stats.cur.enquiries}-${d.stats.cur.reviews}-${d.ai.measured?.named ?? "x"}`;
   const cached = await kvGet<Diagnosis>(key).catch(() => null);
   if (cached) return cached;
   const facts = {
@@ -198,7 +198,7 @@ async function diagnose(clientId: string, d: ReportData, now: Date): Promise<Dia
         "Where data is missing or too new to judge (a site that only started tracking this week), say so plainly instead of guessing.",
         "UK English. No em dashes. No jargon without a short explanation. Short sentences.",
       ].join("\n"),
-      user: `Data: ${JSON.stringify(facts)}\n\nReturn {"verdict": "one short line, e.g. 'Strong week for leads, AI visibility held back by the site being unindexed'", "summary": "3 to 4 sentences on how the week went and why", "wins": ["2 to 4 things that went well, with numbers"], "issues": [{"title": "short", "cause": "why it's happening, from the data", "fix": "what ASC will do or what the owner should do", "impact": "high|medium|low"}], "next": ["3 to 5 specific actions for next week, most valuable first"]}`,
+      user: `Data: ${JSON.stringify(facts)}\n\nReturn {"verdict": "one short line, e.g. 'Strong week for leads, AI visibility held back by the site being unindexed'", "summary": "2 to 3 short sentences, under 60 words, on how the week went and why", "wins": ["2 to 3 things that went well, with numbers, under 15 words each"], "issues": [{"title": "short", "cause": "one or two sentences, from the data", "fix": "one sentence: what ASC will do or what the owner should do", "impact": "high|medium|low"}] (3 to 4 issues, most important first), "next": ["3 to 5 specific actions for next week, most valuable first"]}`,
     });
     if (out?.verdict) {
       await kvSet(key, out).catch(() => null);
