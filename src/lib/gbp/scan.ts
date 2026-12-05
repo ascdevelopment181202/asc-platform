@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "@/lib/supabase";
 import { claudeJson, MODELS } from "@/lib/seo/ai";
-import { getSettings, saveConfig, todayLondon } from "@/lib/seo/store";
+import { getSettings, kvGet, kvSet, saveConfig, todayLondon } from "@/lib/seo/store";
 import type { GridConfig, SeoConfig } from "@/lib/seo/types";
 import { businessInfo, dataBlocked, findBusiness, mapsSearch } from "./dataforseo";
 import { gridPoints, isClientListing, summariseGrid, tallyCompetitors, zoomFor, type PointResult } from "./grid";
@@ -77,8 +77,29 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
 
 export type ScanOutcome = { keyword: string; coverage: number; avgRank: number | null; error?: string };
 
+/** What the last scan did, shown on the client page so a failure is never silent. */
+export type ScanStatus = { at: string; state: "running" | "ok" | "failed"; message?: string };
+const statusKey = (clientId: string) => `gbp:status:${clientId}`;
+export const scanStatus = (clientId: string) => kvGet<ScanStatus>(statusKey(clientId));
+const setStatus = (clientId: string, state: ScanStatus["state"], message?: string) => kvSet(statusKey(clientId), { at: new Date().toISOString(), state, message } satisfies ScanStatus);
+
 /** Scans every active keyword across the grid, then snapshots the client and the competitors beating it. */
 export async function scanClient(clientId: string, opts: { onlyKeyword?: string } = {}): Promise<{ outcomes: ScanOutcome[]; note?: string }> {
+  await setStatus(clientId, "running");
+  try {
+    const r = await runScan(clientId, opts);
+    const failed = r.outcomes.filter((o) => o.error);
+    if (r.note) await setStatus(clientId, "failed", r.note);
+    else if (failed.length) await setStatus(clientId, failed.length === r.outcomes.length ? "failed" : "ok", `${failed.length} of ${r.outcomes.length} keywords failed: ${failed[0].error}`);
+    else await setStatus(clientId, "ok", `Scanned ${r.outcomes.length} keyword${r.outcomes.length === 1 ? "" : "s"}.`);
+    return r;
+  } catch (err) {
+    await setStatus(clientId, "failed", err instanceof Error ? err.message : String(err));
+    throw err;
+  }
+}
+
+async function runScan(clientId: string, opts: { onlyKeyword?: string }): Promise<{ outcomes: ScanOutcome[]; note?: string }> {
   const blocked = await dataBlocked();
   if (blocked) return { outcomes: [], note: blocked };
   const s = await getSettings(clientId);

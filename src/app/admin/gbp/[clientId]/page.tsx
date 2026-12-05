@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { seoEnv } from "@/lib/env";
 import { dataBlocked } from "@/lib/gbp/dataforseo";
 import { band, coverageChange, DEPTH, tallyCompetitors, zoomFor, type PointResult } from "@/lib/gbp/grid";
-import { DEFAULT_RADIUS_KM, DEFAULT_SIZE } from "@/lib/gbp/scan";
+import { DEFAULT_RADIUS_KM, DEFAULT_SIZE, scanStatus } from "@/lib/gbp/scan";
 import { clientGbp, type ScanRow } from "@/lib/gbp/view";
 import { btn, btnQuiet, input } from "../../ui";
 import { card, Msg, Spark, Stat } from "../../seo/ui";
@@ -46,7 +46,10 @@ export default async function ClientGoogleProfile({ params, searchParams }: { pa
   const sp = await searchParams;
   const v = await clientGbp(clientId);
   if (!v) notFound();
-  const blocked = await dataBlocked();
+  const [blocked, status] = await Promise.all([dataBlocked(), scanStatus(clientId)]);
+  // A "running" status older than 6 minutes means the scan died with its server: show it as failed.
+  // eslint-disable-next-line react-hooks/purity
+  const stale = status?.state === "running" && Date.now() - Date.parse(status.at) > 360_000;
   const base = `/admin/gbp/${clientId}`;
   const back = sp.k ? `${base}?k=${encodeURIComponent(sp.k)}` : base;
   const scan = v.latest.find((s) => s.keyword === sp.k) ?? v.latest[0];
@@ -85,6 +88,8 @@ export default async function ClientGoogleProfile({ params, searchParams }: { pa
         </div>
       </div>
       {blocked && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{blocked}</p>}
+      {status?.state === "running" && !stale && <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">A scan is running (started {new Date(status.at).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" })}). Refresh in a minute.</p>}
+      {(status?.state === "failed" || stale) && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">The last scan failed{status ? ` (${new Date(status.at).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })})` : ""}: {stale ? "it stopped part way through. Press Scan now to try again." : status?.message}</p>}
 
       <div className="grid gap-3 sm:grid-cols-5">
         <Stat label="Profile health" value={v.health ? `${v.health.score}/100` : "-"} tone={v.health ? (v.health.score >= 80 ? "good" : "bad") : undefined} sub={v.health ? `${v.health.checks.filter((c) => c.fix).length} fixes` : "After the first scan"} />
