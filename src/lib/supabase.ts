@@ -82,6 +82,7 @@ export type Client = {
   review_settings: Partial<import("./sms").ReviewSettings> | null; // timing of review texts; see reviewSettings()
   campaign_monthly_limit: number; // campaign texts included each month
   sms_budget_gbp: number | null; // email ASC when a month's texting passes this
+  owner_ping: "off" | "whatsapp" | "sms"; // every notification also goes to the owner's WhatsApp, or by text
 };
 
 /** What goes on a client's quotes and invoices, and how their customers pay. */

@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     const who = contact.name ?? displayPhone(from);
     after(() => emailOwner(client, `New message from ${who}`, [`${who} texted:`, `"${body.slice(0, 1000)}"`], { label: "Reply in your app", url: threadLink(client, contact.id) }).catch((e) => console.error("owner email failed", e)));
   }
-  if (client.owner_mobile && client.forward_replies && !pushSubs) {
+  if (client.owner_mobile && client.forward_replies && !pushSubs && (client.owner_ping ?? "off") === "off") { // with owner pings on, notifyClient has already reached their phone
     const who = contact.name ?? displayPhone(from);
     const link = threadLink(client, contact.id);
     const room = 160 - who.length - link.length - 6;

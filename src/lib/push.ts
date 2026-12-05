@@ -1,6 +1,7 @@
 import "server-only";
 import webpush from "web-push";
-import { db } from "./supabase";
+import { db, type Client } from "./supabase";
+import { pingOwner } from "./owner-ping";
 import { env } from "./env";
 
 type Vapid = { publicKey: string; privateKey: string };
@@ -25,10 +26,29 @@ export async function vapidPublicKey() {
   return (await vapid()).publicKey;
 }
 
-export type PushMessage = { title: string; body: string; url: string; tag?: string };
+/** ping: false keeps a low-priority nudge off the owner's WhatsApp or texts (app notification only). */
+export type PushMessage = { title: string; body: string; url: string; tag?: string; ping?: boolean };
 
-/** Sends a notification to every phone that switched them on for this client. Never throws. */
+/**
+ * Sends a notification to every phone that switched them on for this client, and, for clients with
+ * owner pings on, the same message to the owner's WhatsApp (or by text). Never throws.
+ */
 export async function notifyClient(clientId: string, msg: PushMessage) {
+  await Promise.all([pushToPhones(clientId, msg), pingIfOn(clientId, msg)]);
+}
+
+async function pingIfOn(clientId: string, msg: PushMessage) {
+  if (msg.ping === false) return;
+  try {
+    const { data: c } = await db().from("clients").select("*").eq("id", clientId).maybeSingle<Client>();
+    if (c && c.owner_ping && c.owner_ping !== "off") await pingOwner(c, { title: msg.title, body: msg.body, url: msg.url });
+  } catch (err) {
+    console.error("Owner ping lookup failed", clientId, err instanceof Error ? err.message : err);
+  }
+}
+
+async function pushToPhones(clientId: string, { ping: _ping, ...msg }: PushMessage) {
+  void _ping;
   try {
     const { data: subs } = await db()
       .from("push_subscriptions")

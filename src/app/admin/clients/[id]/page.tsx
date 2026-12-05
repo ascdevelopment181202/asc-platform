@@ -722,6 +722,15 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
               <label className="flex items-center gap-2">
                 <input type="checkbox" name="forward_replies" defaultChecked={c.forward_replies} /> Also text new customer messages to the owner&apos;s phone while notifications aren&apos;t on. They&apos;re emailed to the owner either way; texting costs about 4p each
               </label>
+              <label className="block">
+                Ping the owner&apos;s own phone for every lead, missed call, review, booking, new page and the Friday 9am report
+                <select name="owner_ping" defaultValue={c.owner_ping ?? "off"} className="mt-1 block w-full rounded-lg border border-neutral-300 px-3 py-2">
+                  <option value="off">Off (app notifications and email only)</option>
+                  <option value="whatsapp">WhatsApp, with a text if WhatsApp fails</option>
+                  <option value="sms">Text message</option>
+                </select>
+                <span className="mt-0.5 block text-xs text-neutral-500">Goes to the owner mobile above. WhatsApp needs TWILIO_WHATSAPP_FROM and TWILIO_WHATSAPP_TEMPLATE_SID set in Vercel; a client with no Twilio number of their own is texted from TWILIO_ALERTS_FROM.</span>
+              </label>
               <label className="flex items-center gap-2">
                 <input type="checkbox" name="sms_enabled" defaultChecked={c.sms_enabled} disabled={!c.twilio_number} /> Texts switched on{!c.twilio_number && " (switches on when you set up their phone)"}
               </label>

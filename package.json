@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/seo/*.test.ts"
+    "test": "tsx --test src/lib/seo/*.test.ts src/lib/*.test.ts"
   },
   "dependencies": {
     "@sparticuz/chromium-min": "^153.0.0",
