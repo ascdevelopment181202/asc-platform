@@ -14,7 +14,7 @@ export function Shell({ token, business, active, title, actions, children }: { t
   ];
   return (
     <div className="flex min-h-dvh bg-[#f4f5f7] text-neutral-900 antialiased">
-      <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 bg-white px-3 py-5 md:flex">
+      <aside className="flex w-56 shrink-0 flex-col max-md:hidden border-r border-neutral-200 bg-white px-3 py-5 md:flex">
         <p className="px-3 text-xs font-semibold uppercase tracking-wide text-neutral-400">CRM</p>
         <p className="mt-1 px-3 text-sm font-semibold leading-tight">{business}</p>
         <nav className="mt-6 space-y-1">
@@ -37,13 +37,13 @@ export function Shell({ token, business, active, title, actions, children }: { t
             <h1 className="text-lg font-semibold">{title}</h1>
             <div className="ml-auto flex items-center gap-2">{actions}</div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
+          <div className="md:hidden"><nav className="flex gap-1 overflow-x-auto px-3 pb-2">
             {nav.map((n) => (
               <Link key={n.key} href={n.href} className={`shrink-0 rounded-full px-3 py-1.5 text-sm ${active === n.key ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-700"}`}>
                 {n.label}
               </Link>
             ))}
-          </nav>
+          </nav></div>
         </header>
         <main className="p-5">{children}</main>
       </div>
@@ -84,6 +84,7 @@ export function Stat({ label, value, sub }: { label: string; value: string | num
 export const btn = "inline-flex items-center rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-700";
 export const btnQuiet = "inline-flex items-center rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50";
 export const input = "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm";
+export const select = "rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm";
 
 export function when(iso: string, tz: string) {
   return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: tz });

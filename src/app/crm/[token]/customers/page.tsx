@@ -47,7 +47,7 @@ export default async function Customers({ params, searchParams }: { params: Prom
       <div className="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-neutral-200 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500">
-            <tr><th className="px-4 py-3 font-medium">Customer</th><th className="px-4 py-3 font-medium">First came from</th><th className="px-4 py-3 font-medium">Stage</th><th className="hidden px-4 py-3 font-medium lg:table-cell">Last activity</th><th className="hidden px-4 py-3 text-right font-medium md:table-cell">Value</th></tr>
+            <tr><th className="px-4 py-3 font-medium">Customer</th><th className="px-4 py-3 font-medium">First came from</th><th className="px-4 py-3 font-medium">Stage</th><th className="px-4 py-3 font-medium max-lg:hidden">Last activity</th><th className="px-4 py-3 text-right font-medium max-md:hidden">Value</th></tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
             {rows.map((r) => (
@@ -55,8 +55,8 @@ export default async function Customers({ params, searchParams }: { params: Prom
                 <td className="px-4 py-3"><Link href={`/crm/${token}/c/${r.id}`} className="font-medium hover:underline">{r.name || r.phone}</Link><div className="text-xs text-neutral-500">{[r.phone, r.email].filter(Boolean).join(" · ")}</div>{r.tags?.length ? <div className="mt-1 flex flex-wrap gap-1">{r.tags.map((t) => <span key={t} className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] text-neutral-600">{t}</span>)}</div> : null}</td>
                 <td className="px-4 py-3"><SourceBadge source={sources.get(r.id) ?? "other"} /></td>
                 <td className="px-4 py-3"><StageBadge stage={r.stage} /></td>
-                <td className="hidden max-w-sm px-4 py-3 lg:table-cell"><div className="truncate text-neutral-700">{r.last_message_preview ?? ""}</div><div className="text-xs text-neutral-500">{r.last_message_at ? when(r.last_message_at, tz) : `Added ${when(r.created_at, tz)}`}</div></td>
-                <td className="hidden px-4 py-3 text-right md:table-cell">{money(r.job_value_pence)}</td>
+                <td className="max-w-sm px-4 py-3 max-lg:hidden"><div className="truncate text-neutral-700">{r.last_message_preview ?? ""}</div><div className="text-xs text-neutral-500">{r.last_message_at ? when(r.last_message_at, tz) : `Added ${when(r.created_at, tz)}`}</div></td>
+                <td className="px-4 py-3 text-right max-md:hidden">{money(r.job_value_pence)}</td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={5} className="px-4 py-10 text-center text-neutral-500">No customers yet.</td></tr>}

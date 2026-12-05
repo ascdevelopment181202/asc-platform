@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { clientLabel } from "@/lib/clients";
 import { leadEvents, LEAD_SOURCES, type LeadSource } from "@/lib/crm-desk";
 import { daysAgoIso, loadClient } from "../../m/[token]/data";
-import { Shell, SourceBadge, StageBadge, Stat, btnQuiet, input, money, when } from "./ui";
+import { Shell, SourceBadge, StageBadge, Stat, btnQuiet, input, money, select, when } from "./ui";
 
 export const dynamic = "force-dynamic";
 
@@ -47,10 +47,10 @@ export default async function Leads({ params, searchParams }: { params: Promise<
 
       <form className="mt-5 flex flex-wrap items-center gap-2" action={`/crm/${token}`}>
         <input name="q" defaultValue={sp.q ?? ""} placeholder="Search name, phone, email or message" className={`${input} max-w-xs`} />
-        <select name="days" defaultValue={String(days)} className={`${input} w-auto`}>
+        <select name="days" defaultValue={String(days)} className={`${select}`}>
           {RANGES.map((r) => <option key={r} value={r}>Last {r} days</option>)}
         </select>
-        <select name="source" defaultValue={source ?? ""} className={`${input} w-auto`}>
+        <select name="source" defaultValue={source ?? ""} className={`${select}`}>
           <option value="">All sources</option>
           {LEAD_SOURCES.filter((s) => !["customer", "other"].includes(s.key)).map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
         </select>
@@ -61,7 +61,7 @@ export default async function Leads({ params, searchParams }: { params: Promise<
       <div className="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-neutral-200 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500">
-            <tr><th className="px-4 py-3 font-medium">When</th><th className="px-4 py-3 font-medium">Source</th><th className="px-4 py-3 font-medium">Customer</th><th className="hidden px-4 py-3 font-medium lg:table-cell">What they said</th><th className="px-4 py-3 font-medium">Stage</th><th className="hidden px-4 py-3 text-right font-medium md:table-cell">Value</th></tr>
+            <tr><th className="px-4 py-3 font-medium">When</th><th className="px-4 py-3 font-medium">Source</th><th className="px-4 py-3 font-medium">Customer</th><th className="px-4 py-3 font-medium max-lg:hidden">What they said</th><th className="px-4 py-3 font-medium">Stage</th><th className="px-4 py-3 text-right font-medium max-md:hidden">Value</th></tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
             {rows.map((e) => (
@@ -73,9 +73,9 @@ export default async function Leads({ params, searchParams }: { params: Promise<
                   <div className="text-xs text-neutral-500">{[e.phone, e.email].filter(Boolean).join(" · ")}</div>
                   <div className="mt-1 text-xs text-neutral-600 lg:hidden">{e.detail}</div>
                 </td>
-                <td className="hidden max-w-md px-4 py-3 text-neutral-700 lg:table-cell">{e.detail}</td>
+                <td className="max-w-md px-4 py-3 text-neutral-700 max-lg:hidden">{e.detail}</td>
                 <td className="px-4 py-3"><StageBadge stage={e.stage} /></td>
-                <td className="hidden px-4 py-3 text-right md:table-cell">{money(e.valuePence)}</td>
+                <td className="px-4 py-3 text-right max-md:hidden">{money(e.valuePence)}</td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={6} className="px-4 py-10 text-center text-neutral-500">No leads match. Website forms, missed calls, new texts and online bookings all land here.</td></tr>}
