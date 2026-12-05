@@ -1,7 +1,7 @@
 import "server-only";
 import { notifyClient } from "@/lib/push";
 import crypto from "node:crypto";
-import { seoEnv } from "@/lib/env";
+import { env, seoEnv } from "@/lib/env";
 import { db, type Client } from "@/lib/supabase";
 import { replyToReview, type GoogleReview } from "@/lib/google-reviews";
 import type { ApplyInfo, Draft, SeoAction, SeoChange, SeoConfig, SeoSettings } from "./types";
@@ -316,7 +316,7 @@ async function applyProfile(a: SeoAction, s: SeoSettings, auto: boolean): Promis
 /** When Google won't let us make a profile change, the item becomes a guided task with the text to paste. */
 async function toGuided(a: SeoAction, why: string) {
   const f = a.draft?.fields?.[0];
-  await updateAction(a.id, { draft: { target: "manual", minutes: 3, note: `Google wouldn't accept this through the API (${why.slice(0, 160)}). If it says permission or access, ask the client to make chavanayush802@gmail.com a Manager on the profile.`, steps: [{ text: "Open the Business Profile.", url: "https://business.google.com/locations" }, { text: `${f?.name === "post" ? "Add update, paste this, then Post" : `Edit profile, then set the ${f?.label.toLowerCase() ?? "field"} to`}:`, copy: f?.after ?? "" }, { text: "Press Mark done." }] } });
+  await updateAction(a.id, { draft: { target: "manual", minutes: 3, note: `Google wouldn't accept this through the API (${why.slice(0, 160)}). If it says permission or access, ask the client to make ${env.googleManagerEmail} a Manager on the profile.`, steps: [{ text: "Open the Business Profile.", url: "https://business.google.com/locations" }, { text: `${f?.name === "post" ? "Add update, paste this, then Post" : `Edit profile, then set the ${f?.label.toLowerCase() ?? "field"} to`}:`, copy: f?.after ?? "" }, { text: "Press Mark done." }] } });
 }
 
 // ---------- WordPress and hosted sites ----------

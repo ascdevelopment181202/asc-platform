@@ -53,6 +53,7 @@ const SAY: Record<string, { done: (i: ReportItem) => string; next: (i: ReportIte
   page_boost: { done: (i) => `Strengthened your ${page(i.page)} page to push it up Google`, next: (i) => `Pushing your ${page(i.page)} page further up Google` },
   no_js_content: { done: () => "Made your website readable by ChatGPT and other AI search tools", next: () => "Making your website readable by ChatGPT and other AI search tools" },
   launch_check: { done: () => "Set up the technical basics so Google, Bing and AI tools can read your site properly", next: () => "Setting up the technical basics for Google, Bing and AI tools" },
+  gbp_nap_site: { done: () => "Matched your website's name, address and phone to your Google profile", next: () => "Matching your website's details to your Google profile" },
   schema_local: { done: () => "Added your business details in the format Google and AI tools read", next: () => "Adding your business details in the format Google reads" },
   llms_txt: { done: () => "Added a summary of your business for AI tools", next: () => "A summary of your business for AI tools" },
   sitemap: { done: () => "Added a sitemap so Google finds every page", next: () => "A sitemap so Google finds every page" },

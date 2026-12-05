@@ -25,7 +25,7 @@ export const env = {
   },
   /** The Google account clients add as a Business Profile manager (onboarding form). */
   get googleManagerEmail() {
-    return (process.env.GOOGLE_MANAGER_EMAIL || "chavanayush802@gmail.com").trim();
+    return (process.env.GOOGLE_MANAGER_EMAIL || "ayush@ascdev.tech").trim();
   },
   get adminEmail() {
     return required("ADMIN_EMAIL");

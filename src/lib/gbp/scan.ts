@@ -4,6 +4,7 @@ import { claudeJson, MODELS } from "@/lib/seo/ai";
 import { getSettings, kvGet, kvSet, saveConfig, todayLondon } from "@/lib/seo/store";
 import type { GridConfig, SeoConfig } from "@/lib/seo/types";
 import { businessInfo, dataBlocked, findBusiness, mapsSearch } from "./dataforseo";
+import { gbpSiteFindings } from "./findings";
 import { gridPoints, isClientListing, summariseGrid, tallyCompetitors, zoomFor, type PointResult } from "./grid";
 import type { ProfileData } from "./health";
 
@@ -88,6 +89,8 @@ export async function scanClient(clientId: string, opts: { onlyKeyword?: string 
   await setStatus(clientId, "running");
   try {
     const r = await runScan(clientId, opts);
+    // Website fixes the profile points to go into the SEO inbox. Never let this fail the scan.
+    if (!opts.onlyKeyword && !r.note) await gbpSiteFindings(clientId).catch((err) => console.error("Google Profile site findings failed", clientId, err));
     const failed = r.outcomes.filter((o) => o.error);
     if (r.note) await setStatus(clientId, "failed", r.note);
     else if (failed.length) await setStatus(clientId, failed.length === r.outcomes.length ? "failed" : "ok", `${failed.length} of ${r.outcomes.length} keywords failed: ${failed[0].error}`);
