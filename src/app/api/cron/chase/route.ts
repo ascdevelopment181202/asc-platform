@@ -1,4 +1,6 @@
 import { env } from "@/lib/env";
+import { watchReviews } from "@/lib/review-watch";
+import { allSettings } from "@/lib/seo/store";
 import { db, type Client } from "@/lib/supabase";
 import { clientLabel, createTask, once } from "@/lib/clients";
 import { chase24Email, chase48Email, notifyAdmin, sendEmail } from "@/lib/email";
@@ -95,6 +97,16 @@ export async function GET(request: Request) {
     if (!site?.published) continue;
     // Only the latest period, so a client never gets a backlog of old reports.
     await run(c, `report_${n}`, () => sendReport(c, site, reportPeriod(c.launched_at!, n), { first: n === 1 }));
+  }
+
+  // Google reviews from Maps, every 4 hours, for clients whose Business Profile isn't connected through Google's API.
+  if (new Date(now).getUTCHours() % 4 === 0) {
+    const watched = (await allSettings()).filter((x) => x.config.reviewWatch);
+    for (const st of watched) {
+      const { data: wc } = await db().from("clients").select("*").eq("id", st.client_id).maybeSingle<Client>();
+      if (!wc || wc.status === "cancelled") continue;
+      await watchReviews(wc).catch((err) => console.error("review watch failed", wc.id, err instanceof Error ? err.message : err));
+    }
   }
 
   // Texting budgets: email you once a month when a client's projected texting passes 80% and 100% of their budget.
