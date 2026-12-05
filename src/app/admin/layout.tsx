@@ -20,6 +20,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 SEO
               </Link>
             )}
+            {seoEnv.on() && (
+              <Link href="/admin/gbp" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                Google Profile
+              </Link>
+            )}
             <Link href="/admin/usage" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
               Costs
             </Link>
