@@ -7,7 +7,7 @@ import { addNote } from "../../crm-actions";
 type Snippet = { id: string; title: string; text: string };
 
 /** Reply box with saved replies and a private-note mode, like LeadConnector's composer. */
-export function Composer({ token, contactId, snippets, back }: { token: string; contactId: string; snippets: Snippet[]; back: string }) {
+export function Composer({ token, contactId, snippets, back, channel = "sms" }: { token: string; contactId: string; snippets: Snippet[]; back: string; channel?: string }) {
   const [mode, setMode] = useState<"sms" | "note">("sms");
   const [showSnippets, setShowSnippets] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -35,7 +35,7 @@ export function Composer({ token, contactId, snippets, back }: { token: string; 
       )}
       <div className="mb-1.5 flex gap-1.5 text-xs font-medium">
         <button type="button" onClick={() => setMode("sms")} className={`rounded-full px-3 py-1 ${mode === "sms" ? "bg-[#2a78d6] text-white" : "bg-neutral-100 text-neutral-600"}`}>
-          Text
+          {channel === "messenger" ? "Facebook" : channel === "instagram" ? "Instagram" : "Text"}
         </button>
         <button type="button" onClick={() => setMode("note")} className={`rounded-full px-3 py-1 ${mode === "note" ? "bg-amber-400 text-neutral-900" : "bg-neutral-100 text-neutral-600"}`}>
           Private note
@@ -55,7 +55,7 @@ export function Composer({ token, contactId, snippets, back }: { token: string; 
           name="body"
           rows={1}
           required
-          placeholder={mode === "sms" ? "Text message" : "Note for you only, never sent"}
+          placeholder={mode === "sms" ? (channel === "messenger" ? "Facebook message" : channel === "instagram" ? "Instagram message" : "Text message") : "Note for you only, never sent"}
           className={`max-h-40 min-h-11 flex-1 resize-none rounded-2xl border px-4 py-2.5 text-base ${mode === "note" ? "border-amber-300 bg-amber-50" : "border-neutral-300"}`}
         />
         <button aria-label={mode === "sms" ? "Send" : "Save note"} className={`flex size-11 shrink-0 items-center justify-center rounded-full text-white ${mode === "sms" ? "bg-[#2a78d6]" : "bg-amber-500"}`}>

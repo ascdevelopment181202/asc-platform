@@ -123,12 +123,12 @@ export default async function Thread({ params, searchParams }: Props) {
           </a> : <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">{contact.channel === "messenger" ? "Facebook" : "Instagram"}</span>}
         </div>
         <div className="mx-auto flex max-w-xl gap-1.5 overflow-x-auto px-3 pb-2 text-xs font-medium">
-          <form action={requestReview}>
+          {contact.channel === "messenger" || contact.channel === "instagram" ? null : <form action={requestReview}>
             <input type="hidden" name="token" value={token} />
             <input type="hidden" name="contactId" value={contact.id} />
             <input type="hidden" name="back" value={here} />
             <button className="shrink-0 rounded-full bg-green-600 px-3 py-1.5 text-white">✓ Job done, ask for review</button>
-          </form>
+          </form>}
           <Link href={`/m/${token}/calendar/new?contact=${contact.id}`} className="shrink-0 rounded-full bg-neutral-100 px-3 py-1.5">📅 Book</Link>
           <Link href={`/m/${token}/docs/new?kind=quote&contact=${contact.id}`} className="shrink-0 rounded-full bg-neutral-100 px-3 py-1.5">📝 Quote</Link>
           <Link href={`/m/${token}/docs/new?kind=invoice&contact=${contact.id}`} className="shrink-0 rounded-full bg-neutral-100 px-3 py-1.5">Invoice</Link>
@@ -197,7 +197,7 @@ export default async function Thread({ params, searchParams }: Props) {
         ) : (
           <>
             {contact.channel === "messenger" || contact.channel === "instagram" ? <p className="mx-auto max-w-xl px-4 pt-2 text-xs text-neutral-500">Replies go to their {contact.channel === "messenger" ? "Facebook Messenger" : "Instagram DMs"} from your Page. Meta allows replies within 24 hours of their last message.</p> : null}
-            <Composer token={token} contactId={contact.id} snippets={readySnippets} back={here} />
+            <Composer token={token} contactId={contact.id} snippets={readySnippets} back={here} channel={contact.channel} />
           </>
         )}
       </footer>
