@@ -1,4 +1,5 @@
 import "server-only";
+import { notifyClient } from "@/lib/push";
 import crypto from "node:crypto";
 import { seoEnv } from "@/lib/env";
 import { db, type Client } from "@/lib/supabase";
@@ -235,6 +236,11 @@ async function finishSite(a: SeoAction, s: SeoSettings, auto: boolean, how: stri
   await logChange({ clientId: a.client_id, actionId: a.id, target: "site", summary: a.summary, before: a.draft?.fields?.map((f) => ({ [f.label]: f.before })) ?? null, after: { how, fields: a.draft?.fields?.map((f) => ({ [f.label]: f.after })), mergeSha }, undo, auto });
   await updateAction(a.id, { status: "applied", applied_at: new Date().toISOString(), measure_at: new Date(Date.now() + 28 * DAY).toISOString() });
   if (s.config.domain) await pingIndexNow(s.config.domain, [liveUrl(s.config, page)]).catch(() => null);
+  // A new page or blog post going live is worth telling the owner about.
+  if (NEW_PAGE_KINDS.includes(a.kind) && s.config.domain) {
+    const title = a.draft?.fields?.find((f) => /title|h1|heading/i.test(f.label))?.after;
+    await notifyClient(a.client_id, { title: a.kind === "blog" ? "New blog post live on your website" : "New page live on your website", body: (title || a.summary).slice(0, 160), url: liveUrl(s.config, page) }).catch(() => null);
+  }
 }
 
 /**

@@ -44,6 +44,7 @@ async function saveSmsSettingsInner(formData: FormData) {
       google_review_url: reviewUrl,
       sms_enabled: enabled,
       forward_replies: formData.get("forward_replies") === "on",
+      owner_ping: (["off", "whatsapp", "sms"] as const).find((v) => v === formData.get("owner_ping")) ?? "off",
       missed_call_template: text(formData, "missed_call_template"),
       missed_call_after_hours_template: text(formData, "missed_call_after_hours_template"),
       review_template: text(formData, "review_template"),

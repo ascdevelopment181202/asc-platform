@@ -62,6 +62,6 @@ export async function weeklyReviewDigest(c0: Client) {
   if (!n) lines.push(asked ? `${asked} asked last week, reviews usually follow within a few days.` : "Ask a few customers today, it only takes a tap.");
 
   const title = n ? `⭐ ${n} new Google review${n === 1 ? "" : "s"} last week` : asked ? "Your reviews this week" : "No review requests last week";
-  await notifyClient(c.id, { title, body: lines.join(" "), url: n ? `/m/${c.dashboard_token}/reviews` : `/m/${c.dashboard_token}/today` });
+  await notifyClient(c.id, { title, body: lines.join(" "), url: n ? `/m/${c.dashboard_token}/reviews` : `/m/${c.dashboard_token}/today`, ping: false }); // the Friday report covers this on WhatsApp
   return `${title} (${c.business_name ?? c.id})`;
 }

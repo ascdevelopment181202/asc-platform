@@ -13,6 +13,7 @@ import { todaysCustomers } from "@/lib/today";
 import { emailReviewRequest } from "@/lib/review-email";
 import { a2pStatus } from "@/lib/twilio";
 import { weeklyReviewDigest } from "@/lib/weekly-reviews";
+import { sendFridayReport } from "@/lib/friday-report";
 import { googleEnabled } from "@/lib/env";
 import { displayPhone } from "@/lib/phone";
 
@@ -266,8 +267,9 @@ export async function GET(request: Request) {
             title: "Finished today's jobs?",
             body: `One tap to ask ${names.join(", ")}${rows.length > 3 ? ` and ${rows.length - 3} more` : ""} for a Google review.`,
             url: `/m/${c.dashboard_token}/today`,
+            ping: false,
           }
-        : { title: "Any jobs finished this week?", body: "Tap to ask your customers for a Google review. It takes seconds.", url: `/m/${c.dashboard_token}/today` };
+        : { title: "Any jobs finished this week?", body: "Tap to ask your customers for a Google review. It takes seconds.", url: `/m/${c.dashboard_token}/today`, ping: false };
       const { count } = await db().from("push_subscriptions").select("id", { count: "exact", head: true }).eq("client_id", c.id);
       if (count) await notifyClient(c.id, msg);
       else {
@@ -286,6 +288,16 @@ export async function GET(request: Request) {
     await once(c.id, `weekly_reviews_${local.ymd}`, async () => {
       sent.push(await weeklyReviewDigest(c));
     }).catch((err) => skipped.push(`weekly reviews ${clientLabel(c)}: ${err instanceof Error ? err.message : err}`));
+  }
+
+  // Friday 9am their time: the weekly report, to the owner's WhatsApp (or by text) and by email.
+  const { data: pingClients } = await db().from("clients").select("*").neq("status", "cancelled").neq("owner_ping", "off").returns<Client[]>();
+  for (const c of pingClients ?? []) {
+    const local = zonedParts(now, c.timezone || "Europe/London");
+    if (local.weekday !== 5 || local.hm < "09:00" || local.hm >= "09:10") continue;
+    await once(c.id, `friday_report_${local.ymd}`, async () => {
+      sent.push(await sendFridayReport(c, now));
+    }).catch((err) => skipped.push(`friday report ${clientLabel(c)}: ${err instanceof Error ? err.message : err}`));
   }
 
   return Response.json({ ok: true, sent, skipped });
