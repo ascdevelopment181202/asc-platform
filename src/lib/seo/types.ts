@@ -51,6 +51,18 @@ export type SeoConfig = {
   reportToken?: string; // the private link to the client's progress page
   lat?: number;
   lng?: number;
+  blog?: BlogConfig;
+};
+
+/** A blog the platform writes and serves on the client's own site under /blog (their site proxies /blog here). */
+export type BlogConfig = {
+  enabled?: boolean;
+  siteUrl?: string; // "https://refreshrevivecleaning.co.uk", no trailing slash
+  days?: number[]; // 1 = Monday ... 7 = Sunday; default Monday and Thursday
+  hour?: number; // UK hour posts go live; default 7
+  theme?: { ink?: string; accent?: string; paper?: string; logo?: string; font?: string; fontUrl?: string };
+  cta?: { phone?: string; quoteUrl?: string; bookingUrl?: string };
+  topics?: string[]; // ideas to work through first
 };
 
 export type Health = { checkedAt?: string; up?: boolean; status?: number; tlsDaysLeft?: number | null; domainDaysLeft?: number | null; error?: string };

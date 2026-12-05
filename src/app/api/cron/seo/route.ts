@@ -3,7 +3,11 @@ import { db } from "@/lib/supabase";
 import { progressPr } from "@/lib/seo/apply";
 import { prune, runClient } from "@/lib/seo/engine";
 import { morningEmail } from "@/lib/seo/mail";
-import { globalPaused, listActions, londonHour, todayLondon } from "@/lib/seo/store";
+import { allSettings, globalPaused, listActions, londonHour, todayLondon } from "@/lib/seo/store";
+import { publishNextPost } from "@/lib/blog";
+import { dueNow } from "@/lib/blog-html";
+import { once } from "@/lib/clients";
+import { zonedParts } from "@/lib/crm";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -50,6 +54,21 @@ export async function GET(request: Request) {
       for (const a of open.slice(0, 8)) {
         if (left() < 20_000) break;
         log.push(`PR ${a.apply!.prNumber}: ${await progressPr(a.id).catch((e) => (e instanceof Error ? e.message : String(e)))}`);
+      }
+    }
+    // Client blogs: a new post on each scheduled day (Monday and Thursday at 7am by default), and the first one straight away.
+    if (left() > 60_000) {
+      for (const st of (await allSettings()).filter((x) => x.config.blog?.enabled)) {
+        if (left() < 60_000) break;
+        const local = zonedParts(new Date(), "Europe/London");
+        const { count } = await db().from("blog_posts").select("id", { count: "exact", head: true }).eq("client_id", st.client_id);
+        const first = !count;
+        if (!first && !dueNow(local, st.config.blog?.days, st.config.blog?.hour)) continue;
+        await once(st.client_id, first ? "blog_first_post" : `blog_${local.ymd}`, async () => {
+          const out = await publishNextPost(st.client_id);
+          log.push(`blog ${st.client_id}: ${out}`);
+          if (!out.startsWith("published")) throw new Error(out); // releases the slot so the next hour tries again
+        }).catch((err) => log.push(`blog ${st.client_id} failed: ${err instanceof Error ? err.message : String(err)}`));
       }
     }
     if (hour === 8) log.push(`morning email: ${await morningEmail()}`);
