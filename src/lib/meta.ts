@@ -111,7 +111,7 @@ type AccountRow = { id: string; name: string; access_token: string; instagram_bu
 export async function connectMetaPages(clientId: string, businessName: string, code: string): Promise<string[]> {
   const short = await graph<{ access_token: string }>("oauth/access_token", { params: { client_id: metaEnv.appId, client_secret: metaEnv.appSecret, redirect_uri: `${env.appUrl}/admin/meta/callback`, code } });
   // A long-lived user token gives Page tokens that don't expire.
-  const long = await graph<{ access_token: string }>("oauth/access_token", { params: { grant_type: "fb_exchange_token", client_id: metaEnv.appId, client_secret: metaEnv.appSecret, fb_exchange_token: short.access_token } });
+  const long = await graph<{ access_token: string }>("oauth/access_token", { params: { grant_type: "fb_exchange_token", client_id: metaEnv.appId, client_secret: metaEnv.appSecret, fb_exchange_token: short.access_token } }).catch(() => short);
   const accounts = await graph<{ data: AccountRow[] }>("me/accounts", { token: long.access_token, params: { fields: "id,name,access_token,instagram_business_account{id,username}", limit: "100" } });
   const pages = pickPages(accounts.data ?? [], businessName);
   if (!pages.length) throw new Error("No Facebook Pages came back. Tick the client's Page when Facebook asks which Pages to allow.");
