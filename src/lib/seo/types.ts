@@ -54,6 +54,17 @@ export type SeoConfig = {
   blog?: BlogConfig;
   placeId?: string; // Google Maps place id, for the review watcher
   reviewWatch?: boolean; // check Google Maps for new reviews every 4 hours
+  grid?: GridConfig; // Google Profile manager: Maps rank grid
+};
+
+/** Where and how wide the Maps rank grid scans. The centre is the business itself unless moved. */
+export type GridConfig = {
+  size?: number; // points a side: 3, 5, 7 or 9
+  radiusKm?: number; // centre to edge
+  lat?: number;
+  lng?: number;
+  cid?: string; // Google's id for the client's listing, found on the first scan
+  placeId?: string;
 };
 
 /** A blog the platform writes and serves on the client's own site under /blog (their site proxies /blog here). */
