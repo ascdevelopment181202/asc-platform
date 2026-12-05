@@ -8,7 +8,7 @@ function client() {
   return resend;
 }
 
-type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; fromName?: string };
+type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; fromName?: string; bcc?: string; attachments?: { filename: string; content: Buffer }[] };
 
 /** "P.I.C Driveways <hello@ascdev.tech>": same sending address, the client's name on it. */
 const fromAs = (name?: string) => {
@@ -17,7 +17,7 @@ const fromAs = (name?: string) => {
   return `${name.replace(/[<>"]/g, "")} <${addr}>`;
 };
 
-export async function sendEmail({ to, subject, text, html, replyTo, fromName }: Mail) {
+export async function sendEmail({ to, subject, text, html, replyTo, fromName, bcc, attachments }: Mail) {
   const { error } = await client().emails.send({
     from: fromAs(fromName),
     to,
@@ -25,6 +25,8 @@ export async function sendEmail({ to, subject, text, html, replyTo, fromName }: 
     text,
     html: html ?? textToHtml(text),
     replyTo: replyTo ?? env.adminEmail,
+    ...(bcc ? { bcc } : {}),
+    ...(attachments?.length ? { attachments } : {}),
   });
   if (error) throw new Error(`Resend: ${error.message}`);
 }
