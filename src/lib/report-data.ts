@@ -25,6 +25,8 @@ export type ReportData = {
   stats: WeekStats;
   weeks: WeekPoint[];
   funnel: { visitors: number; contacts: number; leads: number; won: number };
+  /** Taps and clicks on the website in the last 28 days, by kind (call, whatsapp, email, directions, book, quote, social, form, click). */
+  clicks28?: Record<string, number>;
   ai: { score: number | null; measured: { named: number; asked: number } | null; readiness: Readiness[]; readinessScore: number; checks: AiCheck[]; topSources: { host: string; count: number }[]; checkedOn: string | null };
   maps: CompetitorCheck[];
   reviews: { rating: number | null; count: number | null; history: { day: string; count: number | null; rating: number | null }[]; competitorBest: { name: string; reviews: number; rating: number | null } | null };
@@ -129,8 +131,11 @@ export async function gatherReport(c: Client, now = new Date(), opts: { refresh?
     }
     if (e.kind === "call") w.callTaps += e.count;
   }
+  const since28day = since28.slice(0, 10);
+  const clicks28: Record<string, number> = {};
+  for (const e of siteEvents.data ?? []) if (e.kind !== "view" && e.day >= since28day) clicks28[e.kind] = (clicks28[e.kind] ?? 0) + e.count;
   const last4 = [...weeks.values()].slice(-4);
-  const funnel = { visitors: last4.reduce((n, w) => n + w.visits, 0), contacts: last4.reduce((n, w) => n + w.callTaps + w.bySource.website + w.bySource.text + w.bySource.missed_call + w.bySource.booking, 0), leads: last4.reduce((n, w) => n + w.leads, 0), won: won.count ?? 0 };
+  const funnel = { visitors: last4.reduce((n, w) => n + w.visits, 0), contacts: last4.reduce((n, w) => n + w.callTaps + w.bySource.website + w.bySource.text + w.bySource.missed_call + w.bySource.booking + w.bySource.facebook + w.bySource.instagram, 0) + (clicks28.whatsapp ?? 0) + (clicks28.email ?? 0), leads: last4.reduce((n, w) => n + w.leads, 0), won: won.count ?? 0 };
 
   const lastDay = aiChecks[0]?.checked_on ?? null;
   const latest = aiChecks.filter((x) => x.checked_on === lastDay);
@@ -152,6 +157,7 @@ export async function gatherReport(c: Client, now = new Date(), opts: { refresh?
     stats,
     weeks: [...weeks.values()],
     funnel,
+    clicks28,
     ai: { score: aiScore(measured, rScore), measured, readiness, readinessScore: rScore, checks: latest, topSources: [...srcCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([host, count]) => ({ host, count })), checkedOn: lastDay },
     maps,
     reviews: { ...reviews, history: (history.data ?? []).map((h) => ({ day: h.day, count: h.review_count, rating: h.rating != null ? Number(h.rating) : null })), competitorBest: rival ? { name: rival.name, reviews: rival.reviews ?? 0, rating: rival.rating ?? null } : null },

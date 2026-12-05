@@ -4,7 +4,10 @@ import { db, type Client } from "./supabase";
 import { notifyAdmin, sendEmail } from "./email";
 import type { Site } from "./sites";
 import { notifyClient } from "./push";
-import { normalizePhone, displayPhone } from "./phone";
+import { normalizePhone, displayPhone, isTextable } from "./phone";
+import { ASSETS_BUCKET } from "./env";
+import { checkPhoto, leadThanksText } from "./lead-text";
+import { sendSms } from "./sms";
 import { clientLabel } from "./clients";
 
 export type EnquiryInput = {
@@ -89,7 +92,7 @@ export async function createEnquiry(input: EnquiryInput): Promise<{ ok: boolean;
 const leadSummary = (l: { phone?: string; service?: string; postcode?: string; message?: string }) =>
   [l.service, l.postcode, l.phone && `Call ${l.phone}`, l.message && `"${l.message.slice(0, 140)}"`].filter(Boolean).join(" · ") || "Tap to see the details.";
 
-export type LeadInput = Omit<EnquiryInput, "siteId"> & { t?: string };
+export type LeadInput = Omit<EnquiryInput, "siteId"> & { t?: string; photos?: unknown };
 
 /**
  * A quote form on a website we don't host. The site's tracking token says whose lead it is.
@@ -122,6 +125,21 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
   const { data: enquiry, error } = await db().from("enquiries").insert({ site_id: null, client_id: client.id, name, phone: phone || null, email: email || null, postcode: postcode || null, service: service || null, message: message || null, source_path: path || null }).select("id").single<{ id: string }>();
   if (error) return { ok: false, error: "Something went wrong." };
 
+  // Photos of the job (roof, driveway...), up to 4. A bad photo is skipped, never the lead.
+  const photoPaths: string[] = [];
+  if (enquiry && Array.isArray(input.photos)) {
+    for (const [i, raw] of input.photos.slice(0, 4).entries()) {
+      const ph = checkPhoto(raw);
+      if (!ph.ok) continue;
+      const ext = ph.type === "image/png" ? "png" : ph.type === "image/webp" ? "webp" : "jpg";
+      const path = `leads/${client.id}/${enquiry.id}/${i + 1}.${ext}`;
+      const { error: upErr } = await db().storage.from(ASSETS_BUCKET).upload(path, ph.bytes, { contentType: ph.type, upsert: true });
+      if (upErr) console.error("Lead photo upload failed", client.id, upErr.message);
+      else photoPaths.push(path);
+    }
+    if (photoPaths.length) await db().from("enquiries").update({ photos: photoPaths }).eq("id", enquiry.id);
+  }
+
   // Into the CRM as a new lead, with what they asked for as a note. A failure here never loses the lead.
   let contactId: string | null = null;
   try {
@@ -136,7 +154,7 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
         contactId = made?.id ?? null;
       }
       if (contactId) {
-        const note = ["Quote request from the website", service && `Service: ${service}`, postcode && `Postcode: ${postcode}`, email && `Email: ${email}`, message && `Message: ${message}`].filter(Boolean).join("\n");
+        const note = ["Quote request from the website", service && `Service: ${service}`, postcode && `Postcode: ${postcode}`, email && `Email: ${email}`, message && `Message: ${message}`, photoPaths.length && `Photos: ${photoPaths.length} attached (see the thread)`].filter(Boolean).join("\n");
         await db().from("contact_notes").insert({ client_id: client.id, contact_id: contactId, body: note });
         if (enquiry) await db().from("enquiries").update({ contact_id: contactId }).eq("id", enquiry.id);
         await db().rpc("bump_conversation", { p_contact: contactId, p_preview: `Quote request${service ? `: ${service}` : ""}`, p_direction: "inbound", p_unread: true });
@@ -147,7 +165,7 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
   }
 
   const business = clientLabel(client);
-  const lines = [`New quote request from your website, ${business}:`, "", `Name: ${name}`, phone && `Phone: ${phone}`, email && `Email: ${email}`, postcode && `Postcode: ${postcode}`, service && `Service: ${service}`, message && `Message: ${message}`, "", phone ? `Call them back as soon as you can: ${phone}` : `Reply to them as soon as you can: ${email}`, "", "Sent by ASC Development"].filter((l): l is string => typeof l === "string");
+  const lines = [`New quote request from your website, ${business}:`, "", `Name: ${name}`, phone && `Phone: ${phone}`, email && `Email: ${email}`, postcode && `Postcode: ${postcode}`, service && `Service: ${service}`, message && `Message: ${message}`, photoPaths.length ? `Photos: ${photoPaths.length} (open the lead in your app to see them)` : null, "", phone ? `Call them back as soon as you can: ${phone}` : `Reply to them as soon as you can: ${email}`, "", "Sent by ASC Development"].filter((l): l is string => typeof l === "string");
   try {
     if (client.email) await sendEmail({ to: client.email, subject: `New quote request: ${name}${service ? ` (${service})` : ""}`, text: lines.join("\n"), replyTo: email || env.adminEmail });
     await notifyAdmin(`Lead for ${business}: ${name}`, lines);
@@ -157,6 +175,21 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
 
   await db().rpc("track_seo_event", { p_token: token, p_kind: "form", p_path: path.startsWith("/") ? path : "/", p_source: "direct" }).then(undefined, () => null);
   const e164 = normalizePhone(phone, client.country);
+
+  // Instant thank-you text from the business number, so the customer knows it landed. Their reply joins the same thread.
+  if (contactId && e164 && isTextable(e164, client.country === "US" ? "US" : "GB") && client.twilio_number) {
+    try {
+      const { data: ct } = await db().from("contacts").select("opted_out_at").eq("id", contactId).maybeSingle<{ opted_out_at: string | null }>();
+      const { data: cfg } = await db().from("seo_settings").select("config").eq("client_id", client.id).maybeSingle<{ config: { leadTextBack?: boolean } | null }>();
+      const { count: recent } = await db().from("sms_log").select("id", { count: "exact", head: true }).eq("contact_id", contactId).eq("kind", "lead_thanks").gte("created_at", new Date(Date.now() - 12 * 3600_000).toISOString());
+      if (!ct?.opted_out_at && cfg?.config?.leadTextBack !== false && !recent) {
+        await sendSms({ client, to: e164, body: leadThanksText({ customerName: name, service, ownerFirstName: client.first_name, business }), kind: "lead_thanks", contactId });
+      }
+    } catch (err) {
+      console.error("Lead thank-you text failed", client.id, err instanceof Error ? err.message : err);
+    }
+  }
+
   await notifyClient(client.id, {
     title: `New quote request: ${name}`,
     body: leadSummary({ phone: e164 ? displayPhone(e164) : phone, service, postcode, message }),

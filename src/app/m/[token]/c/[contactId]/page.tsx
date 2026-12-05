@@ -12,7 +12,7 @@ import { requestReview } from "../../crm-actions";
 import { Composer } from "./composer";
 import { bookingUrl, fillSnippet, money, snippetsFor } from "@/lib/crm";
 import { clientLabel } from "@/lib/clients";
-import { env } from "@/lib/env";
+import { env, ASSETS_BUCKET } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +23,10 @@ type Item =
   | { kind: "out"; at: string; body: string; status: string; auto: string | null }
   | { kind: "call"; at: string; note: string }
   | { kind: "event"; at: string; note: string; href?: string }
-  | { kind: "note"; at: string; body: string };
+  | { kind: "note"; at: string; body: string }
+  | { kind: "photos"; at: string; urls: string[] };
 
-const AUTO_LABEL: Record<string, string> = { missed_call: "Auto-text after missed call", review: "Review request", campaign: "Campaign" };
+const AUTO_LABEL: Record<string, string> = { missed_call: "Auto-text after missed call", review: "Review request", campaign: "Campaign", lead_thanks: "Auto-text after their quote request" };
 const SKIP_NOTE: Record<string, string> = {
   repeat_caller: "called again",
   opted_out: "no text, opted out",
@@ -47,7 +48,7 @@ export default async function Thread({ params, searchParams }: Props) {
 
   const [{ data: calls }, { data: sent }, { data: replies }, { data: jobs }, { data: notes }, { data: appts }, { data: docs }, snippets] = await Promise.all([
     db().from("calls").select("created_at, text_sent, skipped_reason").eq("contact_id", contact.id).returns<{ created_at: string; text_sent: boolean; skipped_reason: string | null }[]>(),
-    db().from("sms_log").select("created_at, body, status, kind").eq("contact_id", contact.id).in("kind", ["missed_call", "review", "manual"]).returns<{ created_at: string; body: string; status: string; kind: string }[]>(),
+    db().from("sms_log").select("created_at, body, status, kind").eq("contact_id", contact.id).in("kind", ["missed_call", "review", "manual", "campaign", "lead_thanks"]).returns<{ created_at: string; body: string; status: string; kind: string }[]>(),
     db().from("replies").select("created_at, body").eq("contact_id", contact.id).returns<{ created_at: string; body: string | null }[]>(),
     db().from("jobs").select("created_at, review_clicked_at, rating, rated_at").eq("contact_id", contact.id).returns<{ created_at: string; review_clicked_at: string | null; rating: number | null; rated_at: string | null }[]>(),
     db().from("contact_notes").select("created_at, body").eq("contact_id", contact.id).returns<{ created_at: string; body: string }[]>(),
@@ -55,6 +56,15 @@ export default async function Thread({ params, searchParams }: Props) {
     db().from("documents").select("id, kind, number, total_pence, currency, sent_at, accepted_at, paid_at").eq("contact_id", contact.id).returns<{ id: string; kind: string; number: number; total_pence: number; currency: string; sent_at: string | null; accepted_at: string | null; paid_at: string | null }[]>(),
     snippetsFor(c.id),
   ]);
+
+  // Photos they sent with a website quote request (private files, shown with links that expire after an hour).
+  const { data: enqPhotos } = await db().from("enquiries").select("created_at, photos").eq("contact_id", contact.id).neq("photos", "{}").returns<{ created_at: string; photos: string[] }[]>();
+  const photoItems: Item[] = [];
+  for (const e of enqPhotos ?? []) {
+    const { data: signed } = await db().storage.from(ASSETS_BUCKET).createSignedUrls(e.photos, 3600);
+    const urls = (signed ?? []).map((x) => x.signedUrl).filter((u): u is string => !!u);
+    if (urls.length) photoItems.push({ kind: "photos", at: e.created_at, urls });
+  }
 
   const items: Item[] = [
     ...(calls ?? []).map((x): Item => ({ kind: "call", at: x.created_at, note: x.text_sent ? "auto-text sent" : (SKIP_NOTE[x.skipped_reason ?? ""] ?? "") })),
@@ -66,6 +76,7 @@ export default async function Thread({ params, searchParams }: Props) {
       ...(j.review_clicked_at && !(j.rating && j.rating >= 4) ? [{ kind: "event", at: j.review_clicked_at, note: "Opened the Google review link" } as Item] : []),
     ]),
     ...(notes ?? []).map((n): Item => ({ kind: "note", at: n.created_at, body: n.body })),
+    ...photoItems,
     ...(appts ?? []).map((a): Item => ({ kind: "event", at: a.created_at, note: `Booked: ${a.title}, ${fullWhen(a.starts_at, tz, localeFor(c.country))}${a.status === "cancelled" ? " (cancelled)" : ""}`, href: `/m/${token}/calendar/${a.id}` })),
     ...(docs ?? []).flatMap((d): Item[] => {
       const label = `${d.kind === "quote" ? "Quote" : "Invoice"} #${d.number} (${money(d.total_pence, d.currency)})`;
@@ -171,6 +182,21 @@ export default async function Thread({ params, searchParams }: Props) {
                 <p className="mx-auto w-fit rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-700" title={fullWhen(it.at, tz, locale)}>
                   ✆ Missed call · {time(it.at)}{it.note ? ` · ${it.note}` : ""}
                 </p>
+              )}
+              {it.kind === "photos" && (
+                <div className="flex justify-start">
+                  <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-white p-2 shadow-sm">
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {it.urls.map((u, n) => (
+                        <a key={n} href={u} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={u} alt={`Photo ${n + 1} from their quote request`} className="h-32 w-full object-cover" />
+                        </a>
+                      ))}
+                    </div>
+                    <p className="mt-1 px-1 text-[11px] text-neutral-500">Photos with their quote request · {time(it.at)}</p>
+                  </div>
+                </div>
               )}
               {it.kind === "event" && (
                 <p className="mx-auto w-fit rounded-full bg-neutral-200/70 px-3 py-1 text-xs text-neutral-600" title={fullWhen(it.at, tz, locale)}>

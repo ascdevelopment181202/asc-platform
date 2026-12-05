@@ -48,10 +48,10 @@ export type Job = {
   cancelled_reason: string | null;
 };
 
-export type SmsKind = "missed_call" | "review" | "owner_forward" | "owner_confirm" | "test" | "manual" | "campaign";
+export type SmsKind = "missed_call" | "review" | "owner_forward" | "owner_confirm" | "test" | "manual" | "campaign" | "lead_thanks";
 
 /** Texts that belong in the customer conversation (the rest are system texts to the owner). */
-const CONVERSATION_KINDS: SmsKind[] = ["missed_call", "review", "manual", "campaign"];
+const CONVERSATION_KINDS: SmsKind[] = ["missed_call", "review", "manual", "campaign"]; // lead_thanks shows in the thread but keeps "Quote request" as the inbox preview
 
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;

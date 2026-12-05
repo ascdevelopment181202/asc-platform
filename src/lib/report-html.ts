@@ -107,6 +107,14 @@ function fit(t: string, max: number): string {
   return out.trim() || t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
 }
 
+/** "What visitors tapped" row under the traffic chart. */
+function clicksRow(c: Record<string, number> | undefined): string {
+  if (!c) return "";
+  const items: [string, string][] = [["call", "Call"], ["whatsapp", "WhatsApp"], ["quote", "Quote button"], ["form", "Form sent"], ["book", "Booking"], ["directions", "Directions"], ["email", "Email"], ["social", "Social links"]];
+  const cells = items.map(([k, label]) => `<div><div class="muted" style="font-size:7.5pt">${label}</div><div class="num" style="font-size:11pt;font-weight:600">${n(c[k] ?? 0)}</div></div>`).join("");
+  return `<div style="margin-top:10px;border-top:1px solid ${C.line};padding-top:8px"><div class="muted" style="font-size:8pt;margin-bottom:4px">What visitors tapped, last 28 days</div><div style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px">${cells}</div></div>`;
+}
+
 export function renderReportHtml(d: ReportData): string {
   const w = d.stats.cur, p = d.stats.prev;
   const total = leadTotal(w), prevTotal = leadTotal(p);
@@ -206,7 +214,7 @@ table{width:100%;border-collapse:collapse;font-size:9pt}th{text-align:left;font-
       <div><div class="muted" style="font-size:8pt">Google search</div><div class="num" style="font-size:14pt;font-weight:600">${n(w.fromSearch)}</div></div>
       <div><div class="muted" style="font-size:8pt">Google Maps</div><div class="num" style="font-size:14pt;font-weight:600">${n(w.fromMaps)}</div></div>
       <div><div class="muted" style="font-size:8pt">AI tools</div><div class="num" style="font-size:14pt;font-weight:600">${n(w.fromAi)}</div></div>
-    </div></div>
+    </div>${clicksRow(d.clicks28)}</div>
   </div>
   <div class="foot"><span>Prepared by ASC Development for ${esc(d.business)} · ascdev.tech</span><span>Page 2</span></div>
 </section>
