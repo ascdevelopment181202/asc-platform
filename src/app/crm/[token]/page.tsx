@@ -37,7 +37,7 @@ export default async function Leads({ params, searchParams }: { params: Promise<
     <Shell token={token} business={clientLabel(c)} active="leads" title="Leads" actions={<a className={btnQuiet} href={`/crm/${token}/export?type=leads&days=${days}`}>Export CSV</a>}>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat label={`Leads, last ${days} days`} value={all.length} sub={`${untouched} not yet quoted or booked`} />
-        {(["website", "missed_call", "text", "booking"] as LeadSource[]).map((s) => (
+        {(["website", "missed_call", "text", "facebook", "instagram", "booking"] as LeadSource[]).map((s) => (
           <Link key={s} href={link({ source: source === s ? null : s })} className={`rounded-2xl border bg-white p-4 ${source === s ? "border-neutral-900" : "border-neutral-200 hover:border-neutral-400"}`}>
             <p className="text-xs font-medium text-neutral-500">{LEAD_SOURCES.find((x) => x.key === s)!.label}</p>
             <p className="mt-1 text-2xl font-semibold tracking-tight">{count(s)}</p>

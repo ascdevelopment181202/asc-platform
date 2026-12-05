@@ -7,7 +7,7 @@ import { Card, Shell, Stat, money } from "../ui";
 
 export const dynamic = "force-dynamic";
 
-const BAR: Record<LeadSource, string> = { website: "bg-sky-500", missed_call: "bg-rose-500", text: "bg-violet-500", booking: "bg-amber-500", customer: "bg-emerald-500", other: "bg-neutral-400" };
+const BAR: Record<LeadSource, string> = { website: "bg-sky-500", missed_call: "bg-rose-500", text: "bg-violet-500", facebook: "bg-blue-500", instagram: "bg-pink-500", booking: "bg-amber-500", customer: "bg-emerald-500", other: "bg-neutral-400" };
 const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
 
 /** Where leads come from, how many become work, money quoted and paid, and missed calls caught. Last 6 months. */

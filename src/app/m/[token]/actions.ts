@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db, type Client } from "@/lib/supabase";
 import { isTextable, normalizePhone } from "@/lib/phone";
+import { replySocial } from "@/lib/social-reply";
 import { BULK_PER_DAY, countryOf, createJob, parseCustomerList, sendSms, upsertContact, type Contact, firstSendLabel } from "@/lib/sms";
 
 // These run from the client's private app link. The token is the only key, same as /r/[token].
@@ -34,6 +35,13 @@ export async function sendMessage(formData: FormData) {
   const thread = `/m/${c.dashboard_token}/c/${contact.id}`;
   const body = String(formData.get("body") ?? "").trim();
   if (!body) redirect(thread);
+  if (contact.channel === "messenger" || contact.channel === "instagram") {
+    const r = await replySocial(c, contact, body);
+    await db().from("contacts").update({ unread_count: 0 }).eq("id", contact.id);
+    if (!r.ok) back(thread, "err", r.error);
+    revalidatePath(thread);
+    redirect(thread);
+  }
   if (contact.opted_out_at) back(thread, "err", "This customer replied STOP, so texts to them are blocked.");
   const result = await sendSms({ client: c, to: contact.phone, body: body.slice(0, 1000), kind: "manual", contactId: contact.id });
   await db().from("contacts").update({ unread_count: 0 }).eq("id", contact.id);

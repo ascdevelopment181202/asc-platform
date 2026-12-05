@@ -1,3 +1,4 @@
+import { pagesForClient } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASSETS_BUCKET } from "@/lib/env";
@@ -45,13 +46,14 @@ const MESSAGE_LABELS: Record<string, string> = {
 
 const isoDaysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
-export default async function ClientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ sms_ok?: string; sms_err?: string; brand_ok?: string; brand_err?: string }> }) {
+export default async function ClientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ sms_ok?: string; sms_err?: string; brand_ok?: string; brand_err?: string; meta?: string }> }) {
   const sp = await searchParams;
   const { sms_ok: smsOk, sms_err: smsErr } = sp;
   const { id } = await params;
   const supabase = db();
   const { data: c } = await supabase.from("clients").select("*").eq("id", id).maybeSingle<Client>();
   if (!c) notFound();
+  const metaPages = await pagesForClient(c.id);
 
   type Enquiry = { id: string; created_at: string; name: string; phone: string | null; email: string | null; service: string | null; message: string | null };
   const [{ data: sub }, { data: messages }, { data: tasks }, { data: site }, { data: leads }] = await Promise.all([
@@ -585,6 +587,14 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
           )}
 
           <div id="sms" />
+          <Card title="Facebook and Instagram messages">
+            {sp.meta ? <p className="mb-2 rounded bg-neutral-100 px-2 py-1 text-sm">{sp.meta}</p> : null}
+            {metaPages.length ? (
+              <ul className="mb-2 space-y-1 text-sm">{metaPages.map((p) => <li key={p.page_id}>Facebook: <strong>{p.page_name ?? p.page_id}</strong>{p.ig_username ? <> · Instagram: <strong>@{p.ig_username}</strong></> : null}</li>)}</ul>
+            ) : <p className="mb-2 text-sm text-neutral-600">Not connected. Messenger and Instagram DMs land in the inbox once the client&apos;s Page is connected.</p>}
+            <a href={`/admin/meta/start?client=${c.id}`} className="inline-block rounded bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white">{metaPages.length ? "Reconnect" : "Connect"} Facebook and Instagram</a>
+            <p className="mt-2 text-xs text-neutral-500">Log in as someone who manages the client&apos;s Page, and tick the Page and its Instagram when Facebook asks.</p>
+          </Card>
           <Card title="Missed calls & reviews">
             {smsOk && <p className="mb-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">{smsOk}</p>}
             {smsErr && <p className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{smsErr}</p>}

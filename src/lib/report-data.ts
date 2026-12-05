@@ -110,7 +110,7 @@ export async function gatherReport(c: Client, now = new Date(), opts: { refresh?
   const weeks = new Map<string, WeekPoint>();
   for (let i = 11; i >= 0; i--) {
     const w = mondayOf(new Date(now.getTime() - i * 7 * DAY));
-    weeks.set(w, { week: w, bySource: { website: 0, missed_call: 0, text: 0, booking: 0, customer: 0, other: 0 }, leads: 0, visits: 0, callTaps: 0, fromSearch: 0, fromMaps: 0, fromAi: 0 });
+    weeks.set(w, { week: w, bySource: { website: 0, missed_call: 0, text: 0, facebook: 0, instagram: 0, booking: 0, customer: 0, other: 0 }, leads: 0, visits: 0, callTaps: 0, fromSearch: 0, fromMaps: 0, fromAi: 0 });
   }
   for (const e of events) {
     const w = weeks.get(wk(e.at));
