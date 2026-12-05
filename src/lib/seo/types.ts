@@ -52,6 +52,8 @@ export type SeoConfig = {
   lat?: number;
   lng?: number;
   blog?: BlogConfig;
+  placeId?: string; // Google Maps place id, for the review watcher
+  reviewWatch?: boolean; // check Google Maps for new reviews every 4 hours
 };
 
 /** A blog the platform writes and serves on the client's own site under /blog (their site proxies /blog here). */
