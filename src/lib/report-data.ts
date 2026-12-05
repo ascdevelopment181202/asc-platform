@@ -105,20 +105,21 @@ export async function gatherReport(c: Client, now = new Date(), opts: { refresh?
     db().from("contacts").select("id", { count: "exact", head: true }).eq("client_id", c.id).in("stage", ["booked", "done", "paid"]).gte("stage_changed_at", since28),
   ]);
 
-  // 12 weeks, Monday to Sunday.
+  // 12 weeks, Monday to Sunday. mondayOf takes a Date or a bare yyyy-mm-dd, so trim timestamps.
+  const wk = (v: Date | string) => mondayOf(typeof v === "string" ? v.slice(0, 10) : v);
   const weeks = new Map<string, WeekPoint>();
   for (let i = 11; i >= 0; i--) {
     const w = mondayOf(new Date(now.getTime() - i * 7 * DAY));
     weeks.set(w, { week: w, bySource: { website: 0, missed_call: 0, text: 0, booking: 0, customer: 0, other: 0 }, leads: 0, visits: 0, callTaps: 0, fromSearch: 0, fromMaps: 0, fromAi: 0 });
   }
   for (const e of events) {
-    const w = weeks.get(mondayOf(e.at));
+    const w = weeks.get(wk(e.at));
     if (!w) continue;
     w.bySource[e.source]++;
     w.leads++;
   }
   for (const e of siteEvents.data ?? []) {
-    const w = weeks.get(mondayOf(e.day));
+    const w = weeks.get(wk(e.day));
     if (!w) continue;
     if (e.kind === "view") {
       w.visits += e.count;
