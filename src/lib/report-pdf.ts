@@ -204,3 +204,22 @@ export async function renderWeeklyReportPdf(c: Client, s: WeekStats, period: str
 }
 
 export const reportPdfName = (c: Client, ymd: string) => `${clientLabel(c).replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}-weekly-report-${ymd}.pdf`;
+
+const PACK = process.env.SEO_CHROMIUM_PACK_URL || "https://github.com/Sparticuz/chromium/releases/download/v153.0.0/chromium-v153.0.0-pack.x64.tar";
+
+/** Prints report HTML to an A4 PDF in headless Chrome, so web fonts and SVG charts come out exactly as designed. */
+export async function htmlToPdf(html: string): Promise<Uint8Array> {
+  let browser: import("puppeteer-core").Browser | null = null;
+  try {
+    const [{ default: chromium }, puppeteer] = await Promise.all([import("@sparticuz/chromium-min"), import("puppeteer-core")]);
+    browser = await puppeteer.launch({ args: await puppeteer.defaultArgs({ args: chromium.args, headless: "shell" }), executablePath: await chromium.executablePath(PACK), headless: "shell" });
+    const page = await browser.newPage();
+    await page.setContent(html, { waitUntil: "load", timeout: 30_000 });
+    await page.waitForNetworkIdle({ idleTime: 400, timeout: 15_000 }).catch(() => null);
+    await page.evaluate(() => document.fonts.ready);
+    const out = await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
+    return new Uint8Array(out);
+  } finally {
+    await browser?.close().catch(() => null);
+  }
+}
