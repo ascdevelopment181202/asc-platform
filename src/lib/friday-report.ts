@@ -5,6 +5,7 @@ import { clientLabel } from "./clients";
 import { sendEmail } from "./email";
 import { pingOwner } from "./owner-ping";
 import { fridayHeadline, type WeekStats } from "./friday-report-text";
+import { renderWeeklyReportPdf, reportPdfName } from "./report-pdf";
 
 export type { WeekStats } from "./friday-report-text";
 
@@ -77,45 +78,36 @@ export async function sendFridayReport(c: Client, now = new Date()): Promise<str
   const ping = await pingOwner(c, { title: "Your weekly report is ready", body: headline, url });
   let emailed = false;
   if (c.email) {
-    const n = (v: number, was: number) => `${v}${was !== v ? ` (last week ${was})` : ""}`;
-    const lines = [
-      `Hi ${c.first_name ?? "there"},`,
-      "",
-      "Here is your week.",
-      "",
-      "**Leads**",
-      "",
-      `- Quote requests from the website: ${n(s.cur.enquiries, s.prev.enquiries)}`,
-      `- Missed calls texted back: ${n(s.cur.textedBack, s.prev.textedBack)}`,
-      `- Texts from customers: ${n(s.cur.messages, s.prev.messages)}`,
-      `- Appointments booked: ${n(s.cur.booked, s.prev.booked)}`,
-      "",
-      "**Website**",
-      "",
-      `- Visitors: ${n(s.cur.visits, s.prev.visits)}`,
-      `- Taps on your phone number: ${n(s.cur.callTaps, s.prev.callTaps)}`,
-      `- Came from Google search: ${s.cur.fromSearch}, Google Maps: ${s.cur.fromMaps}, AI tools like ChatGPT: ${s.cur.fromAi}`,
-      "",
-      "**Reviews**",
-      "",
-      `- New Google reviews: ${n(s.cur.reviews, s.prev.reviews)}`,
-      `- Review requests sent: ${s.cur.reviewRequests}`,
-      ...(s.reviewCount ? [`- Total: ${s.reviewCount} reviews${s.rating ? `, ${s.rating} stars` : ""}`] : []),
-      "",
-      ...(s.done.length ? ["**What we did this week**", "", ...s.done.slice(0, 8).map((d) => `- ${d}`), ""] : []),
-      `The full report: ${url}`,
-      "",
-      "Any questions, just reply.",
-      "",
-      "Ayush",
-      "ASC Development",
-    ];
     try {
-      await sendEmail({ to: c.email, subject: `Your weekly report: ${headline}`, text: lines.join("\n"), replyTo: env.adminEmail });
+      const period = weekPeriod(c, now);
+      const pdf = await renderWeeklyReportPdf(c, s, period, { reportUrl: url });
+      const lines = [
+        `Hi ${c.first_name ?? "there"},`,
+        "",
+        `Your weekly report for ${period} is attached.`,
+        "",
+        `**${headline}**`,
+        "",
+        ...(s.done.length ? ["What we did this week:", "", ...s.done.slice(0, 5).map((d) => `- ${d}`), ""] : []),
+        `The live version, with the latest numbers, is here: ${url}`,
+        "",
+        "Any questions, just reply.",
+        "",
+        "Ayush",
+        "ASC Development",
+      ];
+      await sendEmail({ to: c.email, subject: `Your weekly report, ${period}`, text: lines.join("\n"), replyTo: env.adminEmail, bcc: c.email === env.adminEmail ? undefined : env.adminEmail, attachments: [{ filename: reportPdfName(c, now.toISOString().slice(0, 10)), content: Buffer.from(pdf) }] });
       emailed = true;
     } catch (err) {
       console.error("Friday report email failed", c.id, err instanceof Error ? err.message : err);
     }
   }
   return `friday report ${clientLabel(c)}: ${ping.ok ? ping.channel : `no ping (${ping.error ?? "off"})`}${emailed ? ", emailed" : ""}`;
+}
+
+/** "28 Nov to 5 Dec" in the client's time zone. */
+export function weekPeriod(c: Pick<Client, "timezone">, now = new Date()): string {
+  const tz = c.timezone || "Europe/London";
+  const d = (x: Date) => x.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: tz });
+  return `${d(new Date(now.getTime() - 7 * DAY))} to ${d(now)}`;
 }

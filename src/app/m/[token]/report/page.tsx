@@ -114,6 +114,7 @@ export default async function Report({ params }: { params: Promise<{ token: stri
         </Block>
 
         {progress && <a href={progress} className="block rounded-2xl bg-white p-4 text-sm font-medium text-[#2a78d6] shadow-sm">Google rankings, Maps positions and AI search in detail ›</a>}
+        <a href={`/m/${token}/report/pdf`} className="block rounded-2xl bg-white p-4 text-sm font-medium text-[#2a78d6] shadow-sm">Download this report as a PDF ›</a>
         <Link href={`/m/${token}/jobs`} className="block rounded-2xl bg-white p-4 text-sm font-medium text-[#2a78d6] shadow-sm">Open your leads in the jobs pipeline ›</Link>
         <p className="pt-2 text-center text-xs text-neutral-500">Sent every Friday at 9am. Questions? Call or text {env.contactPhone}.</p>
       </div>

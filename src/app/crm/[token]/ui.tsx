@@ -29,6 +29,7 @@ export function Shell({ token, business, active, title, actions, children }: { t
           <a href={`/crm/${token}/export?type=customers`} className="block rounded-lg px-3 py-2 text-neutral-600 hover:bg-neutral-100">Export customers (CSV)</a>
           <Link href={`/m/${token}`} className="block rounded-lg px-3 py-2 text-neutral-600 hover:bg-neutral-100">Phone app and messages</Link>
           <Link href={`/m/${token}/report`} className="block rounded-lg px-3 py-2 text-neutral-600 hover:bg-neutral-100">Weekly report</Link>
+          <a href={`/m/${token}/report/pdf`} className="block rounded-lg px-3 py-2 text-neutral-600 hover:bg-neutral-100">Weekly report (PDF)</a>
         </div>
       </aside>
       <div className="min-w-0 flex-1">
