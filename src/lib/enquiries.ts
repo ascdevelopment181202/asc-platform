@@ -119,7 +119,7 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
   const { count } = await db().from("enquiries").select("id", { count: "exact", head: true }).eq("client_id", client.id).gte("created_at", new Date(Date.now() - 3600_000).toISOString());
   if ((count ?? 0) >= 30) return { ok: false, error: "Please call us instead." };
 
-  const { error } = await db().from("enquiries").insert({ site_id: null, client_id: client.id, name, phone: phone || null, email: email || null, postcode: postcode || null, service: service || null, message: message || null, source_path: path || null });
+  const { data: enquiry, error } = await db().from("enquiries").insert({ site_id: null, client_id: client.id, name, phone: phone || null, email: email || null, postcode: postcode || null, service: service || null, message: message || null, source_path: path || null }).select("id").single<{ id: string }>();
   if (error) return { ok: false, error: "Something went wrong." };
 
   // Into the CRM as a new lead, with what they asked for as a note. A failure here never loses the lead.
@@ -138,6 +138,7 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
       if (contactId) {
         const note = ["Quote request from the website", service && `Service: ${service}`, postcode && `Postcode: ${postcode}`, email && `Email: ${email}`, message && `Message: ${message}`].filter(Boolean).join("\n");
         await db().from("contact_notes").insert({ client_id: client.id, contact_id: contactId, body: note });
+        if (enquiry) await db().from("enquiries").update({ contact_id: contactId }).eq("id", enquiry.id);
         await db().rpc("bump_conversation", { p_contact: contactId, p_preview: `Quote request${service ? `: ${service}` : ""}`, p_direction: "inbound", p_unread: true });
       }
     }

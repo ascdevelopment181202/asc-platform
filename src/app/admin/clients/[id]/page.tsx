@@ -597,7 +597,7 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
                 Notifications: {pushPhones ? `on for ${pushPhones} phone${pushPhones === 1 ? "" : "s"}` : "not turned on yet (they tap Turn on in the app, then Allow)"}
               </p>
               <p className="break-all text-xs text-neutral-600">
-                Client app: <a className="underline" href={`${env.appUrl}/m/${c.dashboard_token}`}>{`${env.appUrl}/m/${c.dashboard_token}`}</a>
+                Client app: <a className="underline" href={`${env.appUrl}/m/${c.dashboard_token}`}>{`${env.appUrl}/m/${c.dashboard_token}`}</a> · <a className="underline" href={`${env.appUrl}/crm/${c.dashboard_token}`}>Desktop CRM</a>
               </p>
               {c.twilio_number &&
                 forwardingCodes(c.country === "US" ? "US" : "GB", c.twilio_number, c.mobile_carrier).map((g) => (
