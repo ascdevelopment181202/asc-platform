@@ -80,7 +80,7 @@ export function profileHealth(client: ProfileData, competitors: ProfileData[], m
   add({ key: "secondary_categories", label: "Secondary categories cover the services", weight: 8, score: missing.length ? 0.3 : extra >= 2 ? 1 : 0.6, detail: missing.length ? `Competitors also use: ${missing.slice(0, 4).join(", ")}.` : `${extra} secondary categor${extra === 1 ? "y" : "ies"}.`, fix: missing.length ? `Add the ones that match real services: ${missing.slice(0, 4).join(", ")}.` : extra < 2 ? "Add one or two secondary categories for other services offered." : undefined });
 
   const desc = client.description?.trim() ?? "";
-  add({ key: "description", label: "Description is full and specific", weight: 10, score: desc.length >= 400 ? 1 : desc.length >= 200 ? 0.6 : desc.length ? 0.3 : 0, detail: desc.length ? `${desc.length} of 750 characters used.` : "No description is showing.", fix: desc.length >= 400 ? undefined : "Write a 600 to 750 character description naming the main services and towns. A draft is in the content queue." });
+  add({ key: "description", label: "Description is full and specific", weight: 10, score: desc.length >= 400 ? 1 : desc.length >= 200 ? 0.6 : desc.length ? 0.3 : 0, detail: desc.length ? `${desc.length} of 750 characters used.` : "No description is showing.", fix: desc.length >= 400 ? undefined : "Write a 600 to 750 character description naming the main services and towns. The SEO autopilot can draft one for this client." });
 
   const photos = client.photos ?? 0;
   const photoTarget = Math.max(20, Math.round(compPhotos));
