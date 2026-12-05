@@ -3,7 +3,7 @@ import { db } from "@/lib/supabase";
 export const runtime = "nodejs";
 
 const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|monitor|curl|wget|python|axios/i;
-const KINDS = new Set(["view", "call", "form", "directions"]);
+const KINDS = new Set(["view", "call", "form", "directions", "whatsapp", "email", "book", "quote", "social", "click"]);
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type" };
 
 /** Where a visit came from: AI tools, Google Maps or the Business Profile, search, social, or direct. */
