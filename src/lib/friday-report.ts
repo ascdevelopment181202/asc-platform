@@ -5,7 +5,7 @@ import { clientLabel } from "./clients";
 import { sendEmail } from "./email";
 import { pingOwner } from "./owner-ping";
 import { fridayHeadline, type WeekStats } from "./friday-report-text";
-import { renderWeeklyReportPdf, reportPdfName } from "./report-pdf";
+import { htmlToPdf, renderWeeklyReportPdf, reportPdfName } from "./report-pdf";
 
 export type { WeekStats } from "./friday-report-text";
 
@@ -80,7 +80,10 @@ export async function sendFridayReport(c: Client, now = new Date()): Promise<str
   if (c.email) {
     try {
       const period = weekPeriod(c, now);
-      const pdf = await renderWeeklyReportPdf(c, s, period, { reportUrl: url });
+      const pdf = await fullReportPdf(c, now).catch(async (err) => {
+        console.error("Full report PDF failed, sending the simple one", c.id, err instanceof Error ? err.message : err);
+        return renderWeeklyReportPdf(c, s, period, { reportUrl: url });
+      });
       const lines = [
         `Hi ${c.first_name ?? "there"},`,
         "",
@@ -110,4 +113,11 @@ export function weekPeriod(c: Pick<Client, "timezone">, now = new Date()): strin
   const tz = c.timezone || "Europe/London";
   const d = (x: Date) => x.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: tz });
   return `${d(new Date(now.getTime() - 7 * DAY))} to ${d(now)}`;
+}
+
+/** The full analytical report (charts, AI visibility, diagnosis) as a PDF. */
+export async function fullReportPdf(c: Client, now = new Date()): Promise<Uint8Array> {
+  const { gatherReport } = await import("./report-data");
+  const { renderReportHtml } = await import("./report-html");
+  return htmlToPdf(renderReportHtml(await gatherReport(c, now)));
 }
