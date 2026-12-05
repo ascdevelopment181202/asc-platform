@@ -10,6 +10,8 @@ const SRC = [
   { key: "website", label: "Website form", color: "#0f5e66" },
   { key: "missed_call", label: "Missed call", color: "#d2552c" },
   { key: "text", label: "Text", color: "#5a6fb0" },
+  { key: "facebook", label: "Facebook", color: "#2f5bd3" },
+  { key: "instagram", label: "Instagram", color: "#c13584" },
   { key: "booking", label: "Online booking", color: "#d08a12" },
 ] as const;
 const wk = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short" });

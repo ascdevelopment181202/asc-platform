@@ -116,11 +116,11 @@ export default async function Thread({ params, searchParams }: Props) {
               {contact.starred ? "★" : "☆"}
             </button>
           </form>
-          <a href={`tel:${contact.phone}`} aria-label="Call" className="flex size-10 items-center justify-center rounded-full bg-green-600 text-white active:bg-green-700">
+          {contact.channel === "sms" || !contact.channel ? <a href={`tel:${contact.phone}`} aria-label="Call" className="flex size-10 items-center justify-center rounded-full bg-green-600 text-white active:bg-green-700">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
             </svg>
-          </a>
+          </a> : <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">{contact.channel === "messenger" ? "Facebook" : "Instagram"}</span>}
         </div>
         <div className="mx-auto flex max-w-xl gap-1.5 overflow-x-auto px-3 pb-2 text-xs font-medium">
           <form action={requestReview}>
@@ -195,7 +195,10 @@ export default async function Thread({ params, searchParams }: Props) {
         {contact.opted_out_at ? (
           <p className="mx-auto max-w-xl px-4 py-4 text-center text-sm text-neutral-500">This customer replied STOP, so you can&apos;t text them. You can still call.</p>
         ) : (
-          <Composer token={token} contactId={contact.id} snippets={readySnippets} back={here} />
+          <>
+            {contact.channel === "messenger" || contact.channel === "instagram" ? <p className="mx-auto max-w-xl px-4 pt-2 text-xs text-neutral-500">Replies go to their {contact.channel === "messenger" ? "Facebook Messenger" : "Instagram DMs"} from your Page. Meta allows replies within 24 hours of their last message.</p> : null}
+            <Composer token={token} contactId={contact.id} snippets={readySnippets} back={here} />
+          </>
         )}
       </footer>
     </div>

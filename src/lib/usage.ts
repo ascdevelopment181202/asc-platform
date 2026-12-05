@@ -72,7 +72,7 @@ export async function usageThisMonth(clientId?: string, now = new Date()): Promi
       db().from("sms_log").select("client_id, kind, body, segments, status").in("client_id", ids).gte("created_at", start.toISOString()).lt("created_at", end.toISOString()).range(a, b),
     ),
     all<{ client_id: string; body: string | null }>((a, b) =>
-      db().from("replies").select("client_id, body").in("client_id", ids).gte("created_at", start.toISOString()).lt("created_at", end.toISOString()).range(a, b),
+      db().from("replies").select("client_id, body").eq("channel", "sms").in("client_id", ids).gte("created_at", start.toISOString()).lt("created_at", end.toISOString()).range(a, b),
     ),
   ]);
 

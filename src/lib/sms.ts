@@ -27,6 +27,7 @@ export type Contact = {
   job_value_pence: number | null;
   sms_undeliverable_at: string | null; // set when texts to this number keep failing; we stop texting it
   sms_fail_count: number;
+  channel: "sms" | "messenger" | "instagram"; // how they reach the business; social contacts have phone "fb:<id>" / "ig:<id>"
 };
 
 export type Stage = "new" | "quoted" | "booked" | "done" | "paid" | "lost";
@@ -309,6 +310,8 @@ export async function upsertContact(clientId: string, phone: string, name?: stri
 export async function sendSms(p: { client: Client; to: string; body: string; kind: SmsKind; contactId?: string | null }) {
   // Plain GSM characters only: one curly apostrophe or emoji would make Twilio bill up to 3 times as much.
   p = { ...p, body: toGsm(p.body) };
+  // Facebook and Instagram contacts have no phone number; their replies go through Meta (src/lib/meta.ts).
+  if (/^(fb|ig):/.test(p.to)) return { ok: false as const, logId: null, error: "This customer messaged on Facebook or Instagram, so they can't be texted" };
   // Don't pay to text a number that has already proved it can't receive texts.
   if (p.contactId && !p.kind.startsWith("owner")) {
     const { data: ct } = await db().from("contacts").select("sms_undeliverable_at").eq("id", p.contactId).maybeSingle<{ sms_undeliverable_at: string | null }>();

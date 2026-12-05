@@ -1,11 +1,13 @@
 // Pure helpers for the desktop CRM. No I/O, safe to test.
 
-export type LeadSource = "website" | "missed_call" | "text" | "booking" | "customer" | "other";
+export type LeadSource = "website" | "missed_call" | "text" | "facebook" | "instagram" | "booking" | "customer" | "other";
 
 export const LEAD_SOURCES: { key: LeadSource; label: string; tone: string }[] = [
   { key: "website", label: "Website form", tone: "bg-sky-100 text-sky-800" },
   { key: "missed_call", label: "Missed call", tone: "bg-rose-100 text-rose-800" },
   { key: "text", label: "Text", tone: "bg-violet-100 text-violet-800" },
+  { key: "facebook", label: "Facebook", tone: "bg-blue-100 text-blue-800" },
+  { key: "instagram", label: "Instagram", tone: "bg-pink-100 text-pink-800" },
   { key: "booking", label: "Online booking", tone: "bg-amber-100 text-amber-800" },
   { key: "customer", label: "Existing customer", tone: "bg-emerald-100 text-emerald-800" },
   { key: "other", label: "Added by hand", tone: "bg-neutral-200 text-neutral-700" },
@@ -17,7 +19,7 @@ export const sourceLabel = (s: LeadSource) => LEAD_SOURCES.find((x) => x.key ===
 export function leadSourceOf(firsts: Partial<Record<string, string | undefined>>): LeadSource {
   let best: LeadSource = "other";
   let at = "";
-  for (const key of ["website", "missed_call", "text", "booking", "customer"] as LeadSource[]) {
+  for (const key of ["website", "missed_call", "text", "facebook", "instagram", "booking", "customer"] as LeadSource[]) {
     const t = firsts[key];
     if (t && (!at || t < at)) {
       best = key;

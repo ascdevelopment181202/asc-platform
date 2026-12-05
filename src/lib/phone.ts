@@ -41,6 +41,8 @@ export const countryCode = (country: Country) => (country === "US" ? "+1" : "+44
 /** "+447700900123" -> "07700 900123", "+12145550123" -> "(214) 555-0123". */
 export function displayPhone(e164: string | null | undefined): string {
   if (!e164) return "Unknown number";
+  if (e164.startsWith("fb:")) return "Facebook Messenger";
+  if (e164.startsWith("ig:")) return "Instagram";
   if (/^\+44\d{10}$/.test(e164)) {
     const n = `0${e164.slice(3)}`;
     return `${n.slice(0, 5)} ${n.slice(5)}`;
