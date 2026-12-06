@@ -6,6 +6,8 @@ import { customerTimeline, firstSources } from "@/lib/crm-desk";
 import { displayPhone } from "@/lib/phone";
 import { WHEN_PRESETS } from "@/lib/tasks";
 import { db } from "@/lib/supabase";
+import { contactEnquiries } from "@/lib/enquiry-view";
+import { EnquiryCard } from "../../../../m/[token]/enquiry-card";
 import { loadClient, loadContact } from "../../../../m/[token]/data";
 import { moveStage, newTask, saveDetails, tickTask, writeNote } from "../../actions";
 import { Card, Shell, SourceBadge, StageBadge, btn, btnQuiet, input, when } from "../../ui";
@@ -23,10 +25,11 @@ export default async function Customer({ params, searchParams }: { params: Promi
   if (!contact) notFound();
   const sp = await searchParams;
   const tz = c.timezone || "Europe/London";
-  const [timeline, sources, tasks] = await Promise.all([
+  const [timeline, sources, tasks, enquiries] = await Promise.all([
     customerTimeline(c, contact),
     firstSources(c, [contact.id]),
     db().from("contact_tasks").select("id, title, due_at").eq("client_id", c.id).eq("contact_id", contact.id).is("done_at", null).order("due_at").returns<{ id: string; title: string; due_at: string }[]>(),
+    contactEnquiries(c.id, contact),
   ]);
   const page = `/crm/${token}/c/${contact.id}`;
   const hidden = (<><input type="hidden" name="token" value={token} /><input type="hidden" name="contactId" value={contact.id} /></>);
@@ -36,6 +39,11 @@ export default async function Customer({ params, searchParams }: { params: Promi
       {(sp.ok || sp.err) && <p className={`mb-4 rounded-xl px-4 py-3 text-sm ${sp.err ? "bg-red-50 text-red-800" : "bg-emerald-50 text-emerald-800"}`}>{sp.err ?? sp.ok}</p>}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-5">
+          {!!enquiries.length && (
+            <Card title={enquiries.length > 1 ? `Quote requests (${enquiries.length})` : "Quote request"}>
+              <div className="space-y-3">{enquiries.map((e) => <EnquiryCard key={e.id} e={e} when={when(e.created_at, tz)} />)}</div>
+            </Card>
+          )}
           <Card title="Timeline">
             <ol className="space-y-4">
               {timeline.map((t, i) => (
