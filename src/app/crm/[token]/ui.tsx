@@ -3,11 +3,12 @@ import { LEAD_SOURCES, type LeadSource } from "@/lib/crm-desk-pure";
 import { stageInfo } from "@/lib/crm";
 import type { Stage } from "@/lib/sms";
 
-type Tab = "leads" | "customers" | "tasks" | "reports";
+type Tab = "leads" | "customers" | "tasks" | "reports" | "messages";
 
 export function Shell({ token, business, active, title, actions, children }: { token: string; business: string; active: Tab; title: string; actions?: React.ReactNode; children: React.ReactNode }) {
   const nav: { key: Tab; href: string; label: string }[] = [
     { key: "leads", href: `/crm/${token}`, label: "Leads" },
+    { key: "messages", href: `/m/${token}`, label: "Messages" },
     { key: "customers", href: `/crm/${token}/customers`, label: "Customers" },
     { key: "tasks", href: `/crm/${token}/tasks`, label: "Tasks" },
     { key: "reports", href: `/crm/${token}/reports`, label: "Reports" },
