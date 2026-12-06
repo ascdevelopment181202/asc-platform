@@ -12,7 +12,9 @@ import { requestReview } from "../../crm-actions";
 import { Composer } from "./composer";
 import { bookingUrl, fillSnippet, money, snippetsFor } from "@/lib/crm";
 import { clientLabel } from "@/lib/clients";
-import { env, ASSETS_BUCKET } from "@/lib/env";
+import { env } from "@/lib/env";
+import { contactEnquiries, type EnquiryView } from "@/lib/enquiry-view";
+import { EnquiryCard } from "../../enquiry-card";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +26,7 @@ type Item =
   | { kind: "call"; at: string; note: string }
   | { kind: "event"; at: string; note: string; href?: string }
   | { kind: "note"; at: string; body: string }
-  | { kind: "photos"; at: string; urls: string[] };
+  | { kind: "form"; at: string; e: EnquiryView };
 
 const AUTO_LABEL: Record<string, string> = { missed_call: "Auto-text after missed call", review: "Review request", campaign: "Campaign", lead_thanks: "Auto-text after their quote request" };
 const SKIP_NOTE: Record<string, string> = {
@@ -57,14 +59,8 @@ export default async function Thread({ params, searchParams }: Props) {
     snippetsFor(c.id),
   ]);
 
-  // Photos they sent with a website quote request (private files, shown with links that expire after an hour).
-  const { data: enqPhotos } = await db().from("enquiries").select("created_at, photos").eq("contact_id", contact.id).neq("photos", "{}").returns<{ created_at: string; photos: string[] }[]>();
-  const photoItems: Item[] = [];
-  for (const e of enqPhotos ?? []) {
-    const { data: signed } = await db().storage.from(ASSETS_BUCKET).createSignedUrls(e.photos, 3600);
-    const urls = (signed ?? []).map((x) => x.signedUrl).filter((u): u is string => !!u);
-    if (urls.length) photoItems.push({ kind: "photos", at: e.created_at, urls });
-  }
+  // Their website quote request in full: answers, message and photos (photo links expire after an hour).
+  const formItems: Item[] = (await contactEnquiries(c.id, contact)).map((e): Item => ({ kind: "form", at: e.created_at, e }));
 
   const items: Item[] = [
     ...(calls ?? []).map((x): Item => ({ kind: "call", at: x.created_at, note: x.text_sent ? "auto-text sent" : (SKIP_NOTE[x.skipped_reason ?? ""] ?? "") })),
@@ -76,7 +72,7 @@ export default async function Thread({ params, searchParams }: Props) {
       ...(j.review_clicked_at && !(j.rating && j.rating >= 4) ? [{ kind: "event", at: j.review_clicked_at, note: "Opened the Google review link" } as Item] : []),
     ]),
     ...(notes ?? []).map((n): Item => ({ kind: "note", at: n.created_at, body: n.body })),
-    ...photoItems,
+    ...formItems,
     ...(appts ?? []).map((a): Item => ({ kind: "event", at: a.created_at, note: `Booked: ${a.title}, ${fullWhen(a.starts_at, tz, localeFor(c.country))}${a.status === "cancelled" ? " (cancelled)" : ""}`, href: `/m/${token}/calendar/${a.id}` })),
     ...(docs ?? []).flatMap((d): Item[] => {
       const label = `${d.kind === "quote" ? "Quote" : "Invoice"} #${d.number} (${money(d.total_pence, d.currency)})`;
@@ -183,18 +179,10 @@ export default async function Thread({ params, searchParams }: Props) {
                   ✆ Missed call · {time(it.at)}{it.note ? ` · ${it.note}` : ""}
                 </p>
               )}
-              {it.kind === "photos" && (
+              {it.kind === "form" && (
                 <div className="flex justify-start">
-                  <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-white p-2 shadow-sm">
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {it.urls.map((u, n) => (
-                        <a key={n} href={u} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={u} alt={`Photo ${n + 1} from their quote request`} className="h-32 w-full object-cover" />
-                        </a>
-                      ))}
-                    </div>
-                    <p className="mt-1 px-1 text-[11px] text-neutral-500">Photos with their quote request · {time(it.at)}</p>
+                  <div className="w-full max-w-[92%]">
+                    <EnquiryCard e={it.e} when={time(it.at)} />
                   </div>
                 </div>
               )}

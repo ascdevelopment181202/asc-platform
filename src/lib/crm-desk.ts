@@ -3,6 +3,7 @@ import { db, type Client } from "./supabase";
 import type { Contact, Stage } from "./sms";
 import { normalizePhone } from "./phone";
 import { leadSourceOf, monthKey, type LeadSource } from "./crm-desk-pure";
+import { photoNote } from "./enquiry-pure";
 
 export { LEAD_SOURCES, leadSourceOf, monthKey, sourceLabel, type LeadSource } from "./crm-desk-pure";
 
@@ -49,7 +50,7 @@ async function contactsByPhones(clientId: string, phones: string[]): Promise<Map
  */
 export async function leadEvents(c: Pick<Client, "id" | "country">, since: string, until = new Date().toISOString()): Promise<LeadEvent[]> {
   const [enq, calls, replies, bookings] = await Promise.all([
-    db().from("enquiries").select("id, created_at, name, phone, email, postcode, service, message, contact_id").eq("client_id", c.id).gte("created_at", since).lt("created_at", until).order("created_at", { ascending: false }).limit(2000).returns<{ id: string; created_at: string; name: string; phone: string | null; email: string | null; postcode: string | null; service: string | null; message: string | null; contact_id: string | null }[]>(),
+    db().from("enquiries").select("id, created_at, name, phone, email, postcode, service, message, contact_id, photos").eq("client_id", c.id).gte("created_at", since).lt("created_at", until).order("created_at", { ascending: false }).limit(2000).returns<{ id: string; created_at: string; name: string; phone: string | null; email: string | null; postcode: string | null; service: string | null; message: string | null; contact_id: string | null; photos: string[] | null }[]>(),
     db().from("calls").select("id, created_at, contact_id, from_number, text_sent, skipped_reason").eq("client_id", c.id).gte("created_at", since).lt("created_at", until).order("created_at", { ascending: false }).limit(2000).returns<{ id: string; created_at: string; contact_id: string | null; from_number: string | null; text_sent: boolean; skipped_reason: string | null }[]>(),
     db().from("replies").select("id, created_at, contact_id, from_number, body, channel").eq("client_id", c.id).gte("created_at", since).lt("created_at", until).order("created_at", { ascending: true }).limit(3000).returns<{ id: string; created_at: string; contact_id: string | null; from_number: string; body: string | null; channel: string }[]>(),
     db().from("appointments").select("id, created_at, contact_id, title, starts_at, status").eq("client_id", c.id).eq("source", "booking").gte("created_at", since).lt("created_at", until).order("created_at", { ascending: false }).limit(1000).returns<{ id: string; created_at: string; contact_id: string | null; title: string; starts_at: string; status: string }[]>(),
@@ -90,7 +91,7 @@ export async function leadEvents(c: Pick<Client, "id" | "country">, since: strin
   const events: LeadEvent[] = [];
   for (const e of enqRows) {
     const x = ct(e.contact_id, e.phone);
-    events.push({ key: `e:${e.id}`, at: e.created_at, source: "website", contactId: x?.id ?? null, name: e.name || x?.name || null, phone: e.phone, email: e.email, detail: [e.service, e.postcode, e.message].filter(Boolean).join(" · ") || "Quote request", stage: x?.stage ?? null, valuePence: x?.job_value_pence ?? null });
+    events.push({ key: `e:${e.id}`, at: e.created_at, source: "website", contactId: x?.id ?? null, name: e.name || x?.name || null, phone: e.phone, email: e.email, detail: ([e.service, e.postcode, e.message].filter(Boolean).join(" · ") || "Quote request") + photoNote(e.photos?.length), stage: x?.stage ?? null, valuePence: x?.job_value_pence ?? null });
   }
   for (const k of calls.data ?? []) {
     const x = ct(k.contact_id);
@@ -114,7 +115,7 @@ export type TimelineItem = { at: string; kind: string; title: string; body?: str
 export async function customerTimeline(c: Pick<Client, "id" | "country" | "dashboard_token">, contact: Pick<Contact, "id" | "phone" | "email">): Promise<TimelineItem[]> {
   const id = contact.id;
   const q = <T,>(table: string, fields: string) => db().from(table).select(fields).eq("client_id", c.id).eq("contact_id", id).order("created_at", { ascending: false }).limit(300).returns<T[]>();
-  const enqByPhone = db().from("enquiries").select("id, created_at, name, phone, email, postcode, service, message").eq("client_id", c.id).or(`contact_id.eq.${id},phone.eq.${contact.phone}${contact.email ? `,email.eq.${contact.email}` : ""}`).limit(100).returns<{ id: string; created_at: string; service: string | null; postcode: string | null; message: string | null }[]>();
+  const enqByPhone = db().from("enquiries").select("id, created_at, name, phone, email, postcode, service, message, photos").eq("client_id", c.id).or(`contact_id.eq.${id},phone.eq.${contact.phone}${contact.email ? `,email.eq.${contact.email}` : ""}`).limit(100).returns<{ id: string; created_at: string; service: string | null; postcode: string | null; message: string | null; photos: string[] | null }[]>();
   const [enq, calls, replies, sms, appts, docs, jobs, reviews, notes, tasks] = await Promise.all([
     enqByPhone,
     q<{ created_at: string; text_sent: boolean }>("calls", "created_at, text_sent"),
@@ -129,7 +130,7 @@ export async function customerTimeline(c: Pick<Client, "id" | "country" | "dashb
   ]);
   const money = (p: number, cur: string) => new Intl.NumberFormat("en-GB", { style: "currency", currency: cur || "GBP" }).format(p / 100);
   const items: TimelineItem[] = [];
-  for (const e of enq.data ?? []) items.push({ at: e.created_at, kind: "Website form", title: `Quote request${e.service ? `: ${e.service}` : ""}`, body: [e.postcode, e.message].filter(Boolean).join(" · ") || undefined, tone: "in" });
+  for (const e of enq.data ?? []) items.push({ at: e.created_at, kind: "Website form", title: `Quote request${e.service ? `: ${e.service}` : ""}`, body: ([e.postcode, e.message].filter(Boolean).join(" · ") + photoNote(e.photos?.length)).replace(/^ · /, "") || undefined, tone: "in" });
   for (const x of calls.data ?? []) items.push({ at: x.created_at, kind: "Missed call", title: x.text_sent ? "Missed call, texted back" : "Missed call", tone: "in" });
   for (const x of replies.data ?? []) items.push({ at: x.created_at, kind: x.channel === "messenger" ? "Facebook" : x.channel === "instagram" ? "Instagram" : "Text in", title: x.channel === "messenger" ? "They messaged on Facebook" : x.channel === "instagram" ? "They messaged on Instagram" : "They texted", body: x.body ?? undefined, tone: "in" });
   for (const x of sms.data ?? []) items.push({ at: x.created_at, kind: x.kind === "review" ? "Review request" : x.kind === "missed_call" ? "Auto text" : x.channel === "messenger" ? "Facebook" : x.channel === "instagram" ? "Instagram" : "Text out", title: x.kind === "review" ? "Asked for a review" : x.kind === "missed_call" ? "Missed-call text sent" : x.channel !== "sms" && x.channel ? "Reply sent" : "Text sent", body: x.body + (x.status === "failed" ? " (failed)" : ""), tone: "out" });
