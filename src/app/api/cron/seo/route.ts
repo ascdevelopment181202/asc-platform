@@ -3,7 +3,8 @@ import { db } from "@/lib/supabase";
 import { progressPr } from "@/lib/seo/apply";
 import { prune, runClient } from "@/lib/seo/engine";
 import { morningEmail } from "@/lib/seo/mail";
-import { allSettings, globalPaused, listActions, londonHour, todayLondon } from "@/lib/seo/store";
+import { allSettings, globalPaused, kvGet, kvSet, listActions, londonHour, todayLondon } from "@/lib/seo/store";
+import { autoLink } from "@/lib/seo/autolink";
 import { publishNextPost } from "@/lib/blog";
 import { dueNow } from "@/lib/blog-html";
 import { once } from "@/lib/clients";
@@ -29,6 +30,12 @@ export async function GET(request: Request) {
   const log: string[] = [];
 
   try {
+    // Once a day, link any Search Console property or Business Profile shared since yesterday, before the runs start.
+    if ((await kvGet<string>("autolink:day")) !== todayLondon()) {
+      await kvSet("autolink:day", todayLondon());
+      const r = await autoLink().catch((e) => ({ linked: [], error: e instanceof Error ? e.message : String(e) }));
+      log.push(`autolink: ${r.linked.join(", ") || "nothing new"}${r.error ? ` (${r.error})` : ""}`);
+    }
     // Daily runs start at 5am. A client that has never run gets its first audit on the next tick, whatever the hour.
     {
       while (left() > 90_000) {
