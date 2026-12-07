@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { clientLabel } from "@/lib/clients";
 import { leadEvents, LEAD_SOURCES, type LeadSource } from "@/lib/crm-desk";
 import { daysAgoIso, loadClient } from "../../m/[token]/data";
+import { NotificationsToggle } from "../../m/[token]/notifications";
+import { vapidPublicKey } from "@/lib/push";
 import { Shell, SourceBadge, StageBadge, Stat, btnQuiet, input, money, select, when } from "./ui";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +23,7 @@ export default async function Leads({ params, searchParams }: { params: Promise<
   const openOnly = sp.open === "1";
   const tz = c.timezone || "Europe/London";
   const since = daysAgoIso(days);
-  const all = await leadEvents(c, since);
+  const [all, publicKey] = await Promise.all([leadEvents(c, since), vapidPublicKey()]);
   const rows = all.filter((e) => (!source || e.source === source) && (!openOnly || !e.stage || e.stage === "new") && (!q || [e.name, e.phone, e.email, e.detail].some((v) => (v ?? "").toLowerCase().includes(q))));
   const count = (s: LeadSource) => all.filter((e) => e.source === s).length;
   const untouched = all.filter((e) => !e.stage || e.stage === "new").length;
@@ -35,6 +37,9 @@ export default async function Leads({ params, searchParams }: { params: Promise<
 
   return (
     <Shell token={token} business={clientLabel(c)} active="leads" title="Leads" actions={<a className={btnQuiet} href={`/crm/${token}/export?type=leads&days=${days}`}>Export CSV</a>}>
+      <div className="-mx-4 mb-4 sm:mx-0 [&>div]:sm:mx-0">
+        <NotificationsToggle token={token} publicKey={publicKey} compact scope={`/crm/${token}`} installHint="Add this CRM to your home screen to get notifications: Share, then Add to Home Screen." />
+      </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat label={`Leads, last ${days} days`} value={all.length} sub={`${untouched} not yet quoted or booked`} />
         {(["website", "missed_call", "text", "facebook", "instagram", "booking"] as LeadSource[]).map((s) => (
