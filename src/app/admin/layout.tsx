@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/guide", label: "Guide" },
   ];
   return (
-    <div className={`${grotesk.className} min-h-screen bg-ground text-ink`}>
+    <div className={`${grotesk.className} admin-dark min-h-screen bg-ground text-ink`}>
       <header className="border-b border-rule bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3">
           <span className="text-[15px] font-semibold tracking-tight">ASC</span>

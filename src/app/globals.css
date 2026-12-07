@@ -22,3 +22,72 @@ body {
   --color-stop: #b3261e;
   --color-stop-soft: #f8e4e2;
 }
+
+/*
+ * Admin dark mode. The console's own tokens get dark values, and the neutral greys, white and the
+ * status tints are remapped inside .admin-dark only, so every admin page (old ones included) turns
+ * dark together without touching the client-facing pages.
+ */
+.admin-dark {
+  color-scheme: dark;
+  --color-ground: #0f1418;
+  --color-ink: #e6ebe8;
+  --color-muted: #94a0a8;
+  --color-rule: #263037;
+  --color-go: #2e8b5e;
+  --color-go-soft: #14281e;
+  --color-look: #e0a548;
+  --color-look-soft: #2b2214;
+  --color-stop: #f07167;
+  --color-stop-soft: #2e1716;
+
+  --color-white: #161d22;
+  --color-neutral-50: #12181c;
+  --color-neutral-100: #1a2126;
+  --color-neutral-200: #263037;
+  --color-neutral-300: #36414a;
+  --color-neutral-400: #5b6670;
+  --color-neutral-500: #8a959d;
+  --color-neutral-600: #a7b1b8;
+  --color-neutral-700: #c3cbd0;
+  --color-neutral-800: #dde3e6;
+  --color-neutral-900: #eef2f3;
+  --color-neutral-950: #f7f9fa;
+
+  --color-green-50: #10241a;
+  --color-green-100: #143021;
+  --color-green-200: #1d4430;
+  --color-green-300: #2a6146;
+  --color-green-500: #3fa576;
+  --color-green-600: #5cc08f;
+  --color-green-700: #6fd39f;
+  --color-green-800: #8fe0b5;
+  --color-green-900: #b3ecce;
+
+  --color-blue-50: #0f1d2e;
+  --color-blue-100: #132741;
+  --color-blue-200: #1c3a5e;
+  --color-blue-300: #2a5385;
+  --color-blue-600: #6ea8ec;
+  --color-blue-700: #7db4f0;
+  --color-blue-800: #a3caf5;
+  --color-blue-900: #c7def9;
+
+  --color-amber-50: #261d0c;
+  --color-amber-100: #33260f;
+  --color-amber-200: #4a3814;
+  --color-amber-300: #6b501c;
+  --color-amber-600: #e8aa45;
+  --color-amber-700: #f0b95b;
+  --color-amber-800: #f5cc80;
+  --color-amber-900: #f9dfab;
+
+  --color-red-50: #2a1312;
+  --color-red-100: #381716;
+  --color-red-200: #52201e;
+  --color-red-300: #7a2d2a;
+  --color-red-600: #ee6e65;
+  --color-red-700: #f2827a;
+  --color-red-800: #f6a49e;
+  --color-red-900: #fac6c2;
+}
