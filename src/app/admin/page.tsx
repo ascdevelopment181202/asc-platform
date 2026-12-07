@@ -168,7 +168,7 @@ function ClientBoard({ rows }: { rows: ClientRow[] }) {
   if (!rows.length) return <p className="mt-3 text-sm text-muted">No live clients yet.</p>;
   return (
     <div className="mt-3 overflow-x-auto rounded-lg border border-rule bg-white">
-      <table className="w-full min-w-[640px] text-sm">
+      <table className="w-full min-w-[640px] text-sm tabular-nums">
         <thead className="text-left text-muted">
           <tr className="border-b border-rule">
             <th className="px-5 py-2.5 font-normal">Client</th>
