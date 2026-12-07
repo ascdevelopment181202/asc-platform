@@ -1,23 +1,23 @@
 import Link from "next/link";
 import { today, type ClientRow, type TodayItem } from "@/lib/admin-today";
-import { approve, dismiss, done, writeNow } from "./seo/actions";
+import { approve, dismiss, done } from "./seo/actions";
 import { completeTask } from "./actions";
 import { draftReviewReply, postReviewReply, skipReview } from "./today-actions";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-const gbp = (n: number) => `£${Math.round(n).toLocaleString("en-GB")}`;
 const dayName = () => new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" });
 
 const go = "inline-flex items-center rounded-md bg-go px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17573a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
 const quiet = "inline-flex items-center rounded-md px-2.5 py-1.5 text-sm text-muted hover:bg-ground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
+const plain = "inline-flex items-center rounded-md border border-rule px-3 py-1.5 text-sm hover:bg-ground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
 
-function headline(items: TodayItem[], value: number) {
-  if (!items.length) return "Nothing needs you today. Everything else is running in the background.";
-  const n = items.length;
-  const worth = value >= 50 ? ` Clearing them is worth about ${gbp(value)} a month in new work.` : "";
-  return `${n} thing${n === 1 ? " needs" : "s need"} you.${worth}`;
+function headline(approve: number, jobs: number) {
+  if (!approve && !jobs) return "Nothing needs you today. Everything is running on its own.";
+  const a = approve ? `${approve} ready to approve` : "Nothing to approve";
+  const j = jobs ? `${jobs} job${jobs === 1 ? "" : "s"} for you` : "no jobs for you";
+  return `${a}, ${j}.`;
 }
 
 export default async function Today({ searchParams }: { searchParams: Promise<{ msg?: string; google?: string }> }) {
@@ -28,7 +28,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
     <div className="space-y-12">
       <section className="max-w-3xl">
         <p className="text-sm text-muted">{dayName()}</p>
-        <h1 className="mt-2 text-[2rem] font-semibold leading-[1.15] tracking-tight text-balance sm:text-[2.5rem]">{headline(t.items, t.value)}</h1>
+        <h1 className="mt-2 text-[2rem] font-semibold leading-[1.15] tracking-tight text-balance sm:text-[2.5rem]">{headline(t.approve.length, t.jobs.length + t.jobsWaiting)}</h1>
         {flash && <p role="status" className="mt-4 border-l-2 border-go pl-3 text-sm">{flash}</p>}
       </section>
 
@@ -43,17 +43,45 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
         </section>
       )}
 
-      {t.items.length > 0 && (
-        <section id="queue" aria-label="Needs you">
-          <ol className="divide-y divide-rule overflow-hidden rounded-lg border border-rule bg-white">
-            {t.items.map((i) => (
-              <li key={`${i.kind}-${i.id}`}>
-                {i.kind === "seo" ? <SeoRow i={i} /> : i.kind === "review" ? <ReviewRow i={i} /> : <TaskRow i={i} />}
-              </li>
-            ))}
-          </ol>
+      <div id="queue" className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <section aria-labelledby="approve" className="overflow-hidden rounded-lg border border-rule bg-white">
+          <div className="flex items-baseline justify-between gap-4 border-b border-rule px-5 py-4">
+            <h2 id="approve" className="text-lg font-semibold tracking-tight">Approve</h2>
+            <p className="text-sm text-muted">Claude has already done these</p>
+          </div>
+          {t.approve.length ? (
+            <ol className="divide-y divide-rule">
+              {t.approve.map((i) => <li key={`${i.kind}-${i.id}`}>{i.kind === "seo" ? <SeoRow i={i} /> : i.kind === "review" ? <ReviewRow i={i} /> : null}</li>)}
+            </ol>
+          ) : (
+            <p className="px-5 py-6 text-sm text-muted">Nothing waiting. New work lands here each morning.</p>
+          )}
+          {(t.writing > 0 || t.links > 0) && (
+            <div className="space-y-1 border-t border-rule bg-ground/50 px-5 py-3 text-sm text-muted">
+              {t.writing > 0 && <p>{t.writing} more {t.writing === 1 ? "is" : "are"} being written and will be here tomorrow morning.</p>}
+              {t.links > 0 && <p>{t.links} link opportunit{t.links === 1 ? "y is" : "ies are"} held for the weekly outreach batch, so you won&rsquo;t be asked to email anyone one by one.</p>}
+            </div>
+          )}
         </section>
-      )}
+
+        <div className="space-y-6">
+          <section aria-labelledby="jobs" className="overflow-hidden rounded-lg border border-rule bg-white">
+            <div className="border-b border-rule px-5 py-4">
+              <h2 id="jobs" className="text-lg font-semibold tracking-tight">Your jobs</h2>
+              <p className="text-sm text-muted">Only what needs a person</p>
+            </div>
+            {t.jobs.length ? (
+              <ol className="divide-y divide-rule">
+                {t.jobs.map((i) => <li key={`${i.kind}-${i.id}`}>{i.kind === "seo" ? <JobRow i={i} /> : i.kind === "task" ? <TaskRow i={i} /> : null}</li>)}
+              </ol>
+            ) : (
+              <p className="px-5 py-6 text-sm text-muted">No jobs. Nice.</p>
+            )}
+            {t.jobsWaiting > 0 && <p className="border-t border-rule px-5 py-3 text-sm text-muted">{t.jobsWaiting} more waiting. They show up as these get done.</p>}
+          </section>
+          <Background linked={t.linkLast} account={t.account?.email ?? null} />
+        </div>
+      </div>
 
       <section aria-labelledby="clients">
         <div className="flex items-baseline justify-between">
@@ -62,18 +90,29 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
         </div>
         <ClientBoard rows={t.rows} />
       </section>
-
-      <Background linked={t.linkLast} account={t.account?.email ?? null} />
     </div>
   );
 }
 
 function Row({ client, children, aside }: { client: string | null; children: React.ReactNode; aside: React.ReactNode }) {
   return (
-    <div className="grid gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-[9rem_1fr_auto]">
-      <p className="truncate pt-0.5 text-sm text-muted">{client ?? "ASC"}</p>
-      <div className="min-w-0">{children}</div>
+    <div className="grid gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-[1fr_auto]">
+      <div className="min-w-0">
+        <p className="text-xs text-muted">{client ?? "ASC"}</p>
+        <div className="mt-0.5">{children}</div>
+      </div>
       <div className="flex flex-wrap items-start gap-1 sm:justify-end">{aside}</div>
+    </div>
+  );
+}
+
+/** A job in the narrow column: words first, the one button underneath. */
+function Job({ client, children, action }: { client: string | null; children: React.ReactNode; action: React.ReactNode }) {
+  return (
+    <div className="px-5 py-4">
+      <p className="text-xs text-muted">{client ?? "ASC"}</p>
+      <div className="mt-0.5">{children}</div>
+      <div className="mt-3 flex flex-wrap items-center gap-1">{action}</div>
     </div>
   );
 }
@@ -88,29 +127,39 @@ function Hidden({ id, field = "id" }: { id: string; field?: string }) {
 }
 
 function SeoRow({ i }: { i: Extract<TodayItem, { kind: "seo" }> }) {
-  const label = i.state === "write" ? "Write it" : i.state === "manual" ? "Mark done" : i.state === "failed" ? "Try again" : "Approve";
-  const action = i.state === "write" ? writeNow : i.state === "manual" ? done : approve;
   return (
     <Row
       client={i.client}
       aside={
         <>
-          <form action={action}><Hidden id={i.id} /><button className={go}>{label}</button></form>
-          <Link href={`/admin/seo/${i.clientId}#a-${i.id}`} className={quiet}>See it</Link>
+          <form action={approve}><Hidden id={i.id} /><button className={go}>{i.state === "failed" ? "Try again" : "Approve"}</button></form>
+          <Link href={`/admin/seo/${i.clientId}#${i.id}`} className={quiet}>See it</Link>
           <form action={dismiss}><Hidden id={i.id} /><button className={quiet}>Skip</button></form>
         </>
       }
     >
       <p className="font-medium leading-snug">{i.title}</p>
       {i.why && <p className="mt-1 line-clamp-2 text-sm text-muted">{i.why}</p>}
-      <p className="mt-2 text-sm">
-        {i.value >= 50 && <span className="text-go">About {gbp(i.value)} a month</span>}
-        {i.value >= 50 && (i.state !== "ready" || i.minutes) ? <span className="text-muted">, </span> : null}
-        {i.state === "write" && <span className="text-muted">Claude writes it first, then you approve</span>}
-        {i.state === "manual" && <span className="text-muted">A {i.minutes ?? 5}-minute job by hand, steps inside</span>}
-        {i.state === "failed" && <span className="text-stop">Last attempt failed, see it for why</span>}
-      </p>
+      {i.state === "failed" && <p className="mt-1 text-sm text-stop">The last attempt didn&rsquo;t go through. See it for why.</p>}
     </Row>
+  );
+}
+
+function JobRow({ i }: { i: Extract<TodayItem, { kind: "seo" }> }) {
+  return (
+    <Job
+      client={i.client}
+      action={
+        <>
+          <Link href={`/admin/seo/${i.clientId}#${i.id}`} className={plain}>Show me how</Link>
+          <form action={done}><Hidden id={i.id} /><button className={quiet}>Done</button></form>
+          <form action={dismiss}><Hidden id={i.id} /><button className={quiet}>Skip</button></form>
+        </>
+      }
+    >
+      <p className="font-medium leading-snug">{i.title}</p>
+      <p className="mt-1 text-sm text-muted">About {i.minutes ?? 5} minutes, steps inside</p>
+    </Job>
   );
 }
 
@@ -143,10 +192,10 @@ function ReviewRow({ i }: { i: Extract<TodayItem, { kind: "review" }> }) {
 function TaskRow({ i }: { i: Extract<TodayItem, { kind: "task" }> }) {
   const late = i.alert;
   return (
-    <Row client={i.client} aside={<form action={completeTask}><input type="hidden" name="taskId" value={i.id} /><button className={go}>Done</button></form>}>
+    <Job client={i.client} action={<form action={completeTask}><input type="hidden" name="taskId" value={i.id} /><button className={plain}>Done</button></form>}>
       <p className="font-medium leading-snug">{i.title}</p>
       {i.due && <p className={`mt-1 text-sm ${late ? "text-stop" : "text-muted"}`}>{late ? "Overdue since " : "Due "}{new Date(i.due).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })}</p>}
-    </Row>
+    </Job>
   );
 }
 
@@ -202,15 +251,10 @@ function ClientBoard({ rows }: { rows: ClientRow[] }) {
 
 function Background({ linked, account }: { linked: { at: string; linked: string[]; unmatched: string[] } | null; account: string | null }) {
   return (
-    <section aria-labelledby="bg" className="max-w-3xl text-sm text-muted">
+    <section aria-labelledby="bg" className="rounded-lg border border-rule bg-ground px-5 py-4 text-sm text-muted">
       <h2 id="bg" className="font-medium text-ink">Running on its own</h2>
-      <p className="mt-1">
-        Every morning from 5am each client&rsquo;s site, Search Console and Business Profile are checked and new cards land here. Reviews sync every 30 minutes, map rankings scan on Mondays, and approved changes go live through pull requests with a preview.
-        {account ? ` Google: ${account}.` : ""}
-      </p>
-      {linked && linked.unmatched.length > 0 && (
-        <p className="mt-2">Still waiting for Google access: {linked.unmatched.join("; ")}. Share the property or profile with the Google account above and it links itself the next morning.</p>
-      )}
+      <p className="mt-1">Site and Google checks every morning, review sync every 30 minutes, map scans on Mondays, approved changes going live hourly. You only hear about these when one fails.</p>
+      {linked && linked.unmatched.length > 0 && <p className="mt-2">Waiting for Google access: {linked.unmatched.join("; ")}. Share it with {account ?? "the Google account"} and it links itself the next morning.</p>}
     </section>
   );
 }
