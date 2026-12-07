@@ -39,7 +39,7 @@ export default async function Tasks({ params, searchParams }: { params: Promise<
     ) : null;
 
   return (
-    <Shell token={token} business={clientLabel(c)} active="tasks" title="Tasks" actions={<Link className="text-sm text-neutral-600 hover:underline" href={showDone ? page : `${page}?done=1`}>{showDone ? "Show open tasks" : "Show finished tasks"}</Link>}>
+    <Shell token={token} clientId={c.id} business={clientLabel(c)} active="tasks" title="Tasks" actions={<Link className="text-sm text-neutral-600 hover:underline" href={showDone ? page : `${page}?done=1`}>{showDone ? "Show open tasks" : "Show finished tasks"}</Link>}>
       {(sp.ok || sp.err) && <p className={`mb-4 rounded-xl px-4 py-3 text-sm ${sp.err ? "bg-red-50 text-red-800" : "bg-emerald-50 text-emerald-800"}`}>{sp.err ?? sp.ok}</p>}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-5">
