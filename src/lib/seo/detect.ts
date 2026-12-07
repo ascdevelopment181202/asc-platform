@@ -57,6 +57,9 @@ export const isBrand = (q: string, terms: string[]) => {
 function serviceWords(service: string): string[] {
   return service.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w));
 }
+const FILLER = new Set(["near", "best", "local", "company", "companies", "contractor", "contractors", "specialist", "specialists", "uk", "in", "on", "of", "to", "a", "my", "me", "top", "rated", "affordable", "professional", "free", "online", "area"]);
+/** The words that say what a search is about: no filler like "near me", "best" or "company". */
+export const contentWords = (q: string) => [...new Set(q.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w) && !FILLER.has(w)))];
 /** Loose match so "driveways" matches "driveway" and "paving" matches "pave". */
 const stem = (w: string) => w.replace(/(ing|s|es)$/, "");
 const mentions = (text: string, word: string) => text.includes(stem(word));
@@ -301,6 +304,44 @@ export function detectSearch(input: DetectInput): DetectOutput {
   }
   gaps.sort((a, b) => b.impressions - a.impressions);
   findings.push(...gaps.slice(0, 6).map((g) => g.f));
+
+  // 11. Searches Google already shows the site for, where no page is about them: the home page or an unrelated
+  //     page is doing the work. Not limited to the services and towns in the setup, so new demand shows up too.
+  const raised = new Set(findings.map((f) => f.dedupe));
+  const covered = (words: string[]) => paths.some((p) => words.filter((w) => mentions(p, w)).length >= Math.min(2, words.length));
+  const orphans = new Map<string, { rows: Row[]; impressions: number; clicks: number; page: string; words: string[] }>();
+  for (const r of q28.cur) {
+    if (r.impressions < NOISE.minImpressions || r.position <= 3 || isBrand(r.key, terms) || isPrice(r.key) || isComparison(r.key) || isQuestion(r.key)) continue;
+    const words = contentWords(r.key);
+    if (!words.length || words.length > 5) continue;
+    const page = pageFor(r.key) ?? "/";
+    const onTopic = page !== "/" && words.some((w) => mentions(page.toLowerCase(), w));
+    if (onTopic || covered(words)) continue;
+    const key = [...words].sort().join("-");
+    const cur = orphans.get(key) ?? { rows: [], impressions: 0, clicks: 0, page, words };
+    cur.rows.push(r);
+    cur.impressions += r.impressions;
+    cur.clicks += r.clicks;
+    orphans.set(key, cur);
+  }
+  const orphanList = [...orphans.values()].sort((a, b) => b.impressions - a.impressions);
+  let orphanCount = 0;
+  for (const o of orphanList) {
+    if (orphanCount >= 5) break;
+    const top = o.rows.sort((a, b) => b.impressions - a.impressions)[0];
+    const target = `/${slug(o.words.join(" "))}`;
+    const dedupe = `new_page:q-${slug(o.words.join(" "))}`;
+    if (raised.has(dedupe) || [...raised].some((d) => d.startsWith("new_page:") && o.words.every((w) => d.includes(stem(w))))) continue;
+    orphanCount++;
+    findings.push(
+      make(cfg, "new_page", "Content", dedupe, `Build a page for "${top.key}": Google shows the site for it ${o.impressions} times a month with no page about it.`, {
+        why: `In ${period}, searches like "${top.key}" showed the site ${o.impressions} times at an average position of ${pos(top.position)} and got ${o.clicks} click${o.clicks === 1 ? "" : "s"}. The page Google picks is ${nice(o.page)}, which isn't about this. A page made for the search usually climbs into the top 3.`,
+        numbers: o.rows.slice(0, 5).map((r) => ({ label: r.key, value: `${r.impressions} impressions, position ${pos(r.position)}, ${r.clicks} clicks` })),
+        queries: o.rows.slice(0, 6).map((r) => r.key),
+        page: o.page,
+      }, { clicks: Math.max(1, o.impressions * expectedCtr(3) - o.clicks) }, { confidence: o.impressions >= 60 ? "High" : "Medium", page: target, lead: [{ label: "A page for the search reaching the top 3", value: `about ${pct(expectedCtr(3))} of ${o.impressions} impressions`, assumed: true }] }),
+    );
+  }
 
   return { findings, tooEarly, siteDrop, brand };
 }

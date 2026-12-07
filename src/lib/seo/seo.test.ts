@@ -271,3 +271,24 @@ test("on a Claude Design site, a new page becomes a Claude Design task, never an
   assert.equal(out.draft!.steps![2].url, "https://github.com/acme/site/upload/main");
   assert.ok(NEEDS_DESIGN.includes("answer_block") && !NEEDS_DESIGN.includes("title_rewrite"));
 });
+
+test("searches the site shows for with no page about them become build-a-page cards", () => {
+  const qp = [
+    { query: "tarmac driveways watford", page: "https://example.com/", clicks: 0, impressions: 90, position: 14 },
+    { query: "block paving watford", page: "https://example.com/block-paving-watford", clicks: 4, impressions: 200, position: 6 },
+  ];
+  const out = detectSearch(base({ q28: { cur: [row("tarmac driveways watford", 0, 90, 14), row("block paving watford", 4, 200, 6), row("hartley paving", 9, 40, 1)], prev: [] }, qp }));
+  const pages = out.findings.filter((f) => f.dedupe.startsWith("new_page:q-"));
+  assert.equal(pages.length, 1);
+  assert.match(pages[0].summary, /tarmac driveways watford/);
+  assert.equal(pages[0].draft?.page, "/tarmac-driveways-watford");
+  assert.equal(pages[0].detail.confidence, "High");
+});
+
+test("no build-a-page card when a page already covers the search, or for brand and tiny searches", () => {
+  const qp = [{ query: "block paving watford", page: "https://example.com/", clicks: 0, impressions: 90, position: 9 }];
+  const covered = detectSearch(base({ q28: { cur: [row("block paving watford", 0, 90, 9)], prev: [] }, qp }));
+  assert.equal(covered.findings.filter((f) => f.dedupe.startsWith("new_page:q-")).length, 0);
+  const small = detectSearch(base({ q28: { cur: [row("resin bound patio bushey", 0, 5, 20), row("hartley paving reviews", 0, 80, 4)], prev: [] } }));
+  assert.equal(small.findings.filter((f) => f.dedupe.startsWith("new_page:q-")).length, 0);
+});
