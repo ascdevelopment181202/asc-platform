@@ -9,7 +9,7 @@ export const maxDuration = 120;
 
 const dayName = () => new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" });
 
-const go = "inline-flex items-center rounded-md bg-go px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17573a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
+const go = "inline-flex items-center rounded-md bg-go px-3 py-1.5 text-sm font-medium text-neutral-950 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
 const quiet = "inline-flex items-center rounded-md px-2.5 py-1.5 text-sm text-muted hover:bg-ground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
 const plain = "inline-flex items-center rounded-md border border-rule px-3 py-1.5 text-sm hover:bg-ground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
 
