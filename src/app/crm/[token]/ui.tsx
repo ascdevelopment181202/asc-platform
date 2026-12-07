@@ -56,11 +56,22 @@ export function Avatar({ name, seed, size = "h-9 w-9 text-xs" }: { name: string 
 }
 
 /** A WhatsApp link for a real phone number, or null for Messenger/Instagram ids. */
-export function waLink(phone: string | null | undefined, text?: string) {
-  if (!phone || !/^\+\d{8,15}$/.test(phone)) return null;
-  return `https://wa.me/${phone.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+/** A dialable +44... number from what a lead typed (07..., 7..., 44..., +44...), or null for Messenger/Instagram ids. */
+export function e164(phone: string | null | undefined): string | null {
+  if (!phone) return null;
+  const p = phone.replace(/[\s().-]/g, "");
+  if (/^\+\d{8,15}$/.test(p)) return p;
+  if (/^0\d{10}$/.test(p)) return `+44${p.slice(1)}`;
+  if (/^44\d{10}$/.test(p)) return `+${p}`;
+  if (/^7\d{9}$/.test(p)) return `+44${p}`;
+  return null;
 }
-export const isRealPhone = (p: string | null | undefined) => !!p && /^\+\d{8,15}$/.test(p);
+export function waLink(phone: string | null | undefined, text?: string) {
+  const p = e164(phone);
+  if (!p) return null;
+  return `https://wa.me/${p.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
+export const isRealPhone = (p: string | null | undefined) => !!e164(p);
 
 async function navCounts(clientId: string) {
   const now = new Date().toISOString();
