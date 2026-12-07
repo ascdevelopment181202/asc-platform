@@ -9,6 +9,7 @@ import { ASSETS_BUCKET } from "./env";
 import { checkPhoto, leadThanksText } from "./lead-text";
 import { sendSms } from "./sms";
 import { clientLabel } from "./clients";
+import { pushLeadToMonday } from "./monday";
 
 export type EnquiryInput = {
   siteId: string;
@@ -172,6 +173,13 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
   } catch (err) {
     console.error("Lead email failed", err);
   }
+
+  // Copy to the client's own CRM board if they've connected Monday.com (never blocks or breaks the lead).
+  await pushLeadToMonday(client.id, {
+    name, phone: normalizePhone(phone, client.country) || phone || null, email: email || null, postcode: postcode || null, service: service || null, message: message || null,
+    photos: photoPaths.length, page: path || null, crmUrl: contactId ? `${process.env.APP_URL?.replace(/\/$/, "") || "https://app.ascdev.tech"}/crm/${client.dashboard_token}/c/${contactId}` : null,
+    date: new Date().toLocaleDateString("en-CA", { timeZone: client.timezone || "Europe/London" }),
+  }).catch(() => null);
 
   await db().rpc("track_seo_event", { p_token: token, p_kind: "form", p_path: path.startsWith("/") ? path : "/", p_source: "direct" }).then(undefined, () => null);
   const e164 = normalizePhone(phone, client.country);

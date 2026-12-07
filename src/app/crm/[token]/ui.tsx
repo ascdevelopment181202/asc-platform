@@ -25,6 +25,7 @@ const PATHS: Record<string, string> = {
   bell: "M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4",
   pound: "M17 19H7c2-2 2-4 2-7V9a3 3 0 0 1 6-1M7 13h7",
   spark: "M3 17l5-5 4 4 8-8M15 8h5v5",
+  settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1",
 };
 
 export function Icon({ name, className = "h-4 w-4" }: { name: keyof typeof PATHS | string; className?: string }) {
@@ -112,6 +113,7 @@ export async function Shell({ token, clientId, business, active, title, subtitle
           <a href={`/crm/${token}/export?type=leads`} className="flex items-center gap-3 rounded-xl px-3 py-2 text-neutral-400 hover:bg-white/5 hover:text-white"><Icon name="download" />Leads (CSV)</a>
           <a href={`/crm/${token}/export?type=customers`} className="flex items-center gap-3 rounded-xl px-3 py-2 text-neutral-400 hover:bg-white/5 hover:text-white"><Icon name="download" />Customers (CSV)</a>
           <Link href={`/m/${token}/report`} className="flex items-center gap-3 rounded-xl px-3 py-2 text-neutral-400 hover:bg-white/5 hover:text-white"><Icon name="report" />Weekly report</Link>
+          <Link href={`/crm/${token}/settings`} className="flex items-center gap-3 rounded-xl px-3 py-2 text-neutral-400 hover:bg-white/5 hover:text-white"><Icon name="settings" />Settings</Link>
         </div>
       </aside>
       <div className="min-w-0 flex-1 pb-20 md:pb-0">
