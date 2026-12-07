@@ -118,7 +118,7 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/admin" className="text-sm text-neutral-500 hover:underline">← All clients</Link>
+        <Link href="/admin/clients" className="text-sm text-neutral-500 hover:underline">All clients</Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold">{clientLabel(c)}</h1>
           <StatusPill status={c.status} />

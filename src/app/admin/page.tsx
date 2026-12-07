@@ -1,197 +1,216 @@
 import Link from "next/link";
-import { db, type Client, type Task } from "@/lib/supabase";
-import { clientLabel } from "@/lib/clients";
-import { addClientManually, addClientQuietly, addTask, completeTask } from "./actions";
-import { btn, btnQuiet, Countdown, fmt, input, StatusPill } from "./ui";
-import { googleAccount } from "@/lib/google";
-import { googleEnabled, seoEnv } from "@/lib/env";
-import { listActions } from "@/lib/seo/store";
-import { US_CARRIERS, US_TIMEZONES } from "@/lib/onboarding-fields";
+import { today, type ClientRow, type TodayItem } from "@/lib/admin-today";
+import { approve, dismiss, done, writeNow } from "./seo/actions";
+import { completeTask } from "./actions";
+import { draftReviewReply, postReviewReply, skipReview } from "./today-actions";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 120;
 
-const ORDER = ["building", "awaiting_form", "past_due", "live", "cancelled"];
+const gbp = (n: number) => `£${Math.round(n).toLocaleString("en-GB")}`;
+const dayName = () => new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" });
 
-export default async function AdminHome({ searchParams }: { searchParams: Promise<{ google?: string }> }) {
-  const { google: googleMsg } = await searchParams;
-  const gAccount = googleEnabled() ? await googleAccount() : null;
-  const [{ data: clients }, { data: tasks }] = await Promise.all([
-    db().from("clients").select("*").order("paid_at", { ascending: false }).returns<Client[]>(),
-    db().from("tasks").select("*").is("done_at", null).order("due_at", { ascending: true, nullsFirst: false }).returns<Task[]>(),
-  ]);
-  const seoOpen = seoEnv.on() ? await listActions({ statuses: ["new"], limit: 300 }).catch(() => []) : [];
-  const all = (clients ?? []).sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
-  const byId = new Map(all.map((c) => [c.id, c]));
-  const count = (s: string) => all.filter((c) => c.status === s).length;
+const go = "inline-flex items-center rounded-md bg-go px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17573a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
+const quiet = "inline-flex items-center rounded-md px-2.5 py-1.5 text-sm text-muted hover:bg-ground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go";
 
+function headline(items: TodayItem[], value: number) {
+  if (!items.length) return "Nothing needs you today. Everything else is running in the background.";
+  const n = items.length;
+  const worth = value >= 50 ? ` Clearing them is worth about ${gbp(value)} a month in new work.` : "";
+  return `${n} thing${n === 1 ? " needs" : "s need"} you.${worth}`;
+}
+
+export default async function Today({ searchParams }: { searchParams: Promise<{ msg?: string; google?: string }> }) {
+  const { msg, google } = await searchParams;
+  const t = await today();
+  const flash = msg ?? google;
   return (
-    <div className="space-y-10">
-      {googleMsg && <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{googleMsg}</p>}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">
-        <div>
-          <p className="text-sm font-medium">Google (Search Console and Business Profile)</p>
-          <p className="text-xs text-neutral-500">
-            {!googleEnabled()
-              ? "Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel to turn this on."
-              : gAccount
-                ? `Connected as ${gAccount.email ?? "your Google account"} on ${fmt(gAccount.connected_at)}. Rankings and profile numbers are on.`
-                : "Not connected. Connect the Google account that manages your clients' Search Console and Business Profiles."}
-          </p>
-        </div>
-        {googleEnabled() && (
-          <a href="/admin/google/start" className={gAccount ? btnQuiet : btn}>{gAccount ? "Reconnect" : "Connect Google"}</a>
-        )}
+    <div className="space-y-12">
+      <section className="max-w-3xl">
+        <p className="text-sm text-muted">{dayName()}</p>
+        <h1 className="mt-2 text-[2rem] font-semibold leading-[1.15] tracking-tight text-balance sm:text-[2.5rem]">{headline(t.items, t.value)}</h1>
+        {flash && <p role="status" className="mt-4 border-l-2 border-go pl-3 text-sm">{flash}</p>}
       </section>
-      {seoEnv.on() && (
-        <Link href="/admin/seo" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4 hover:bg-neutral-50">
-          <div>
-            <p className="text-sm font-medium">
-              SEO: {seoOpen.length} to approve{seoOpen.some((a) => a.detail.alert) ? `, ${seoOpen.filter((a) => a.detail.alert).length} alert${seoOpen.filter((a) => a.detail.alert).length === 1 ? "" : "s"}` : ""}
-            </p>
-            <p className="text-xs text-neutral-500">{seoOpen[0] ? seoOpen[0].summary : "Nothing waiting. The next check runs at 5am."}</p>
-          </div>
-          <span className={btnQuiet}>Open the inbox</span>
-        </Link>
+
+      {t.problems.length > 0 && (
+        <section aria-label="Stopped" className="space-y-2">
+          {t.problems.map((p, i) => (
+            <div key={i} className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-stop-soft px-4 py-3 text-sm text-stop">
+              <span>{p.text}</span>
+              {p.href && <a href={p.href} className="font-medium underline underline-offset-2">{p.action ?? "Fix"}</a>}
+            </div>
+          ))}
+        </section>
       )}
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Stat label="Building" value={count("building")} />
-        <Stat label="Awaiting form" value={count("awaiting_form")} />
-        <Stat label="Live" value={count("live")} />
-        <Stat label="Open tasks" value={tasks?.length ?? 0} />
-      </section>
 
-      <section>
-        <h2 className="text-lg font-semibold">Tasks</h2>
-        <div className="mt-3 divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white">
-          {(tasks ?? []).length === 0 && <p className="p-4 text-sm text-neutral-500">Nothing open.</p>}
-          {(tasks ?? []).map((t) => {
-            const c = t.client_id ? byId.get(t.client_id) : undefined;
-            return (
-              <div key={t.id} className="flex items-center justify-between gap-4 p-4">
-                <div>
-                  <p className="text-sm font-medium">{t.title}</p>
-                  <p className="text-xs text-neutral-500">
-                    {c && (
-                      <Link className="underline" href={`/admin/clients/${c.id}`}>
-                        {clientLabel(c)}
-                      </Link>
-                    )}
-                    {t.due_at && <> · due {fmt(t.due_at)} · <Countdown due={t.due_at} /></>}
-                  </p>
-                </div>
-                <form action={completeTask}>
-                  <input type="hidden" name="taskId" value={t.id} />
-                  <button className={btnQuiet}>Done</button>
-                </form>
-              </div>
-            );
-          })}
-        </div>
-        <form action={addTask} className="mt-3 flex flex-wrap gap-2">
-          <input name="title" placeholder="New task" className={`${input} flex-1`} required />
-          <input name="due" type="datetime-local" className={input} />
-          <button className={btnQuiet}>Add</button>
-        </form>
-      </section>
-
-      <section>
-        <h2 className="text-lg font-semibold">Clients</h2>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-neutral-200 bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-neutral-100 text-xs uppercase tracking-wide text-neutral-600">
-              <tr>
-                <th className="px-4 py-3">Client</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Paid</th>
-                <th className="px-4 py-3">Form in</th>
-                <th className="px-4 py-3">Build deadline</th>
-                <th className="px-4 py-3">Live site</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-200">
-              {all.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="px-4 py-6 text-neutral-500">
-                    No clients yet. They appear here automatically when someone pays.
-                  </td>
-                </tr>
-              )}
-              {all.map((c) => (
-                <tr key={c.id} className="hover:bg-neutral-50">
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/clients/${c.id}`} className="font-medium underline-offset-2 hover:underline">
-                      {clientLabel(c)}
-                    </Link>
-                    <p className="text-xs text-neutral-500">{c.email}</p>
-                  </td>
-                  <td className="px-4 py-3"><StatusPill status={c.status} /></td>
-                  <td className="px-4 py-3">{fmt(c.paid_at)}</td>
-                  <td className="px-4 py-3">{fmt(c.form_submitted_at)}</td>
-                  <td className="px-4 py-3">{c.status === "building" ? <Countdown due={c.build_due_at} /> : "-"}</td>
-                  <td className="px-4 py-3">
-                    {c.live_url ? <a className="text-blue-700 underline" href={c.live_url} target="_blank" rel="noreferrer">Open</a> : "-"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-lg font-semibold">Add a client manually</h2>
-        <p className="mt-1 text-sm text-neutral-500">For clients who paid outside Stripe checkout. This sends the welcome email straight away.</p>
-        <form action={addClientManually} className="mt-3 grid gap-2 sm:grid-cols-5">
-          <input name="businessName" placeholder="Business name" className={input} />
-          <input name="fullName" placeholder="Contact name" className={input} />
-          <input name="email" type="email" placeholder="Email" className={input} required />
-          <input name="phone" placeholder="Phone" className={input} />
-          <button className={btn}>Add and send welcome</button>
-        </form>
-      </section>
-
-      <section>
-        <h2 className="text-lg font-semibold">Add an existing client quietly</h2>
-        <p className="mt-1 text-sm text-neutral-500">
-          For clients you&apos;re setting up yourself. Nothing is sent to them: no welcome email, no form reminders. You set up their phone on their page and choose when they hear about it.
-        </p>
-        <form action={addClientQuietly} className="mt-3 grid gap-2 sm:grid-cols-3">
-          <input name="businessName" placeholder="Business name" className={input} required />
-          <input name="fullName" placeholder="Contact name" className={input} required />
-          <input name="email" type="email" placeholder="Email" className={input} required />
-          <input name="mobile" placeholder="Their mobile (07... or +1 for US)" className={input} required />
-          <select name="country" defaultValue="GB" className={input}>
-            <option value="GB">UK client</option>
-            <option value="US">US client</option>
-          </select>
-          <select name="usTimezone" defaultValue="Eastern" className={input}>
-            {Object.keys(US_TIMEZONES).map((k) => (
-              <option key={k} value={k}>US time zone: {k}</option>
+      {t.items.length > 0 && (
+        <section id="queue" aria-label="Needs you">
+          <ol className="divide-y divide-rule overflow-hidden rounded-lg border border-rule bg-white">
+            {t.items.map((i) => (
+              <li key={`${i.kind}-${i.id}`}>
+                {i.kind === "seo" ? <SeoRow i={i} /> : i.kind === "review" ? <ReviewRow i={i} /> : <TaskRow i={i} />}
+              </li>
             ))}
-          </select>
-          <select name="carrier" defaultValue="" className={input}>
-            <option value="">US carrier (if US)</option>
-            {US_CARRIERS.map((k) => (
-              <option key={k} value={k}>{k}</option>
-            ))}
-          </select>
-          <input name="liveUrl" type="url" placeholder="Live website (optional)" className={input} />
-          <input name="reviewUrl" type="url" placeholder="Google review link (optional)" className={input} />
-          <label className="flex items-center gap-2 text-sm sm:col-span-3">
-            <input type="checkbox" name="emergency" /> They do emergency call-outs (after-hours text offers &ldquo;reply URGENT&rdquo;)
-          </label>
-          <button className={`${btn} sm:col-span-3`}>Add quietly</button>
-        </form>
+          </ol>
+        </section>
+      )}
+
+      <section aria-labelledby="clients">
+        <div className="flex items-baseline justify-between">
+          <h2 id="clients" className="text-lg font-semibold tracking-tight">Clients</h2>
+          <Link href="/admin/clients" className="text-sm text-muted hover:text-ink">All clients and onboarding</Link>
+        </div>
+        <ClientBoard rows={t.rows} />
       </section>
+
+      <Background linked={t.linkLast} account={t.account?.email ?? null} />
     </div>
   );
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+function Row({ client, children, aside }: { client: string | null; children: React.ReactNode; aside: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-neutral-200 bg-white p-4">
-      <p className="text-xs uppercase tracking-wide text-neutral-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold">{value}</p>
+    <div className="grid gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-[9rem_1fr_auto]">
+      <p className="truncate pt-0.5 text-sm text-muted">{client ?? "ASC"}</p>
+      <div className="min-w-0">{children}</div>
+      <div className="flex flex-wrap items-start gap-1 sm:justify-end">{aside}</div>
     </div>
+  );
+}
+
+function Hidden({ id, field = "id" }: { id: string; field?: string }) {
+  return (
+    <>
+      <input type="hidden" name={field} value={id} />
+      <input type="hidden" name="back" value="/admin#queue" />
+    </>
+  );
+}
+
+function SeoRow({ i }: { i: Extract<TodayItem, { kind: "seo" }> }) {
+  const label = i.state === "write" ? "Write it" : i.state === "manual" ? "Mark done" : i.state === "failed" ? "Try again" : "Approve";
+  const action = i.state === "write" ? writeNow : i.state === "manual" ? done : approve;
+  return (
+    <Row
+      client={i.client}
+      aside={
+        <>
+          <form action={action}><Hidden id={i.id} /><button className={go}>{label}</button></form>
+          <Link href={`/admin/seo/${i.clientId}#a-${i.id}`} className={quiet}>See it</Link>
+          <form action={dismiss}><Hidden id={i.id} /><button className={quiet}>Skip</button></form>
+        </>
+      }
+    >
+      <p className="font-medium leading-snug">{i.title}</p>
+      {i.why && <p className="mt-1 line-clamp-2 text-sm text-muted">{i.why}</p>}
+      <p className="mt-2 text-sm">
+        {i.value >= 50 && <span className="text-go">About {gbp(i.value)} a month</span>}
+        {i.value >= 50 && (i.state !== "ready" || i.minutes) ? <span className="text-muted">, </span> : null}
+        {i.state === "write" && <span className="text-muted">Claude writes it first, then you approve</span>}
+        {i.state === "manual" && <span className="text-muted">A {i.minutes ?? 5}-minute job by hand, steps inside</span>}
+        {i.state === "failed" && <span className="text-stop">Last attempt failed, see it for why</span>}
+      </p>
+    </Row>
+  );
+}
+
+function Stars({ n }: { n: number | null }) {
+  if (!n) return null;
+  return <span aria-label={`${n} out of 5 stars`} className={n <= 3 ? "text-stop" : "text-look"}>{"★".repeat(n)}<span className="text-rule">{"★".repeat(5 - n)}</span></span>;
+}
+
+function ReviewRow({ i }: { i: Extract<TodayItem, { kind: "review" }> }) {
+  return (
+    <Row client={i.client} aside={<form action={skipReview}><Hidden id={i.id} /><button className={quiet}>Skip</button></form>}>
+      <p className="font-medium leading-snug">
+        Reply to {i.reviewer}&rsquo;s review <Stars n={i.rating} />
+      </p>
+      {i.comment ? <blockquote className="mt-1 line-clamp-3 text-sm text-muted">&ldquo;{i.comment}&rdquo;</blockquote> : <p className="mt-1 text-sm text-muted">A rating with no text.</p>}
+      {i.draft ? (
+        <form action={postReviewReply} className="mt-3 space-y-2">
+          <input type="hidden" name="id" value={i.id} />
+          <label className="sr-only" htmlFor={`r-${i.id}`}>Reply</label>
+          <textarea id={`r-${i.id}`} name="reply" defaultValue={i.draft} rows={3} className="w-full max-w-2xl rounded-md border border-rule bg-white px-3 py-2 text-sm focus:border-go focus:outline-none" />
+          <button className={go}>Post reply on Google</button>
+        </form>
+      ) : (
+        <form action={draftReviewReply} className="mt-3"><input type="hidden" name="id" value={i.id} /><button className={go}>Write a reply</button></form>
+      )}
+    </Row>
+  );
+}
+
+function TaskRow({ i }: { i: Extract<TodayItem, { kind: "task" }> }) {
+  const late = i.alert;
+  return (
+    <Row client={i.client} aside={<form action={completeTask}><input type="hidden" name="taskId" value={i.id} /><button className={go}>Done</button></form>}>
+      <p className="font-medium leading-snug">{i.title}</p>
+      {i.due && <p className={`mt-1 text-sm ${late ? "text-stop" : "text-muted"}`}>{late ? "Overdue since " : "Due "}{new Date(i.due).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })}</p>}
+    </Row>
+  );
+}
+
+const DOT: Record<ClientRow["health"], string> = { good: "bg-go", watch: "bg-look", act: "bg-stop" };
+
+function Change({ m }: { m: { now: number; before: number } | null }) {
+  if (!m) return <span className="text-muted">-</span>;
+  const diff = m.now - m.before;
+  const pct = m.before ? Math.round((diff / m.before) * 100) : null;
+  return (
+    <span>
+      {m.now}
+      {pct !== null && Math.abs(pct) >= 5 && <span className={`ml-1.5 text-xs ${diff > 0 ? "text-go" : "text-stop"}`}>{diff > 0 ? "up" : "down"} {Math.abs(pct)}%</span>}
+    </span>
+  );
+}
+
+function ClientBoard({ rows }: { rows: ClientRow[] }) {
+  if (!rows.length) return <p className="mt-3 text-sm text-muted">No live clients yet.</p>;
+  return (
+    <div className="mt-3 overflow-x-auto rounded-lg border border-rule bg-white">
+      <table className="w-full min-w-[640px] text-sm">
+        <thead className="text-left text-muted">
+          <tr className="border-b border-rule">
+            <th className="px-5 py-2.5 font-normal">Client</th>
+            <th className="px-3 py-2.5 font-normal">Clicks from Google, 4 weeks</th>
+            <th className="px-3 py-2.5 font-normal">Calls from profile, 4 weeks</th>
+            <th className="px-3 py-2.5 font-normal">Reviews</th>
+            <th className="px-5 py-2.5 text-right font-normal">Waiting on you</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-rule">
+          {rows.map((r) => (
+            <tr key={r.id} className="hover:bg-ground/60">
+              <td className="px-5 py-3">
+                <Link href={`/admin/seo/${r.id}`} className="flex items-center gap-2.5 font-medium hover:underline">
+                  <span aria-hidden className={`size-2 shrink-0 rounded-full ${DOT[r.health]}`} />
+                  {r.name}
+                </Link>
+                <p className={`ml-[18px] text-xs ${r.health === "act" ? "text-stop" : r.health === "watch" ? "text-look" : "text-muted"}`}>{r.note}</p>
+              </td>
+              <td className="px-3 py-3">{r.linked.gsc ? <Change m={r.clicks} /> : <span className="text-muted">Not linked</span>}</td>
+              <td className="px-3 py-3">{r.linked.gbp ? <Change m={r.calls} /> : <span className="text-muted">Not linked</span>}</td>
+              <td className="px-3 py-3">{r.reviews ?? "-"}{r.rating ? <span className="ml-1.5 text-xs text-muted">{r.rating.toFixed(1)}★</span> : null}</td>
+              <td className="px-5 py-3 text-right">{r.open ? <a href="#queue" className="font-medium">{r.open}</a> : <span className="text-muted">0</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Background({ linked, account }: { linked: { at: string; linked: string[]; unmatched: string[] } | null; account: string | null }) {
+  return (
+    <section aria-labelledby="bg" className="max-w-3xl text-sm text-muted">
+      <h2 id="bg" className="font-medium text-ink">Running on its own</h2>
+      <p className="mt-1">
+        Every morning from 5am each client&rsquo;s site, Search Console and Business Profile are checked and new cards land here. Reviews sync every 30 minutes, map rankings scan on Mondays, and approved changes go live through pull requests with a preview.
+        {account ? ` Google: ${account}.` : ""}
+      </p>
+      {linked && linked.unmatched.length > 0 && (
+        <p className="mt-2">Still waiting for Google access: {linked.unmatched.join("; ")}. Share the property or profile with the Google account above and it links itself the next morning.</p>
+      )}
+    </section>
   );
 }

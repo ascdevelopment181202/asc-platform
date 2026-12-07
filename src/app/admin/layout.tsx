@@ -1,37 +1,25 @@
-import Link from "next/link";
+import { Schibsted_Grotesk } from "next/font/google";
 import { seoEnv } from "@/lib/env";
+import { AdminNav } from "./nav";
 
 export const metadata = { title: "ASC Admin", robots: { index: false } };
 
+const grotesk = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-admin" });
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const links = [
+    { href: "/admin", label: "Today" },
+    { href: "/admin/clients", label: "Clients" },
+    ...(seoEnv.on() ? [{ href: "/admin/seo", label: "SEO" }, { href: "/admin/gbp", label: "Google Profile" }] : []),
+    { href: "/admin/usage", label: "Costs" },
+    { href: "/admin/guide", label: "Guide" },
+  ];
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900">
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/admin" className="font-semibold">
-            ASC Platform
-          </Link>
-          <nav className="flex items-center gap-2">
-            <Link href="/admin" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
-              Clients
-            </Link>
-            {seoEnv.on() && (
-              <Link href="/admin/seo" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
-                SEO
-              </Link>
-            )}
-            {seoEnv.on() && (
-              <Link href="/admin/gbp" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
-                Google Profile
-              </Link>
-            )}
-            <Link href="/admin/usage" className="rounded-lg px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
-              Costs
-            </Link>
-            <Link href="/admin/guide" className="flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-700">
-              <span aria-hidden>🧭</span> Guide
-            </Link>
-          </nav>
+    <div className={`${grotesk.className} min-h-screen bg-ground text-ink [font-variant-numeric:tabular-nums]`}>
+      <header className="border-b border-rule bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3">
+          <span className="text-[15px] font-semibold tracking-tight">ASC</span>
+          <AdminNav links={links} />
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-6 py-8">{children}</main>
