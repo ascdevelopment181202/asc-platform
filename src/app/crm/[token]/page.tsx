@@ -10,7 +10,7 @@ import { daysAgoIso, loadClient } from "../../m/[token]/data";
 import { NotificationsToggle } from "../../m/[token]/notifications";
 import { vapidPublicKey } from "@/lib/push";
 import { Board, StagePicker, type BoardCard } from "./board";
-import { Avatar, Card, Icon, Shell, SourceBadge, Stat, WhatsAppIcon, ago, btnQuiet, isRealPhone, money, waLink, when } from "./ui";
+import { Avatar, Card, Icon, Shell, SourceBadge, Stat, WhatsAppIcon, ago, btnQuiet, isRealPhone, money, waLink, when, e164 } from "./ui";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +37,7 @@ async function boardData(c: { id: string; country?: string | null }) {
   for (const r of rows) {
     if (!r.stage) continue;
     const src = LEAD_SOURCES.find((s) => s.key === (sources.get(r.id) ?? "other"))!;
-    cols[r.stage].push({ id: r.id, name: r.name || displayPhone(r.phone), phone: isRealPhone(r.phone) ? r.phone : null, phoneLabel: displayPhone(r.phone), preview: r.last_message_preview ?? "", valuePence: r.job_value_pence, age: ago(r.stage_changed_at ?? r.last_message_at ?? r.created_at), wa: waLink(r.phone), source: src.label, sourceTone: src.tone });
+    cols[r.stage].push({ id: r.id, name: r.name || displayPhone(r.phone), phone: e164(r.phone), phoneLabel: displayPhone(r.phone), preview: r.last_message_preview ?? "", valuePence: r.job_value_pence, age: ago(r.stage_changed_at ?? r.last_message_at ?? r.created_at), wa: waLink(r.phone), source: src.label, sourceTone: src.tone });
   }
   return { cols, rows };
 }
@@ -160,7 +160,7 @@ export default async function Leads({ params, searchParams }: { params: Promise<
                     <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center">
                       {e.contactId && <StagePicker token={token} contactId={e.contactId} stage={e.stage} />}
                       <div className="flex items-center gap-1">
-                        {isRealPhone(e.phone) && <a href={`tel:${e.phone}`} aria-label={`Call ${name}`} className="rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"><Icon name="phone" /></a>}
+                        {isRealPhone(e.phone) && <a href={`tel:${e164(e.phone)}`} aria-label={`Call ${name}`} className="rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"><Icon name="phone" /></a>}
                         {e.contactId && <Link href={`/m/${token}/c/${e.contactId}`} aria-label={`Text ${name}`} className="rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"><Icon name="text" /></Link>}
                         {wa && <a href={wa} target="_blank" rel="noopener" aria-label={`WhatsApp ${name}`} className="rounded-lg p-2 text-[#128c4b] hover:bg-emerald-50"><WhatsAppIcon /></a>}
                       </div>

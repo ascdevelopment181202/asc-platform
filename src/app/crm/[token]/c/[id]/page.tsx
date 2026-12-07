@@ -10,7 +10,7 @@ import { contactEnquiries } from "@/lib/enquiry-view";
 import { EnquiryCard } from "../../../../m/[token]/enquiry-card";
 import { loadClient, loadContact } from "../../../../m/[token]/data";
 import { moveStage, newTask, saveDetails, tickTask, writeNote } from "../../actions";
-import { Avatar, Card, Flash, Icon, Shell, SourceBadge, StageBadge, WhatsAppIcon, btn, btnQuiet, btnWa, input, isRealPhone, money, waLink, when } from "../../ui";
+import { Avatar, Card, Flash, Icon, Shell, SourceBadge, StageBadge, WhatsAppIcon, btn, btnQuiet, btnWa, input, isRealPhone, money, waLink, when, e164 } from "../../ui";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +51,7 @@ export default async function Customer({ params, searchParams }: { params: Promi
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            {isRealPhone(contact.phone) && <a className={btnQuiet} href={`tel:${contact.phone}`}><Icon name="phone" />Call</a>}
+            {isRealPhone(contact.phone) && <a className={btnQuiet} href={`tel:${e164(contact.phone)}`}><Icon name="phone" />Call</a>}
             <Link className={btn} href={`/m/${token}/c/${contact.id}`}><Icon name="text" />Message</Link>
             {wa && <a className={btnWa} href={wa} target="_blank" rel="noopener"><WhatsAppIcon />WhatsApp</a>}
             {contact.email && <a className={btnQuiet} href={`mailto:${contact.email}`}><Icon name="mail" />Email</a>}
