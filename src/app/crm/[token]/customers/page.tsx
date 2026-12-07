@@ -32,7 +32,7 @@ export default async function Customers({ params, searchParams }: { params: Prom
   const byStage = (s: Stage) => (totals ?? []).filter((t) => t.stage === s).length;
 
   return (
-    <Shell token={token} business={clientLabel(c)} active="customers" title="Customers" actions={<><a className={btnQuiet} href={`/crm/${token}/export?type=customers`}>Export CSV</a><Link className={btn} href={`/m/${token}/contacts/new`}>Add customer</Link></>}>
+    <Shell token={token} clientId={c.id} business={clientLabel(c)} active="customers" title="Customers" actions={<><a className={btnQuiet} href={`/crm/${token}/export?type=customers`}>Export CSV</a><Link className={btn} href={`/m/${token}/contacts/new`}>Add customer</Link></>}>
       <div className="flex flex-wrap gap-2">
         <Link href={`/crm/${token}/customers`} className={`rounded-full px-3 py-1.5 text-sm ${!stage ? "bg-neutral-900 text-white" : "bg-white text-neutral-700 ring-1 ring-neutral-200"}`}>All {(totals ?? []).length}</Link>
         {STAGES.map((s) => (

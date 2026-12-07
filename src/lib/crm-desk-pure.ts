@@ -46,3 +46,43 @@ const cell = (v: unknown) => {
 export function toCsv(headers: string[], rows: unknown[][]): string {
   return "﻿" + [headers, ...rows].map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 }
+
+export type LeadBucket = { key: string; label: string; total: number; bySource: Partial<Record<LeadSource, number>> };
+
+/** Leads per day (or per week past 31 days) for the chart on the leads page, oldest first, empty buckets kept. */
+export function bucketLeads(events: { at: string; source: LeadSource }[], days: number, tz: string, now = new Date()): LeadBucket[] {
+  const weekly = days > 31;
+  const dayKey = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: tz });
+  const out: LeadBucket[] = [];
+  const index = new Map<string, LeadBucket>();
+  const step = weekly ? 7 : 1;
+  const n = Math.ceil(days / step);
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * step * 86400_000);
+    const key = dayKey(d);
+    const label = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: tz });
+    const b: LeadBucket = { key, label, total: 0, bySource: {} };
+    out.push(b);
+    index.set(key, b);
+  }
+  for (const e of events) {
+    const at = new Date(e.at);
+    let b: LeadBucket | undefined;
+    if (weekly) {
+      const ageDays = Math.floor((now.getTime() - at.getTime()) / 86400_000);
+      const slot = n - 1 - Math.floor(ageDays / 7);
+      b = slot >= 0 ? out[slot] : undefined;
+    } else b = index.get(dayKey(at));
+    if (!b) continue;
+    b.total++;
+    b.bySource[e.source] = (b.bySource[e.source] ?? 0) + 1;
+  }
+  return out;
+}
+
+/** "+25%" style change between two periods, or null when there's nothing to compare against. */
+export function changeLabel(cur: number, prev: number): { up: boolean; text: string } | null {
+  if (!prev) return cur ? { up: true, text: "New" } : null;
+  const pct = Math.round(((cur - prev) / prev) * 100);
+  return { up: pct >= 0, text: `${pct >= 0 ? "+" : ""}${pct}%` };
+}

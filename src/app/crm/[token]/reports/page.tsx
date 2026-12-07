@@ -26,7 +26,7 @@ export default async function Reports({ params }: { params: Promise<{ token: str
   const prev = rows[rows.length - 2];
 
   return (
-    <Shell token={token} business={clientLabel(c)} active="reports" title="Reports">
+    <Shell token={token} clientId={c.id} business={clientLabel(c)} active="reports" title="Reports">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Leads this month" value={cur?.leads ?? 0} sub={prev ? `${prev.leads} last month` : undefined} />
         <Stat label="Booked or done, 6 months" value={sum("won")} sub={total ? `${Math.round((sum("won") / total) * 100)}% of leads` : undefined} />

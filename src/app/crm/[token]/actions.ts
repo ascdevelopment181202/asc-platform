@@ -71,3 +71,23 @@ export async function tickTask(f: FormData) {
   revalidatePath(back);
   go(back, "Done.");
 }
+
+/** Stage change from the board or the leads list, without leaving the page. Same review rule as moveStage. */
+export async function quickStage(f: FormData): Promise<{ ok: boolean; message: string }> {
+  try {
+    const { c, contact } = await contactFrom(f);
+    const stage = str(f, "stage") as Stage;
+    if (!STAGES.some((s) => s.key === stage)) return { ok: false, message: "Unknown stage" };
+    if (contact.stage === stage) return { ok: true, message: "" };
+    await setStage(contact, stage, { manual: true });
+    revalidatePath(`/crm/${c.dashboard_token}`);
+    const label = STAGES.find((s) => s.key === stage)!.label;
+    if (stage === "done" && contact.stage !== "done" && reviewSettings(c).onStage) {
+      const result = await createJob(c, { phone: contact.phone, name: contact.name, source: "dashboard" });
+      if (result.ok) return { ok: true, message: `Moved to ${label}. Review request goes out ${firstSendLabel(c)}.` };
+    }
+    return { ok: true, message: `Moved to ${label}.` };
+  } catch {
+    return { ok: false, message: "Couldn't move that one. Refresh and try again." };
+  }
+}

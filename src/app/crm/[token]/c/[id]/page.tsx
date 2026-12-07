@@ -10,7 +10,7 @@ import { contactEnquiries } from "@/lib/enquiry-view";
 import { EnquiryCard } from "../../../../m/[token]/enquiry-card";
 import { loadClient, loadContact } from "../../../../m/[token]/data";
 import { moveStage, newTask, saveDetails, tickTask, writeNote } from "../../actions";
-import { Card, Shell, SourceBadge, StageBadge, btn, btnQuiet, input, when } from "../../ui";
+import { Avatar, Card, Flash, Icon, Shell, SourceBadge, StageBadge, WhatsAppIcon, btn, btnQuiet, btnWa, input, isRealPhone, money, waLink, when } from "../../ui";
 
 export const dynamic = "force-dynamic";
 
@@ -32,11 +32,45 @@ export default async function Customer({ params, searchParams }: { params: Promi
     contactEnquiries(c.id, contact),
   ]);
   const page = `/crm/${token}/c/${contact.id}`;
+  const src = sources.get(contact.id) ?? "other";
+  const wa = waLink(contact.phone, `Hi ${(contact.name ?? "").split(" ")[0] || "there"}, it's ${clientLabel(c)}. `);
   const hidden = (<><input type="hidden" name="token" value={token} /><input type="hidden" name="contactId" value={contact.id} /></>);
 
   return (
-    <Shell token={token} business={clientLabel(c)} active="customers" title={contact.name || displayPhone(contact.phone)} actions={<><a className={btnQuiet} href={`tel:${contact.phone}`}>Call</a><Link className={btn} href={`/m/${token}/c/${contact.id}`}>Text them</Link></>}>
-      {(sp.ok || sp.err) && <p className={`mb-4 rounded-xl px-4 py-3 text-sm ${sp.err ? "bg-red-50 text-red-800" : "bg-emerald-50 text-emerald-800"}`}>{sp.err ?? sp.ok}</p>}
+    <Shell token={token} clientId={c.id} business={clientLabel(c)} active="customers" title={contact.name || displayPhone(contact.phone)} subtitle={contact.stage_changed_at ? `Stage last changed ${when(contact.stage_changed_at, tz)}` : undefined} actions={<Link className={btnQuiet} href={`/crm/${token}`}>Back to leads</Link>}>
+      <Flash ok={sp.ok} err={sp.err} />
+      <section className="mb-5 overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+        <div className="flex flex-wrap items-center gap-4 bg-gradient-to-r from-sky-50 via-white to-white p-5">
+          <Avatar name={contact.name} seed={contact.id} size="h-14 w-14 text-lg" />
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-xl font-semibold tracking-tight">{contact.name || displayPhone(contact.phone)}</h2>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+              <span>{displayPhone(contact.phone)}</span>{contact.email && <><span>·</span><a className="hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></>}
+              <StageBadge stage={contact.stage} /><SourceBadge source={src} />
+              {contact.job_value_pence != null && <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">{money(contact.job_value_pence)}</span>}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {isRealPhone(contact.phone) && <a className={btnQuiet} href={`tel:${contact.phone}`}><Icon name="phone" />Call</a>}
+            <Link className={btn} href={`/m/${token}/c/${contact.id}`}><Icon name="text" />Message</Link>
+            {wa && <a className={btnWa} href={wa} target="_blank" rel="noopener"><WhatsAppIcon />WhatsApp</a>}
+            {contact.email && <a className={btnQuiet} href={`mailto:${contact.email}`}><Icon name="mail" />Email</a>}
+          </div>
+        </div>
+        <form action={moveStage} className="grid grid-cols-3 border-t border-neutral-100 sm:grid-cols-6">
+          {hidden}
+          {STAGES.map((st, i) => {
+            const idx = STAGES.findIndex((x) => x.key === contact.stage);
+            const reached = contact.stage !== "lost" && idx >= i && st.key !== "lost";
+            const current = contact.stage === st.key;
+            return (
+              <button key={st.key} name="stage" value={st.key} className={`relative px-2 py-3 text-xs font-semibold transition sm:text-sm ${current ? (st.key === "lost" ? "bg-neutral-200 text-neutral-700" : "bg-neutral-900 text-white") : reached ? "bg-sky-50 text-sky-800 hover:bg-sky-100" : "text-neutral-500 hover:bg-neutral-50"} ${i ? "border-l border-neutral-100" : ""}`}>
+                {reached && !current && <span aria-hidden>✓ </span>}{st.label}
+              </button>
+            );
+          })}
+        </form>
+      </section>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-5">
           {!!enquiries.length && (
@@ -68,13 +102,6 @@ export default async function Customer({ params, searchParams }: { params: Promi
         </div>
 
         <div className="space-y-5">
-          <Card title="Stage">
-            <div className="mb-3 flex items-center gap-2"><StageBadge stage={contact.stage} /><span className="text-xs text-neutral-500">First came from</span><SourceBadge source={sources.get(contact.id) ?? "other"} /></div>
-            <form action={moveStage} className="flex flex-wrap gap-1.5">
-              {hidden}
-              {STAGES.map((s) => <button key={s.key} name="stage" value={s.key} className={`rounded-full px-3 py-1.5 text-xs font-medium ${contact.stage === s.key ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"}`}>{s.label}</button>)}
-            </form>
-          </Card>
           <Card title="Details">
             <form action={saveDetails} className="space-y-2 text-sm">
               {hidden}
