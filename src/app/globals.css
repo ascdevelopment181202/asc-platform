@@ -8,3 +8,17 @@ body {
   background: #fafafa;
   color: #171717;
 }
+
+/* Admin console tokens: cool sage ground, slate ink, one green for "go", amber for "look", red for "stopped". */
+@theme {
+  --color-ground: #f3f5f1;
+  --color-ink: #17212b;
+  --color-muted: #5b6670;
+  --color-rule: #dde2dc;
+  --color-go: #1e6b47;
+  --color-go-soft: #e3efe7;
+  --color-look: #a86412;
+  --color-look-soft: #f6ecdc;
+  --color-stop: #b3261e;
+  --color-stop-soft: #f8e4e2;
+}
