@@ -10,9 +10,12 @@ import type { GbpWeek } from "@/lib/seo/gbp";
 import { scanStatus } from "@/lib/gbp/scan";
 import { dataBlocked } from "@/lib/gbp/dataforseo";
 
+/** Link-building cards wait for the weekly outreach batch instead of asking Ayush to email people one by one. */
+export const LINK_KINDS = ["link_outreach", "mention_link", "citations", "link_gap", "sponsor_link"];
+
 /** One thing that needs Ayush, whatever it came from. Sorted by what it's worth, problems first. */
 export type TodayItem =
-  | { kind: "seo"; id: string; client: string; clientId: string; title: string; why: string; value: number; state: "ready" | "write" | "manual" | "failed"; minutes?: number; alert: boolean }
+  | { kind: "seo"; id: string; client: string; clientId: string; title: string; why: string; value: number; state: "ready" | "write" | "manual" | "failed"; minutes?: number; alert: boolean; links: boolean }
   | { kind: "review"; id: string; client: string; clientId: string; reviewer: string; rating: number | null; comment: string | null; draft: string | null; at: string; value: number; alert: boolean }
   | { kind: "task"; id: string; client: string | null; title: string; due: string | null; value: number; alert: boolean };
 
@@ -40,7 +43,7 @@ const sum4 = (rows: number[]) => rows.reduce((n, x) => n + x, 0);
 function seoItem(a: SeoAction, name: string): TodayItem {
   const d = a.draft;
   const state = a.status === "failed" ? "failed" : d?.needsAi ? "write" : !d || d.target === "manual" ? "manual" : "ready";
-  return { kind: "seo", id: a.id, client: name, clientId: a.client_id, title: a.summary, why: firstSentence(a.detail?.evidence?.why ?? ""), value: Math.round(a.detail?.gain?.gbp ?? 0), state, minutes: d?.minutes, alert: !!a.detail?.alert || a.status === "failed" };
+  return { kind: "seo", id: a.id, client: name, clientId: a.client_id, title: a.summary, why: firstSentence(a.detail?.evidence?.why ?? ""), value: Math.round(a.detail?.gain?.gbp ?? 0), state, minutes: d?.minutes, alert: !!a.detail?.alert || a.status === "failed", links: LINK_KINDS.includes(a.kind) };
 }
 
 export async function today() {
@@ -85,7 +88,7 @@ export async function today() {
       const [site, gbp, scan] = s ? await Promise.all([weeklyMetrics<WeekPoint>(c.id, "site", 8).catch(() => []), weeklyMetrics<GbpWeek>(c.id, "gbp", 8).catch(() => []), scanStatus(c.id).catch(() => null)]) : [[], [], null];
       const clicks = site.length >= 2 ? { now: sum4(site.slice(-4).map((w) => w.data.clicks)), before: sum4(site.slice(-8, -4).map((w) => w.data.clicks)) } : null;
       const calls = gbp.length >= 2 ? { now: sum4(gbp.slice(-4).map((w) => w.data.calls)), before: sum4(gbp.slice(-8, -4).map((w) => w.data.calls)) } : null;
-      const open = items.filter((i) => "clientId" in i && i.clientId === c.id).length;
+      const open = items.filter((i) => "clientId" in i && i.clientId === c.id && !(i.kind === "seo" && (i.links || i.state === "write"))).length;
       const linked = { gsc: !!s?.config.gscProperty, gbp: !!s?.config.gbpLocation };
       if (scan?.state === "failed") problems.push({ text: `${clientLabel(c)}: the map ranking scan failed. ${scan.message ?? ""}`.trim(), href: `/admin/gbp/${c.id}`, action: "Open" });
       const falling = (m: { now: number; before: number } | null) => !!m && m.before >= 8 && m.now < m.before * 0.75;
@@ -97,5 +100,10 @@ export async function today() {
   const rank: Record<Health, number> = { act: 0, watch: 1, good: 2 };
   rows.sort((a, b) => rank[a.health] - rank[b.health] || b.open - a.open || a.name.localeCompare(b.name));
 
-  return { items, problems, rows, account, linkLast, value: items.reduce((n, i) => n + (i.kind === "seo" ? i.value : 0), 0) };
+  // Approve = finished work, one click. Jobs = only a person can do it, five at most. The rest waits quietly.
+  const approve = items.filter((i) => (i.kind === "seo" && !i.links && (i.state === "ready" || i.state === "failed")) || i.kind === "review");
+  const jobsAll = items.filter((i) => (i.kind === "seo" && !i.links && i.state === "manual") || i.kind === "task");
+  const writing = items.filter((i) => i.kind === "seo" && !i.links && i.state === "write").length;
+  const links = items.filter((i) => i.kind === "seo" && i.links).length;
+  return { approve, jobs: jobsAll.slice(0, 5), jobsWaiting: Math.max(0, jobsAll.length - 5), writing, links, problems, rows, account, linkLast };
 }
