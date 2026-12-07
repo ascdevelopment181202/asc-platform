@@ -83,7 +83,7 @@ export default async function Leads({ params, searchParams }: { params: Promise<
   );
 
   return (
-    <Shell token={token} clientId={c.id} business={clientLabel(c)} active="leads" title={`${greeting(tz)}`} subtitle={untouched ? `${untouched} new ${untouched === 1 ? "lead is" : "leads are"} waiting for a reply` : "You're all caught up"} actions={<>{toggle}<a className={`${btnQuiet} max-sm:hidden`} href={`/crm/${token}/export?type=leads&days=${days}`}><Icon name="download" />CSV</a></>}>
+    <Shell token={token} clientId={c.id} business={clientLabel(c)} active="leads" title={`${greeting(tz)}`} subtitle={untouched ? `${untouched} new ${untouched === 1 ? "lead is" : "leads are"} waiting for a reply` : "You're all caught up"} actions={<>{toggle}<span className="max-sm:hidden"><a className={btnQuiet} href={`/crm/${token}/export?type=leads&days=${days}`}><Icon name="download" />CSV</a></span></>}>
       <div className="mb-5 [&>div]:mx-0">
         <NotificationsToggle token={token} publicKey={publicKey} compact scope={`/crm/${token}`} installHint="Add this CRM to your home screen to get notifications: Share, then Add to Home Screen." />
       </div>

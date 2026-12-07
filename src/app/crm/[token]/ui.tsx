@@ -82,7 +82,7 @@ export async function Shell({ token, clientId, business, active, title, subtitle
   ];
   return (
     <div className="flex min-h-dvh bg-[#f5f6f8] text-neutral-900 antialiased">
-      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col bg-[#0f1720] px-3 py-5 text-neutral-300 md:flex">
+      <aside className="sticky top-0 h-dvh w-60 shrink-0 flex-col max-md:hidden md:flex bg-[#0f1720] px-3 py-5 text-neutral-300">
         <div className="flex items-center gap-3 px-2">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 text-sm font-bold text-white shadow-lg shadow-sky-500/20">{initials(business)}</span>
           <div className="min-w-0"><p className="truncate text-sm font-semibold text-white">{business}</p><p className="text-xs text-neutral-500">CRM</p></div>
@@ -106,7 +106,7 @@ export async function Shell({ token, clientId, business, active, title, subtitle
       <div className="min-w-0 flex-1 pb-20 md:pb-0">
         <header className="sticky top-0 z-20 border-b border-neutral-200/80 bg-white/85 backdrop-blur-md">
           <div className="flex items-center gap-3 px-4 py-3 sm:px-6">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-xs font-bold text-white md:hidden">{initials(business)}</span>
+            <span className="h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-xs font-bold text-white max-md:flex md:hidden">{initials(business)}</span>
             <div className="min-w-0">
               <h1 className="truncate text-lg font-semibold tracking-tight">{title}</h1>
               {subtitle && <p className="truncate text-xs text-neutral-500">{subtitle}</p>}
@@ -116,7 +116,7 @@ export async function Shell({ token, clientId, business, active, title, subtitle
         </header>
         <main className="mx-auto max-w-[1400px] p-4 sm:p-6">{children}</main>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-neutral-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur max-md:flex md:hidden">
         {nav.map((n) => (
           <Link key={n.key} href={n.href} className={`relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${active === n.key ? "text-neutral-900" : "text-neutral-500"}`}>
             <Icon name={n.key} className={`h-5 w-5 ${active === n.key ? "text-sky-600" : ""}`} />
