@@ -34,10 +34,10 @@ const isInstalled = () => window.matchMedia("(display-mode: standalone)").matche
  * Turns on push notifications for this phone. iPhones only allow it once the app is on the home screen,
  * so there we show the install steps instead. `compact` is the banner on the inbox; the full version lives on Results.
  */
-export function NotificationsToggle({ token, publicKey, compact = false }: { token: string; publicKey: string; compact?: boolean }) {
+export function NotificationsToggle({ token, publicKey, compact = false, scope: scopeProp, installHint }: { token: string; publicKey: string; compact?: boolean; scope?: string; installHint?: string }) {
   const [state, setState] = useState<State>("loading");
   const [note, setNote] = useState("");
-  const scope = `/m/${token}`;
+  const scope = scopeProp ?? `/m/${token}`;
 
   useEffect(() => {
     (async () => {
@@ -98,7 +98,7 @@ export function NotificationsToggle({ token, publicKey, compact = false }: { tok
     return (
       <div className="mx-4 mt-3 flex items-center gap-3 rounded-xl bg-[#2a78d6] p-3 text-white">
         <span className="text-xl" aria-hidden>🔔</span>
-        <p className="flex-1 text-sm">{state === "install" ? "Add this app to your home screen to get notifications. See Results for how." : "Get notified about missed calls and new messages."}</p>
+        <p className="flex-1 text-sm">{state === "install" ? installHint ?? "Add this app to your home screen to get notifications. See Results for how." : "Get notified about new leads, missed calls and messages."}</p>
         {state !== "install" && (
           <button onClick={turnOn} disabled={state === "working"} className="shrink-0 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-[#2a78d6]">
             {state === "working" ? "…" : "Turn on"}
