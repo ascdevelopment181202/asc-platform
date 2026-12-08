@@ -4,7 +4,7 @@ import { stageInfo } from "@/lib/crm";
 import { db } from "@/lib/supabase";
 import type { Stage } from "@/lib/sms";
 
-type Tab = "leads" | "customers" | "tasks" | "reports" | "messages";
+type Tab = "leads" | "customers" | "tasks" | "reports" | "messages" | "website";
 
 const PATHS: Record<string, string> = {
   leads: "M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z",
@@ -25,6 +25,7 @@ const PATHS: Record<string, string> = {
   bell: "M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4",
   pound: "M17 19H7c2-2 2-4 2-7V9a3 3 0 0 1 6-1M7 13h7",
   spark: "M3 17l5-5 4 4 8-8M15 8h5v5",
+  website: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18",
   settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1",
 };
 
@@ -76,21 +77,23 @@ export const isRealPhone = (p: string | null | undefined) => !!e164(p);
 
 async function navCounts(clientId: string) {
   const now = new Date().toISOString();
-  const [leads, tasks] = await Promise.all([
+  const [leads, tasks, site] = await Promise.all([
     db().from("contacts").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("stage", "new"),
     db().from("contact_tasks").select("id", { count: "exact", head: true }).eq("client_id", clientId).is("done_at", null).lte("due_at", now),
+    db().from("client_integrations").select("site").eq("client_id", clientId).maybeSingle<{ site: unknown }>(),
   ]);
-  return { leads: leads.count ?? 0, tasks: tasks.count ?? 0 };
+  return { leads: leads.count ?? 0, tasks: tasks.count ?? 0, site: !!site.data?.site };
 }
 
 export async function Shell({ token, clientId, business, active, title, subtitle, actions, children }: { token: string; clientId?: string; business: string; active: Tab; title: string; subtitle?: string; actions?: React.ReactNode; children: React.ReactNode }) {
-  const counts = clientId ? await navCounts(clientId).catch(() => ({ leads: 0, tasks: 0 })) : { leads: 0, tasks: 0 };
+  const counts = clientId ? await navCounts(clientId).catch(() => ({ leads: 0, tasks: 0, site: false })) : { leads: 0, tasks: 0, site: false };
   const nav: { key: Tab; href: string; label: string; badge?: number; tone?: string }[] = [
     { key: "leads", href: `/crm/${token}`, label: "Leads", badge: counts.leads, tone: "bg-sky-500" },
     { key: "messages", href: `/m/${token}`, label: "Messages" },
     { key: "customers", href: `/crm/${token}/customers`, label: "Customers" },
     { key: "tasks", href: `/crm/${token}/tasks`, label: "Tasks", badge: counts.tasks, tone: "bg-rose-500" },
     { key: "reports", href: `/crm/${token}/reports`, label: "Reports" },
+    ...(counts.site ? [{ key: "website" as Tab, href: `/crm/${token}/website`, label: "Website" }] : []),
   ];
   return (
     <div className="flex min-h-dvh bg-[#f5f6f8] text-neutral-900 antialiased">
