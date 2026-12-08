@@ -292,3 +292,14 @@ test("no build-a-page card when a page already covers the search, or for brand a
   const small = detectSearch(base({ q28: { cur: [row("resin bound patio bushey", 0, 5, 20), row("hartley paving reviews", 0, 80, 4)], prev: [] } }));
   assert.equal(small.findings.filter((f) => f.dedupe.startsWith("new_page:q-")).length, 0);
 });
+
+test("weekly plan picks service-in-town pages the site lacks, searched ones first, never twice", async () => {
+  const { planPages } = await import("./detect");
+  const queries = [row("resin driveways bushey", 0, 40, 12)];
+  const out = planPages({ cfg, knownPaths: ["/", "/block-paving-watford"], queries, period: "the 28 days to 1 Dec", taken: new Set(["new_page:block-paving-bushey"]), count: 2 });
+  assert.equal(out.length, 2);
+  assert.equal(out[0].dedupe, "new_page:resin-driveways-bushey");
+  assert.equal(out[1].dedupe, "new_page:resin-driveways-watford");
+  assert.ok(out.every((f) => f.detail.planned));
+  assert.equal(planPages({ cfg, knownPaths: [], queries: [], period: "", taken: new Set(), count: 0 }).length, 0);
+});

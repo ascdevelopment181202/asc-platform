@@ -6,7 +6,7 @@ import { clientLabel } from "./clients";
 import { bookingUrl } from "./crm";
 import { cleanBody, slugify, type BlogPost, type BlogSite } from "./blog-html";
 import { claudeJson, MODELS } from "./seo/ai";
-import { getSettings, logChange } from "./seo/store";
+import { getLatest, getSettings, logChange } from "./seo/store";
 import type { SeoConfig } from "./seo/types";
 
 export const BLOG_FIELDS = "slug, title, description, body_html, published_at";
@@ -55,6 +55,17 @@ type Draft = { title: string; description: string; topic: string; html: string }
  * Writes one post with Claude from the client's own facts, saves it live, logs it for the weekly report and pings the owner.
  * Returns what happened, for the cron log. Throws only on a database error.
  */
+/** Question-style and long searches from Search Console, most shown first, that no past post title already covers. */
+async function searchedQuestions(clientId: string, pastTitles: string[]): Promise<string[]> {
+  const snap = await getLatest<{ rows: { key: string; impressions: number }[] }>(clientId, "query_rows").catch(() => null);
+  const isQ = (q: string) => /^(who|what|how|why|when|where|can|do|does|is|are|should|which|will)\b/i.test(q) || /\b(cost|price|best|vs|worth|long|often)\b/i.test(q) || q.split(/\s+/).length >= 5;
+  return (snap?.rows ?? [])
+    .filter((r) => r.impressions >= 3 && isQ(r.key) && !pastTitles.some((t) => r.key.split(/\s+/).filter((w) => w.length > 3).every((w) => t.includes(w.toLowerCase()))))
+    .sort((a, b) => b.impressions - a.impressions)
+    .slice(0, 8)
+    .map((r) => `${r.key} (${r.impressions} impressions)`);
+}
+
 export async function publishNextPost(clientId: string): Promise<string> {
   const s = await getSettings(clientId);
   const cfg = s?.config;
@@ -67,6 +78,8 @@ export async function publishNextPost(clientId: string): Promise<string> {
   const facts = cfg.facts ?? {};
   const month = new Date().toLocaleDateString("en-GB", { month: "long", timeZone: "Europe/London" });
   const nextTopic = (cfg.blog?.topics ?? []).find((t) => !done.some((d) => (d.topic ?? "").toLowerCase() === t.toLowerCase()));
+  // When the list runs out, write for questions people already search and find the site for, so posts pull in real traffic.
+  const searched = nextTopic ? [] : await searchedQuestions(clientId, done.map((d) => d.title.toLowerCase()));
 
   const draft = await claudeJson<Draft>({
     clientId,
@@ -88,7 +101,7 @@ export async function publishNextPost(clientId: string): Promise<string> {
       `Towns covered: ${(cfg.towns ?? []).join(", ")}`,
       `It is ${month}.`,
       done.length ? `Already published (pick a clearly different topic and angle): ${done.map((d) => d.title).join(" | ")}` : "This is the first post.",
-      nextTopic ? `Write about: ${nextTopic}` : "Pick the most useful topic for someone in the area thinking about one of these services this time of year.",
+      nextTopic ? `Write about: ${nextTopic}` : searched.length ? `Answer one of these questions people search on Google and already find this site for (pick the one with the most searches that isn't covered yet; the post's title should match it closely): ${searched.join(" | ")}` : "Pick the most useful topic for someone in the area thinking about one of these services this time of year.",
       `Length: 700 to 1000 words.`,
       `Return {"title": "under 65 characters, natural, includes a service and ideally a town", "description": "meta description, 140 to 155 characters", "topic": "two to five word topic label", "html": "the article body"}`,
     ].join("\n\n"),

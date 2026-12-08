@@ -117,7 +117,7 @@ export const goalFor = (plan: Plan, type: ActionType) => plan.goals.find((g) => 
  * - open rows in `group` that are no longer detected are closed as resolved
  */
 export async function upsertFindings(clientId: string, findings: Finding[], cfg: SeoConfig, group: string[] = [], boost: Record<string, number> = {}): Promise<{ added: number; resolved: number }> {
-  const { data: rows } = await db().from("seo_actions").select("id, kind, dedupe_key, status, updated_at, snoozed_until, applied_at, draft, apply, dismissed_reason").eq("client_id", clientId).returns<Pick<SeoAction, "id" | "kind" | "dedupe_key" | "status" | "updated_at" | "snoozed_until" | "applied_at" | "draft" | "apply" | "dismissed_reason">[]>();
+  const { data: rows } = await db().from("seo_actions").select("id, kind, dedupe_key, status, updated_at, snoozed_until, applied_at, draft, apply, dismissed_reason, detail").eq("client_id", clientId).returns<Pick<SeoAction, "id" | "kind" | "dedupe_key" | "status" | "updated_at" | "snoozed_until" | "applied_at" | "draft" | "apply" | "dismissed_reason" | "detail">[]>();
   const existing = new Map((rows ?? []).map((r) => [r.dedupe_key, r]));
   const { plan } = await currentPlan(clientId, cfg);
   // Each "not relevant" or "wrong" on a kind pushes that kind down for this client.
@@ -149,13 +149,15 @@ export async function upsertFindings(clientId: string, findings: Finding[], cfg:
       // A draft the detector builds itself is rebuilt, so it follows the fact sheet as that fills in.
       const freshReady = !!f.draft && !f.draft.needsAi;
       const keepDraft = !!old.apply?.prNumber || (!!old.draft && !old.draft.needsAi && !freshReady);
-      await db().from("seo_actions").update({ ...fresh, ...(keepDraft ? {} : { draft: f.draft ?? old.draft ?? null }) }).eq("id", old.id);
+      const detail = old.detail?.planned && !f.detail.planned ? { ...f.detail, planned: true } : f.detail;
+      await db().from("seo_actions").update({ ...fresh, detail, ...(keepDraft ? {} : { draft: f.draft ?? old.draft ?? null }) }).eq("id", old.id);
     }
   }
 
   let resolved = 0;
   for (const r of rows ?? []) {
-    if (r.status !== "new" || !group.includes(r.kind) || seen.has(r.dedupe_key) || r.apply?.prNumber) continue;
+    // Planned content stays until it's published or skipped: the detectors not mentioning it this run isn't a reason to drop it.
+    if (r.status !== "new" || !group.includes(r.kind) || seen.has(r.dedupe_key) || r.apply?.prNumber || r.detail?.planned) continue;
     await db().from("seo_actions").update({ status: "dismissed", dismissed_reason: "resolved itself", updated_at: new Date().toISOString() }).eq("id", r.id);
     resolved++;
   }
