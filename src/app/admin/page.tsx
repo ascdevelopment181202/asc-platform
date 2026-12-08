@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { today, type ClientRow, type TodayItem } from "@/lib/admin-today";
+import { today, type ClientRow, type ContentPiece, type TodayItem } from "@/lib/admin-today";
 import { approve, dismiss, done } from "./seo/actions";
 import { completeTask } from "./actions";
 import { draftReviewReply, postReviewReply, skipReview } from "./today-actions";
@@ -82,6 +82,8 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
           <Background linked={t.linkLast} account={t.account?.email ?? null} />
         </div>
       </div>
+
+      <ContentWeek pieces={t.content} />
 
       <section aria-labelledby="clients">
         <div className="flex items-baseline justify-between">
@@ -196,6 +198,47 @@ function TaskRow({ i }: { i: Extract<TodayItem, { kind: "task" }> }) {
       <p className="font-medium leading-snug">{i.title}</p>
       {i.due && <p className={`mt-1 text-sm ${late ? "text-stop" : "text-muted"}`}>{late ? "Overdue since " : "Due "}{new Date(i.due).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })}</p>}
     </Job>
+  );
+}
+
+const STATE: Record<ContentPiece["state"], string> = { Writing: "text-muted", Scheduled: "text-muted", "Ready to approve": "text-look", "Going live": "text-look", Live: "text-go", Published: "text-go" };
+
+function ContentWeek({ pieces }: { pieces: ContentPiece[] }) {
+  const pages = pieces.filter((p) => p.kind === "page");
+  const posts = pieces.filter((p) => p.kind === "post");
+  return (
+    <section aria-labelledby="content">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="content" className="text-lg font-semibold tracking-tight">This week&rsquo;s content</h2>
+        <p className="text-sm text-muted">2 new pages per client a week, written for you to approve. Blog posts publish themselves on Mondays and Thursdays.</p>
+      </div>
+      {pieces.length ? (
+        <div className="mt-3 grid gap-6 md:grid-cols-2">
+          {[{ label: "New pages", list: pages, empty: "Planned on the next morning run." }, { label: "Blog posts", list: posts, empty: "The next one goes out on Monday or Thursday morning." }].map((col) => (
+            <div key={col.label} className="overflow-hidden rounded-lg border border-rule bg-white">
+              <h3 className="border-b border-rule px-5 py-3 text-sm font-medium">{col.label} <span className="text-muted">{col.list.length}</span></h3>
+              {col.list.length ? (
+                <ul className="divide-y divide-rule">
+                  {col.list.map((p, i) => (
+                    <li key={i} className="flex items-start justify-between gap-4 px-5 py-3">
+                      <div className="min-w-0">
+                        <p className="text-xs text-muted">{p.client}</p>
+                        {p.url ? <a href={p.url} target="_blank" rel="noreferrer" className="text-sm font-medium hover:underline">{p.title}</a> : <p className="text-sm font-medium">{p.title}</p>}
+                      </div>
+                      <span className={`shrink-0 text-sm ${STATE[p.state]}`}>{p.state}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-5 py-4 text-sm text-muted">{col.empty}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-3 rounded-lg border border-rule bg-white px-5 py-4 text-sm text-muted">This week&rsquo;s pages are planned on the next morning run. Each client needs services and towns in their setup.</p>
+      )}
+    </section>
   );
 }
 

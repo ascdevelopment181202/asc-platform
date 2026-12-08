@@ -345,3 +345,41 @@ export function detectSearch(input: DetectInput): DetectOutput {
 
   return { findings, tooEarly, siteDrop, brand };
 }
+
+/**
+ * The weekly content plan: service-in-town pages the site doesn't have yet, best first.
+ * Order: towns and services that already get impressions on Google, then the setup's own order (main town first).
+ * `taken` holds dedupe keys already raised in any state, so a page is planned once.
+ */
+export function planPages(input: { cfg: SeoConfig; knownPaths: string[]; queries: Row[]; period: string; taken: Set<string>; count: number }): Finding[] {
+  const { cfg, queries, period, taken, count } = input;
+  if (count <= 0) return [];
+  const paths = input.knownPaths.map((p) => p.toLowerCase());
+  const towns = cfg.towns ?? [];
+  const services = cfg.services ?? [];
+  const options: { f: Finding; impressions: number; order: number }[] = [];
+  towns.forEach((town, ti) => {
+    const t = slug(town);
+    if (!t) return;
+    services.forEach((service, si) => {
+      const words = serviceWords(service);
+      if (!words.length) return;
+      const dedupe = `new_page:${slug(service)}-${t}`;
+      if (taken.has(dedupe)) return;
+      if (paths.some((p) => p.includes(t) && words.some((w) => mentions(p, w)))) return;
+      const hits = queries.filter((r) => r.key.toLowerCase().includes(town.toLowerCase()) && words.some((w) => mentions(r.key.toLowerCase(), w)));
+      const impressions = hits.reduce((n, r) => n + r.impressions, 0);
+      const f = make(cfg, "new_page", "Content", dedupe, `Create a ${service} in ${town} page: this week's planned page.`, {
+        why: impressions
+          ? `Searches for ${service.toLowerCase()} in ${town} were shown ${impressions} times in ${period}, and no page on the site is about that service in that town.`
+          : `${town} is in the service area and ${service.toLowerCase()} is a core service, so it gets its own page. Pages like this are how a local business ranks town by town.`,
+        numbers: hits.slice(0, 5).map((r) => ({ label: r.key, value: `${r.impressions} impressions, position ${pos(r.position)}` })),
+        queries: hits.slice(0, 5).map((r) => r.key),
+      }, { clicks: impressions ? Math.max(1, impressions * expectedCtr(3)) : 6 }, { confidence: impressions >= 10 ? "Medium" : "Low", page: `/${slug(service)}-${t}` });
+      f.detail.planned = true;
+      options.push({ f, impressions, order: ti * 100 + si });
+    });
+  });
+  options.sort((a, b) => b.impressions - a.impressions || a.order - b.order);
+  return options.slice(0, count).map((o) => o.f);
+}

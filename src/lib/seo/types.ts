@@ -55,6 +55,7 @@ export type SeoConfig = {
   placeId?: string; // Google Maps place id, for the review watcher
   reviewWatch?: boolean; // check Google Maps for new reviews every 4 hours
   grid?: GridConfig; // Google Profile manager: Maps rank grid
+  contentPerWeek?: number; // new service-in-town pages planned each week; default 2, 0 turns the plan off
 };
 
 /** Where and how wide the Maps rank grid scans. The centre is the business itself unless moved. */
@@ -163,6 +164,7 @@ export type ActionDetail = {
   links?: { label: string; url: string }[];
   alert?: boolean; // site down, crawlers blocked, disconnected: pinned to the top
   priority?: number; // a fixed place in the list for items that aren't about money (the weekly client email)
+  planned?: boolean; // part of the weekly content plan: kept until written and published, never closed as "resolved"
 };
 
 export type ManualStep = { text: string; copy?: string; url?: string };

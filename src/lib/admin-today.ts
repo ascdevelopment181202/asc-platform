@@ -35,6 +35,9 @@ export type ClientRow = {
   lastRun: string | null;
 };
 
+/** One piece of this week's content and where it is. */
+export type ContentPiece = { client: string; clientId: string; kind: "page" | "post"; title: string; state: "Writing" | "Ready to approve" | "Going live" | "Live" | "Published" | "Scheduled"; url?: string };
+
 export type Problem = { text: string; href?: string; action?: string };
 
 const firstSentence = (s: string) => (s.match(/^.*?[.!?](\s|$)/)?.[0] ?? s).trim();
@@ -97,6 +100,38 @@ export async function today() {
       return { id: c.id, name: clientLabel(c), status: c.status, health, note, clicks, calls, reviews: c.google_review_count ?? null, rating: c.google_rating ?? null, open, linked, lastRun: s?.last_run_on ?? null };
     }),
   );
+  // This week's content: planned pages and blog posts, so the writing is visible, not just the approvals.
+  const monday = (() => {
+    const d = new Date();
+    const day = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - day);
+    d.setUTCHours(0, 0, 0, 0);
+    return d.toISOString();
+  })();
+  const content: ContentPiece[] = [];
+  if (settings.length) {
+    const ids = settings.map((x) => x.client_id);
+    const [{ data: pagesThisWeek }, { data: posts }] = await Promise.all([
+      db().from("seo_actions").select("id, client_id, kind, status, summary, draft, apply, detail, created_at, applied_at").in("client_id", ids).in("kind", ["new_page", "cost_guide", "comparison"]).or(`created_at.gte.${monday},applied_at.gte.${monday}`).returns<(Pick<SeoAction, "id" | "client_id" | "kind" | "status" | "summary" | "draft" | "apply" | "detail" | "created_at" | "applied_at">)[]>(),
+      db().from("blog_posts").select("client_id, slug, title, published_at, status").in("client_id", ids).gte("published_at", monday).order("published_at").returns<{ client_id: string; slug: string; title: string; published_at: string; status: string }[]>(),
+    ]);
+    for (const a of pagesThisWeek ?? []) {
+      if (!byId.has(a.client_id) || a.status === "dismissed") continue;
+      const state: ContentPiece["state"] = a.status === "applied" || a.status === "done" ? "Live" : a.status === "approved" ? "Going live" : a.draft?.needsAi ? "Writing" : "Ready to approve";
+      const page = a.draft?.page ?? a.detail?.evidence?.page;
+      const domain = sByClient.get(a.client_id)?.config.domain;
+      const title = a.summary.replace(/^Create an? /, "").replace(/^Build a page for /, "").replace(/ page:.*$/, "").replace(/: Google shows.*$/, "");
+      content.push({ client: name(a.client_id), clientId: a.client_id, kind: "page", title, state, url: state === "Live" && page && domain ? `https://${domain}${page}` : a.apply?.previewUrl });
+    }
+    for (const p of posts ?? []) {
+      if (!byId.has(p.client_id) || p.status !== "live") continue;
+      const blog = sByClient.get(p.client_id)?.config.blog;
+      const base = (blog?.siteUrl || (sByClient.get(p.client_id)?.config.domain ? `https://${sByClient.get(p.client_id)?.config.domain}` : "")).replace(/\/$/, "");
+      const future = Date.parse(p.published_at) > Date.now();
+      content.push({ client: name(p.client_id), clientId: p.client_id, kind: "post", title: p.title, state: future ? "Scheduled" : "Published", url: base && !future ? `${base}/blog/${p.slug}` : undefined });
+    }
+  }
+
   const rank: Record<Health, number> = { act: 0, watch: 1, good: 2 };
   rows.sort((a, b) => rank[a.health] - rank[b.health] || b.open - a.open || a.name.localeCompare(b.name));
 
@@ -105,5 +140,5 @@ export async function today() {
   const jobsAll = items.filter((i) => (i.kind === "seo" && !i.links && i.state === "manual") || i.kind === "task");
   const writing = items.filter((i) => i.kind === "seo" && !i.links && i.state === "write").length;
   const links = items.filter((i) => i.kind === "seo" && i.links).length;
-  return { approve, jobs: jobsAll.slice(0, 5), jobsWaiting: Math.max(0, jobsAll.length - 5), writing, links, problems, rows, account, linkLast };
+  return { approve, jobs: jobsAll.slice(0, 5), jobsWaiting: Math.max(0, jobsAll.length - 5), writing, links, content, problems, rows, account, linkLast };
 }

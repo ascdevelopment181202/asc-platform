@@ -10,7 +10,7 @@ import { citationFinding, citationRows, findLinks } from "./citations";
 import { crawlSite, get, healthCheck, pageSpeed } from "./crawl";
 import { NEEDS_DESIGN, viaClaudeDesign } from "./claude-design";
 import { isClaudeBundle } from "./html-edit";
-import { detectSearch, pathOf } from "./detect";
+import { detectSearch, pathOf, planPages } from "./detect";
 import { draftFor, templateReply } from "./drafts";
 import { searchKeywords } from "./gbp";
 import { inspectUrl, searchSnapshot, seriesFor, weeklyTotals } from "./gsc";
@@ -378,9 +378,26 @@ export async function runClient(clientId: string, mode: Mode = "daily", deadline
     }
   });
 
-  // 8. Write the drafts. The top few each run, within the AI budget.
+  // 7b. The weekly content plan: a set number of new service-in-town pages each week (2 by default),
+  //     planned from the setup's services and towns, best-searched first. They're written in the next step,
+  //     go to a preview pull request, and wait in Approve. Blog posts run on their own schedule (Mon and Thu).
+  if (cfg.contentPerWeek !== 0 && (cfg.services?.length ?? 0) && (cfg.towns?.length ?? 0)) await step("Planning this week's pages", async () => {
+    const quota = cfg.contentPerWeek ?? 2;
+    const monday = new Date(`${mondayOf(new Date())}T00:00:00Z`).toISOString();
+    const { data: rows } = await db().from("seo_actions").select("dedupe_key, kind, created_at, detail").eq("client_id", clientId).returns<{ dedupe_key: string; kind: string; created_at: string; detail: { planned?: boolean } | null }[]>();
+    const thisWeek = (rows ?? []).filter((r) => r.kind === "new_page" && r.detail?.planned && r.created_at >= monday).length;
+    if (thisWeek >= quota) return;
+    const snap = await getLatest<QuerySnapshot>(clientId, "query_rows");
+    const planned = planPages({ cfg, knownPaths: pages.filter((p) => p.status === 200).map((p) => p.path), queries: snap?.rows ?? [], period: snap?.period ?? "the last 28 days", taken: new Set((rows ?? []).map((r) => r.dedupe_key)), count: quota - thisWeek });
+    if (planned.length) {
+      await raise(planned, []);
+      log.push(`planned ${planned.length} page${planned.length === 1 ? "" : "s"}`);
+    }
+  });
+
+  // 8. Write the drafts. The top few each run, within the AI budget. Planned pages go first so the week's pages are always ready.
   await step("Writing drafts", async () => {
-    const waiting = (await listActions({ clientId, statuses: ["new"] })).filter((a) => a.draft?.needsAi).slice(0, mode === "full" ? 10 : 8);
+    const waiting = (await listActions({ clientId, statuses: ["new"] })).filter((a) => a.draft?.needsAi).sort((a, b) => Number(!!b.detail?.planned) - Number(!!a.detail?.planned)).slice(0, mode === "full" ? 10 : 8);
     for (const a of waiting) {
       if (!time()) break;
       try {
