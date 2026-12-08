@@ -5,7 +5,9 @@ import { seoEnv } from "@/lib/env";
 import { sitemapPaths, type BlockKind } from "@/lib/site-cms-pure";
 
 /** Per-client website settings for the copy editor. */
-export type SiteSettings = { base: string; vercelProject: string; vercelTeam?: string; key: string };
+export type BuildSettings = { buildCommand: string | null; outputDirectory: string | null; installCommand: string | null; framework: string | null };
+/** build: the project settings every rebuild must send. Vercel does not reliably carry them over, and a rebuild without them deploys an empty site. */
+export type SiteSettings = { base: string; vercelProject: string; vercelTeam?: string; key: string; build?: BuildSettings };
 export type EditRow = { id: string; path: string; kind: BlockKind; find: string; replace: string; live: string | null; status: "draft" | "published"; updated_at: string; published_at: string | null };
 export type PublishRow = { id: string; requested_at: string; deployment_id: string | null; status: string; message: string | null };
 
@@ -84,7 +86,8 @@ export async function publish(clientId: string) {
     const list = await vercel<{ deployments: { uid: string }[] }>(s, `/v6/deployments?projectId=${s.vercelProject}&target=production&state=READY&limit=1`);
     const last = list.deployments[0]?.uid;
     if (!last) throw new Error("No live version of the site found to rebuild.");
-    const d = await vercel<{ id: string }>(s, `/v13/deployments?forceNew=1`, { method: "POST", body: { name: s.vercelProject, project: s.vercelProject, deploymentId: last, target: "production" } });
+    if (!s.build?.buildCommand) throw new Error("Publishing isn't fully set up for this site yet. ASC Development has been told.");
+    const d = await vercel<{ id: string }>(s, `/v13/deployments?forceNew=1&skipAutoDetectionConfirmation=1`, { method: "POST", body: { name: s.vercelProject, project: s.vercelProject, deploymentId: last, target: "production", projectSettings: s.build } });
     await db().from("site_publishes").update({ deployment_id: d.id, status: "building" }).eq("id", pub!.id);
     return { changes: todo.length };
   } catch (e) {
@@ -102,13 +105,24 @@ export async function publishStatus(clientId: string) {
   if (!s) return p;
   try {
     const d = await vercel<{ readyState: string }>(s, `/v13/deployments/${p.deployment_id}`);
-    const status = d.readyState === "READY" ? "live" : d.readyState === "ERROR" || d.readyState === "CANCELED" ? "failed" : "building";
+    let status = d.readyState === "READY" ? "live" : d.readyState === "ERROR" || d.readyState === "CANCELED" ? "failed" : "building";
+    if (status === "live" && !(await siteHealthy(s.base))) status = "broken";
     if (status !== p.status) {
-      await db().from("site_publishes").update({ status, message: status === "failed" ? "The site didn't build, so the previous version is still live. ASC Development has been told." : p.message }).eq("id", p.id);
+      await db().from("site_publishes").update({ status, message: status === "broken" ? "The site didn't come back properly after publishing. ASC Development needs to restore it." : status === "failed" ? "The site didn't build, so the previous version is still live. ASC Development has been told." : p.message }).eq("id", p.id);
       return { ...p, status };
     }
   } catch { /* leave as building */ }
   return p;
+}
+
+/** After a publish goes live: the home page must load and contain the page body. */
+async function siteHealthy(base: string) {
+  try {
+    const r = await fetch(`${base}/?cb=${Date.now()}`, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+    return r.ok && (await r.text()).includes("</main>");
+  } catch {
+    return false;
+  }
 }
 
 export async function sitePages(base: string) {

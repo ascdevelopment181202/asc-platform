@@ -48,7 +48,7 @@ export default async function Website({ params, searchParams }: { params: Promis
   const status = pub && (
     pub.status === "building" ? <span className="flex items-center gap-2 text-sky-700"><span className="h-2 w-2 animate-pulse rounded-full bg-sky-500" />Publishing now. Refresh in a minute.</span>
     : pub.status === "live" ? <span className="text-emerald-700">Last published {when(pub.requested_at, tz)}</span>
-    : pub.status === "failed" ? <span className="text-red-700">Last publish didn&apos;t go through: {pub.message}</span> : null
+    : pub.status === "failed" || pub.status === "broken" ? <span className="text-red-700">Last publish didn&apos;t go through: {pub.message}</span> : null
   );
 
   const groups: { section: string; items: { r: Row; i: number }[] }[] = [];
