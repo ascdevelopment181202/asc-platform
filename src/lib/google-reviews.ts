@@ -105,6 +105,13 @@ export async function syncReviews(c: Client): Promise<{ added: number }> {
 
   const fresh = rows.filter((x) => !known.has(x.google_review_id));
   if (firstSync) return { added: 0 };
+  // Texts and WhatsApps only in waking hours (UK), and one summary when several reviews arrive at once.
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: c.timezone || "Europe/London" }).format(now));
+  const awake = hour >= 8 && hour < 21;
+  const batch = fresh.length > 2;
+  if (batch) {
+    await notifyClient(c.id, { title: `${fresh.length} new Google reviews`, body: "Tap to read and reply.", url: `/m/${c.dashboard_token}/reviews`, ping: awake });
+  }
   for (const rv of fresh) {
     const { data: saved } = await db().from("google_reviews").select("*").eq("client_id", c.id).eq("google_review_id", rv.google_review_id).single<GoogleReview>();
     if (saved) await matchToCustomer(c, saved);
@@ -117,6 +124,7 @@ export async function syncReviews(c: Client): Promise<{ added: number }> {
       title: `${rv.rating ? "⭐".repeat(rv.rating) : "New review"} from ${rv.reviewer_name ?? "a customer"}`,
       body: rv.rating && rv.rating <= 3 ? "A lower rating on Google. Tap to read it and reply." : `${rv.comment ? `"${rv.comment.slice(0, 100)}"` : "New Google review."} Tap to reply.`,
       url: `/m/${c.dashboard_token}/reviews/g/${saved?.id ?? ""}`,
+      ping: awake && !batch,
     });
   }
   return { added: fresh.length };
