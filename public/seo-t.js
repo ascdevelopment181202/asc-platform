@@ -37,5 +37,6 @@
     var k = kindOf(el);
     if (k) send(k);
   }, true);
-  document.addEventListener("submit", function () { send("form"); }, true);
+  // A form already sent to /api/lead is counted there, so don't count it twice.
+  document.addEventListener("submit", function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute("data-asc-lead")) return; send("form"); }, true);
 })();
