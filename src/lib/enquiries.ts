@@ -10,6 +10,7 @@ import { checkPhoto, leadThanksText } from "./lead-text";
 import { sendSms } from "./sms";
 import { clientLabel } from "./clients";
 import { pushLeadToMonday } from "./monday";
+import { leadWhatsAppConfig, sendLeadWhatsApp } from "./lead-whatsapp";
 
 export type EnquiryInput = {
   siteId: string;
@@ -190,7 +191,9 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
       const { data: ct } = await db().from("contacts").select("opted_out_at").eq("id", contactId).maybeSingle<{ opted_out_at: string | null }>();
       const { data: cfg } = await db().from("seo_settings").select("config").eq("client_id", client.id).maybeSingle<{ config: { leadTextBack?: boolean } | null }>();
       const { count: recent } = await db().from("sms_log").select("id", { count: "exact", head: true }).eq("contact_id", contactId).eq("kind", "lead_thanks").gte("created_at", new Date(Date.now() - 12 * 3600_000).toISOString());
-      if (!ct?.opted_out_at && cfg?.config?.leadTextBack !== false && !recent) {
+      const wa = leadWhatsAppConfig(cfg?.config);
+      const sentOnWhatsApp = !ct?.opted_out_at && !recent && wa ? await sendLeadWhatsApp({ client, cfg: wa, to: e164, customerName: name, business, contactId }) : false;
+      if (!sentOnWhatsApp && !ct?.opted_out_at && cfg?.config?.leadTextBack !== false && !recent) {
         await sendSms({ client, to: e164, body: leadThanksText({ customerName: name, service, ownerFirstName: client.first_name, business }), kind: "lead_thanks", contactId });
       }
     } catch (err) {

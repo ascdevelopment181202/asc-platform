@@ -14,7 +14,7 @@ const oneLine = (s: string, max: number) => s.replace(/\s+/g, " ").trim().slice(
 /** WhatsApp needs a registered sender and one approved template: "{{1}}" title, "{{2}}" detail, "{{3}}" link. */
 export const whatsappReady = () => !!process.env.TWILIO_WHATSAPP_FROM?.trim() && !!process.env.TWILIO_WHATSAPP_TEMPLATE_SID?.trim();
 
-async function twilioPost(params: URLSearchParams): Promise<string> {
+export async function twilioPost(params: URLSearchParams): Promise<string> {
   const auth = Buffer.from(`${env.twilioAccountSid}:${env.twilioAuthToken}`).toString("base64");
   const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${env.twilioAccountSid}/Messages.json`, {
     method: "POST",
