@@ -1,5 +1,6 @@
 import { createExternalLead } from "@/lib/enquiries";
 import { normaliseLead } from "@/lib/lead-normalise";
+import { metaClick } from "@/lib/meta-capi-pure";
 
 export const runtime = "nodejs";
 
@@ -22,6 +23,9 @@ export async function POST(request: Request) {
   }
   // The token can come in the URL, so a landing page we don't control only needs its webhook address changed.
   const t = new URL(request.url).searchParams.get("t");
-  const result = await createExternalLead(normaliseLead({ ...raw, t: raw.t ?? t ?? undefined }));
+  // The ad click (fbc/fbp), IP and browser, so Meta can match this lead and every later CRM stage to the ad.
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip");
+  const meta = metaClick(raw, ip, request.headers.get("user-agent"));
+  const result = await createExternalLead({ ...normaliseLead({ ...raw, t: raw.t ?? t ?? undefined }), meta });
   return Response.json(result, { status: result.ok ? 200 : 400, headers: CORS });
 }
