@@ -1,8 +1,8 @@
 /** Pure helpers for turning a Monday board item into an owner alert. */
 export type MondayItemCol = { id: string; text: string | null; column: { title: string } };
-export type MondayItem = { id: string; name: string; board: { id: string }; column_values: MondayItemCol[] };
+export type MondayItem = { id: string; name: string; board: { id: string }; group?: { title: string } | null; column_values: MondayItemCol[] };
 
-const col = (item: MondayItem, re: RegExp) => item.column_values.find((c) => re.test(c.column.title))?.text?.trim() || "";
+export const col = (item: MondayItem, re: RegExp) => item.column_values.find((c) => re.test(c.column.title))?.text?.trim() || "";
 
 /** A lead that came from a Facebook/Instagram lead form: Lead source says Meta, or a Meta Lead ID is filled in. */
 export const isMetaLead = (item: MondayItem) => /meta|facebook|instagram/i.test(col(item, /lead source|source/i)) || /^\d{6,}$/.test(col(item, /meta lead id/i));
