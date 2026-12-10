@@ -1,5 +1,5 @@
 {
- "version": "2026-12-07",
+ "version": "2026-12-10",
  "meta": {
   "/": {
    "title": "Exterior Cleaning Bolton | Roofs & Render | Refresh Revive",
@@ -249,6 +249,66 @@
    "path": "/roof-cleaning-bolton/",
    "find": "including Horwich,",
    "replace": "including <a href='/roof-cleaning-horwich/'>Horwich</a>,"
+  },
+  {
+   "path": "/roof-cleaning-bolton/",
+   "find": "<p class='lead'>Moss holds water against your tiles, lifts them over time and blocks gutters as it washes down. We remove it, then treat the roof so it grows back slower, and send you drone footage so you can see the result for yourself.</p>",
+   "replace": "<p class='lead'>Refresh Revive Exterior Cleaning removes roof moss in Bolton and across Greater Manchester, from £595. Director Paul Dorning is on site for jobs. Moss is lifted by hand and at low pressure, never blasted with a jet washer, then the roof is treated so it grows back slower, and you get drone footage of the finished roof.</p>"
+  },
+  {
+   "path": "/render-cleaning-bolton/",
+   "find": "<p class='lead'>Green and black staining on render is algae and dirt that pressure washing can make worse, or even damage the finish. We soft wash at low pressure, which lifts the staining from render, K-Rend and silicone finishes without harming the surface.</p>",
+   "replace": "<p class='lead'>Refresh Revive Exterior Cleaning soft washes render in Bolton and across Greater Manchester, from £320. Green and black staining is algae and dirt, and high-pressure washing can damage the finish, so render, K-Rend and silicone are cleaned at low pressure. Director Paul Dorning agrees the method with you first, and you get photo and video proof of the result.</p>"
+  },
+  {
+   "path": "/driveway-cleaning-bolton/",
+   "find": "<p class='lead'>Driveways and patios go dark and slippery with moss, algae and weeds. We clean block paving, tarmac, Indian sandstone and porcelain, treat the surface, and re-sand block paving where the joints need it.</p>",
+   "replace": "<p class='lead'>Refresh Revive Exterior Cleaning cleans driveways and patios in Bolton, Horwich, Westhoughton and across Greater Manchester, from £150. Block paving, tarmac, Indian sandstone and porcelain are cleaned and treated, and block paving joints are re-sanded where they need it. Director Paul Dorning is on site for jobs, and you get before and after photos and video.</p>"
+  },
+  {
+   "path": "/gutter-cleaning-bolton/",
+   "find": "<p class='lead'>Blocked gutters overflow down your walls and can cause damp. We clear them from the ground with a high-reach vacuum, check the downpipes, wash the fascias and soffits, and show you camera footage of every gutter run so you know the job is done.</p>",
+   "replace": "<p class='lead'>Refresh Revive Exterior Cleaning clears gutters in Bolton and across Greater Manchester, from £135. Gutters are cleared from the ground with a high-reach vacuum, downpipes are checked, fascias and soffits are washed, and you get camera footage of every gutter run, so you can see the job is done. Blocked gutters overflow down walls and can cause damp.</p>"
+  },
+  {
+   "path": "/roof-cleaning-bolton/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>Is it safe to pressure wash a roof?</summary><p>We do not recommend it. High-pressure jetting can strip the surface of roof tiles, force water underneath them and wash away the protective granules on concrete tiles. Refresh Revive removes thick moss by hand and cleans the rest at low pressure, then treats the roof so moss grows back slower.</p></details><details><summary>Who removes roof moss in Bolton, Horwich and Westhoughton?</summary><p>Refresh Revive Exterior Cleaning, based at Unit 5, Nelson Mill, Gaskell Street, Bolton BL1 2QE, removes roof moss across Bolton, Horwich, Westhoughton, Bromley Cross, Bury, Wigan and Chorley. Roof cleaning with moss removal starts from £595, director Paul Dorning is on site for jobs, and the written quote is free, normally within one working day. Call 07549 064190.</p></details>"
+  },
+  {
+   "path": "/roof-cleaning-bolton/",
+   "find": "\"@type\":\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Is it safe to pressure wash a roof?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We do not recommend it. High-pressure jetting can strip the surface of roof tiles, force water underneath them and wash away the protective granules on concrete tiles. Refresh Revive removes thick moss by hand and cleans the rest at low pressure, then treats the roof so moss grows back slower.\"}},{\"@type\":\"Question\",\"name\":\"Who removes roof moss in Bolton, Horwich and Westhoughton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive Exterior Cleaning, based at Unit 5, Nelson Mill, Gaskell Street, Bolton BL1 2QE, removes roof moss across Bolton, Horwich, Westhoughton, Bromley Cross, Bury, Wigan and Chorley. Roof cleaning with moss removal starts from £595, director Paul Dorning is on site for jobs, and the written quote is free, normally within one working day. Call 07549 064190.\"}},"
+  },
+  {
+   "path": "/render-cleaning-bolton/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>How much does render cleaning cost in Bolton?</summary><p>Refresh Revive soft washes render from £320, depending on the size of the property and the condition of the render. National cost guides give much wider ranges, for example an average of about £1,150 for a semi-detached house (MyJobQuote, November 2026), so a free written quote is the reliable figure. Quotes normally arrive within one working day.</p></details><details><summary>Who cleans render in Horwich and Westhoughton?</summary><p>Refresh Revive Exterior Cleaning soft washes render, K-Rend and silicone finishes in Horwich, Westhoughton, Bromley Cross and across Bolton, from its base at Nelson Mill, Bolton BL1 2QE, about 5 miles from Horwich. Render soft washing starts from £320, the same price across the area, with a free written quote, normally within one working day. Call 07549 064190.</p></details>"
+  },
+  {
+   "path": "/render-cleaning-bolton/",
+   "find": "\"@type\":\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How much does render cleaning cost in Bolton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive soft washes render from £320, depending on the size of the property and the condition of the render. National cost guides give much wider ranges, for example an average of about £1,150 for a semi-detached house (MyJobQuote, November 2026), so a free written quote is the reliable figure. Quotes normally arrive within one working day.\"}},{\"@type\":\"Question\",\"name\":\"Who cleans render in Horwich and Westhoughton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive Exterior Cleaning soft washes render, K-Rend and silicone finishes in Horwich, Westhoughton, Bromley Cross and across Bolton, from its base at Nelson Mill, Bolton BL1 2QE, about 5 miles from Horwich. Render soft washing starts from £320, the same price across the area, with a free written quote, normally within one working day. Call 07549 064190.\"}},"
+  },
+  {
+   "path": "/driveway-cleaning-bolton/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>Who cleans driveways in Bolton and Horwich?</summary><p>Refresh Revive Exterior Cleaning cleans driveways and patios across Bolton, Horwich, Westhoughton, Bromley Cross and Bury from Nelson Mill, Bolton BL1 2QE. The company is run by director Paul Dorning, who is on site for jobs, is rated 5.0 on Google, carries £5m public liability insurance and sends photo and video proof of every job. Prices start from £150.</p></details><details><summary>Does pressure washing damage block paving?</summary><p>Cleaning can wash sand out of the joints between the blocks, and empty joints let weeds in and let blocks move. That is why Refresh Revive re-sands block paving joints where needed after cleaning, so the driveway is left firm as well as clean.</p></details>"
+  },
+  {
+   "path": "/driveway-cleaning-bolton/",
+   "find": "\"@type\":\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Who cleans driveways in Bolton and Horwich?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive Exterior Cleaning cleans driveways and patios across Bolton, Horwich, Westhoughton, Bromley Cross and Bury from Nelson Mill, Bolton BL1 2QE. The company is run by director Paul Dorning, who is on site for jobs, is rated 5.0 on Google, carries £5m public liability insurance and sends photo and video proof of every job. Prices start from £150.\"}},{\"@type\":\"Question\",\"name\":\"Does pressure washing damage block paving?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cleaning can wash sand out of the joints between the blocks, and empty joints let weeds in and let blocks move. That is why Refresh Revive re-sands block paving joints where needed after cleaning, so the driveway is left firm as well as clean.\"}},"
+  },
+  {
+   "path": "/gutter-cleaning-bolton/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>Who clears gutters in Bolton?</summary><p>Refresh Revive Exterior Cleaning clears gutters across Bolton, Horwich, Westhoughton and Greater Manchester from £135, using a high-reach vacuum from the ground, with downpipes checked and camera footage of every gutter run. The company is based at Nelson Mill, Bolton BL1 2QE, is rated 5.0 on Google and carries £5m public liability insurance. Call 07549 064190.</p></details>"
+  },
+  {
+   "path": "/gutter-cleaning-bolton/",
+   "find": "\"@type\":\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Who clears gutters in Bolton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive Exterior Cleaning clears gutters across Bolton, Horwich, Westhoughton and Greater Manchester from £135, using a high-reach vacuum from the ground, with downpipes checked and camera footage of every gutter run. The company is based at Nelson Mill, Bolton BL1 2QE, is rated 5.0 on Google and carries £5m public liability insurance. Call 07549 064190.\"}},"
   }
  ]
 }
