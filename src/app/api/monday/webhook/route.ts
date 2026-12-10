@@ -115,7 +115,7 @@ export async function GET(request: Request) {
   const existing = await gql("query ($b: ID!) { webhooks(board_id: $b) { id event config } }", { b: s.boardId });
   const have = new Set(((existing?.data?.webhooks as { event: string }[] | undefined) ?? []).map((w) => w.event));
   const out: Record<string, string> = {};
-  for (const event of ["move_item_to_group", "change_status_column_value"]) {
+  for (const event of ["item_moved_to_any_group", "change_status_column_value"]) {
     if (have.has(event)) { out[event] = "already there"; continue; }
     const made = await gql("mutation ($b: ID!, $url: String!, $e: WebhookEventType!) { create_webhook(board_id: $b, url: $url, event: $e) { id } }", { b: s.boardId, url: target, e: event });
     out[event] = (made?.data?.create_webhook as { id?: string } | undefined)?.id ? `created ${(made!.data!.create_webhook as { id: string }).id}` : (made?.errors?.[0]?.message ?? "failed");
