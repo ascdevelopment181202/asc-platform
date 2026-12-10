@@ -105,7 +105,16 @@ export async function GET(request: Request) {
   const key = u.searchParams.get("k") ?? "";
   const s = clientId ? await mondaySettings(clientId).catch(() => null) : null;
   const want = (s as { webhookKey?: string } | null)?.webhookKey ?? "";
-  if (!s?.token || !s.boardId || !want || !same(key, want) || u.searchParams.get("setup") !== "1") return Response.json({ ok: false }, { status: 403 });
+  if (!s?.token || !s.boardId || !want || !same(key, want)) return Response.json({ ok: false }, { status: 403 });
+
+  // ?capi=1 sends one harmless custom event to the client's Meta dataset to prove the token works.
+  if (u.searchParams.get("capi") === "1") {
+    const cfg = await clientCapi(clientId).catch(() => null);
+    if (!cfg) return Response.json({ ok: false, error: "Meta CAPI not set up" });
+    const res = await sendCapiEvent({ clientId, cfg, eventName: "ConnectionTest", eventId: `test-${Date.now()}`, actionSource: "system_generated", userData: userData({ externalId: `asc-test-${clientId}`, country: "GB" }) });
+    return Response.json(res);
+  }
+  if (u.searchParams.get("setup") !== "1") return Response.json({ ok: false }, { status: 403 });
 
   const gql = async (query: string, variables: Record<string, unknown>) => {
     const r = await fetch("https://api.monday.com/v2", { method: "POST", headers: { Authorization: s.token!, "Content-Type": "application/json", "API-Version": "2024-10" }, body: JSON.stringify({ query, variables }), cache: "no-store" });
