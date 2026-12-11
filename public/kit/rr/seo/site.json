@@ -32,6 +32,10 @@
   },
   "/gutter-cleaning-bolton/": {
    "title": "Gutter Cleaning in Bolton from £135 | Refresh Revive"
+  },
+  "/driveway-cleaning-bolton/": {
+   "title": "Driveway Cleaning in Bolton from £150 | Refresh Revive",
+   "description": "Driveway and patio cleaning in Bolton from £150. Block paving, tarmac, sandstone and porcelain cleaned, treated and re-sanded. 5.0 on Google, £5m insured."
   }
  },
  "pages": [
@@ -309,6 +313,31 @@
    "path": "/gutter-cleaning-bolton/",
    "find": "\"@type\":\"FAQPage\",\"mainEntity\":[",
    "replace": "\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Who clears gutters in Bolton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive Exterior Cleaning clears gutters across Bolton, Horwich, Westhoughton and Greater Manchester from £135, using a high-reach vacuum from the ground, with downpipes checked and camera footage of every gutter run. The company is based at Nelson Mill, Bolton BL1 2QE, is rated 5.0 on Google and carries £5m public liability insurance. Call 07549 064190.\"}},"
+  },
+  {
+   "path": "/driveway-cleaning-bolton/",
+   "find": "<h2>Where we work</h2>",
+   "replace": "<h2>Before and after: real patio and paving cleans</h2><p>These are photos from Refresh Revive jobs, taken on the day. Every customer gets photos and video like these when the work is finished, so you can see exactly what was done.</p><div style='margin:18px 0 0'><img src='/m/p6.webp' alt='Grey paving flags before and after cleaning, shown side by side' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><div style='margin:18px 0 0'><img src='/m/p17.webp' alt='Dark slate patio around a fire bowl before and after cleaning' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><div style='margin:18px 0 0'><img src='/m/p21.webp' alt='Patio slabs being cleaned with a pressure washer lance' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><h2>Why driveways and patios in Bolton go green</h2><p>Bolton sits on the edge of the West Pennine Moors, and the wet winters here keep paving damp for weeks at a time. Moss, algae and weeds need three things: shade, moisture and somewhere to root. Most driveways give them all three. North-facing drives, paths beside a fence or hedge and patios under trees stay wet longest, which is why one side of a drive often turns green while the other stays clean.</p><p>On block paving the problem starts in the joints. Leaves and soil settle into the sand between the blocks, moss roots into it, and the joint holds water against the paving. Over winter that water freezes and thaws, the joints open up and blocks start to move. On Indian sandstone and other natural stone, algae and black spots settle into the surface. On tarmac, moss tends to creep in from the edges. On all of them, the green layer makes the surface slippery on slopes and steps in wet weather.</p><h2>How each surface is cleaned</h2><ul class='tick'><li><strong>Block paving:</strong> moss and weeds are lifted out of the joints as well as off the blocks, the surface is cleaned evenly, then the joints are refilled with kiln-dried sand where they need it so the drive is left firm.</li><li><strong>Tarmac:</strong> cleaned with the pressure matched to the surface, because too much pressure can mark or strip a softer tarmac finish.</li><li><strong>Indian sandstone and natural stone:</strong> cleaned evenly to lift algae and dirt without leaving stripes on the stone.</li><li><strong>Porcelain:</strong> cleaned and rinsed so the slabs and the joints between them come up bright again.</li></ul><p>After cleaning, the surface is treated so moss and algae come back more slowly. Without a treatment, regrowth usually starts within months, because washing alone leaves spores behind in the joints.</p><h2>Is pressure washing bad for a driveway?</h2><p>Done carelessly, it can be. Holding a lance too close washes out all the joint sand, leaves stripes on softer paving and lets weeds straight back in. Done properly, with the right equipment for the surface, an even clean and the joints refilled afterwards, it leaves the driveway clean and firm. If you are thinking of doing it yourself, our guide <a href='/blog/is-power-washing-a-driveway-worth-it'>Is power washing a driveway worth it?</a> covers the risks, and <a href='/blog/prevent-moss-returning-on-driveway-7-step-guide'>how to stop moss coming back on a driveway</a> explains the seven steps that keep a drive cleaner for longer.</p><h2>Driveway and patio cleaning near you</h2><p>We are based at Nelson Mill, Gaskell Street, Bolton BL1 2QE, and clean driveways and patios across Bolton and the towns around it, including <a href='/exterior-cleaning-horwich/'>Horwich</a>, <a href='/exterior-cleaning-westhoughton/'>Westhoughton</a>, Bromley Cross, Harwood, <a href='/exterior-cleaning-bury/'>Bury</a>, <a href='/exterior-cleaning-wigan/'>Wigan</a> and <a href='/exterior-cleaning-chorley/'>Chorley</a>. The price is the same across the area. If your gutters, render or roof need doing at the same time, see <a href='/gutter-cleaning-bolton/'>gutter cleaning</a>, <a href='/render-cleaning-bolton/'>render soft washing</a> and <a href='/roof-cleaning-bolton/'>roof cleaning and moss removal</a>.</p><p>The quickest way to a price is to send a photo of your driveway or patio on <a href='https://wa.me/447549064190?text=Hi%20Paul%2C%20here%20is%20a%20photo%20of%20my%20driveway%20for%20a%20quote.'>WhatsApp</a>, call <a href='tel:07549064190'>07549 064190</a>, or <a href='https://app.ascdev.tech/b/ac67c38a8602e85d'>book a visit</a> online.</p><h2>Where we work</h2>"
+  },
+  {
+   "path": "/driveway-cleaning-bolton/",
+   "find": "<summary>Which surfaces do you clean?</summary><p>Block paving, tarmac, Indian sandstone and porcelain.</p></details>",
+   "replace": "<summary>Which surfaces do you clean?</summary><p>Block paving, tarmac, Indian sandstone and porcelain.</p></details><details><summary>Do you clean patios as well as driveways?</summary><p>Yes. Refresh Revive cleans patios and paths as well as driveways, in block paving, tarmac, Indian sandstone and porcelain. Driveway and patio cleaning starts from £150.</p></details>"
+  },
+  {
+   "path": "/driveway-cleaning-bolton/",
+   "find": "\"text\":\"Block paving, tarmac, Indian sandstone and porcelain.\"}}",
+   "replace": "\"text\":\"Block paving, tarmac, Indian sandstone and porcelain.\"}},{\"@type\":\"Question\",\"name\":\"Do you clean patios as well as driveways?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Refresh Revive cleans patios and paths as well as driveways, in block paving, tarmac, Indian sandstone and porcelain. Driveway and patio cleaning starts from £150.\"}}"
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li>",
+   "replace": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li><li>Block paving driveways are cleaned, treated and re-sanded where the joints need it, see <a href='/driveway-cleaning-bolton/'>driveway and patio cleaning for Horwich homes</a></li>"
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li>",
+   "replace": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li><li>Block paving driveways are cleaned, treated and re-sanded where the joints need it, see <a href='/driveway-cleaning-bolton/'>driveway and patio cleaning for Westhoughton homes</a></li>"
   }
  ]
 }
