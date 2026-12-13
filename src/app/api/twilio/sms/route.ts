@@ -5,6 +5,7 @@ import { db, type Client } from "@/lib/supabase";
 import { notifyClient } from "@/lib/push";
 import { isFromTwilio, readTwilioForm, twiml } from "@/lib/twilio";
 import { displayPhone, normalizePhone } from "@/lib/phone";
+import { customerMessage } from "@/lib/lead-flow";
 import { bumpConversation, clientTime, countryOf, cancelPendingReviews, clientByTwilioNumber, createJob, sendSms, threadLink, upsertContact } from "@/lib/sms";
 
 export const runtime = "nodejs";
@@ -21,7 +22,8 @@ export async function POST(request: Request) {
   const params = await readTwilioForm(request);
   if (!isFromTwilio(request, params)) return new Response("Forbidden", { status: 403 });
 
-  const client = await clientByTwilioNumber(params.To);
+  // WhatsApp messages to a client's Twilio WhatsApp sender arrive here too, as "whatsapp:+44...".
+  const client = await clientByTwilioNumber(params.To?.replace(/^whatsapp:/i, ""));
   if (!client) return twiml();
 
   const country = countryOf(client);
@@ -55,6 +57,13 @@ export async function POST(request: Request) {
   if (!reply) return twiml(); // Twilio retry of a message we already have
 
   await bumpConversation(contact.id, body || "(no text)", "inbound", true);
+  // Lead flow: a reply to a lead waiting on info is added and re-checked; a first-ever message starts a lead.
+  {
+    const photoCount = Math.min(Number(params.NumMedia ?? 0) || 0, 10);
+    const channel = /^whatsapp:/i.test(params.From ?? "") ? ("whatsapp" as const) : ("text" as const);
+    const { count: prior } = await db().from("replies").select("id", { count: "exact", head: true }).eq("contact_id", contact.id);
+    after(() => customerMessage({ client, channel, sourceRef: `reply:${reply.id}`, contactId: contact.id, name: contact.name, phone: from, text: body, photoCount, createIfNew: (prior ?? 0) <= 1 }));
+  }
   after(() =>
     notifyClient(client.id, {
       title: contact.name ?? displayPhone(from),

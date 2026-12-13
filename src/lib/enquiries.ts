@@ -12,6 +12,8 @@ import { clientLabel } from "./clients";
 import { pushLeadToMonday } from "./monday";
 import { clientCapi, sendCapiEvent, userData, type MetaClick } from "./meta-capi";
 import { leadWhatsAppConfig, sendLeadWhatsApp } from "./lead-whatsapp";
+import { after } from "next/server";
+import { flowConfig, intakeLead } from "./lead-flow";
 
 export type EnquiryInput = {
   siteId: string;
@@ -43,7 +45,7 @@ export async function createEnquiry(input: EnquiryInput): Promise<{ ok: boolean;
   const { data: site } = await db().from("sites").select("*").eq("id", clean(input.siteId, 60)).maybeSingle<Site>();
   if (!site) return { ok: false, error: "Something went wrong." };
 
-  const { error } = await db().from("enquiries").insert({
+  const { data: saved, error } = await db().from("enquiries").insert({
     site_id: site.id,
     client_id: site.client_id,
     name,
@@ -53,7 +55,7 @@ export async function createEnquiry(input: EnquiryInput): Promise<{ ok: boolean;
     service: service || null,
     message: message || null,
     source_path: clean(input.path, 200) || null,
-  });
+  }).select("id").single<{ id: string }>();
   if (error) return { ok: false, error: "Something went wrong." };
 
   const c = site.content;
@@ -86,6 +88,13 @@ export async function createEnquiry(input: EnquiryInput): Promise<{ ok: boolean;
     await notifyAdmin(`Lead for ${c.businessName}: ${name}`, lines);
   } catch (err) {
     console.error("Enquiry email failed", err);
+  }
+  // Lead flow (brochure, info check, chase) when it's switched on for this client. Runs after the response.
+  if (saved) {
+    after(async () => {
+      const { data: owner } = await db().from("clients").select("*").eq("id", site.client_id).maybeSingle<Client>();
+      if (owner) await intakeLead({ client: owner, channel: "website", sourceRef: `enquiry:${saved.id}`, enquiryId: saved.id, name, phone, email, postcode, message: [service && `Service: ${service}`, message].filter(Boolean).join("\n") });
+    });
   }
   await notifyClient(site.client_id, { title: `New quote request: ${name}`, body: leadSummary({ phone, service, postcode, message }), url: phone ? `tel:${phone.replace(/[^+\d]/g, "")}` : "/" });
   return { ok: true };
@@ -198,8 +207,14 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
   await db().rpc("track_seo_event", { p_token: token, p_kind: "form", p_path: path.startsWith("/") ? path : "/", p_source: "direct" }).then(undefined, () => null);
   const e164 = normalizePhone(phone, client.country);
 
+  // With the lead flow on, the customer's first message comes from it (thanks, brochure, what's missing), so no separate thank-you.
+  const flowOn = (await flowConfig(client.id).catch(() => null))?.enabled === true;
+  if (flowOn && enquiry) {
+    after(() => intakeLead({ client, channel: "website", sourceRef: `enquiry:${enquiry.id}`, enquiryId: enquiry.id, contactId, name, phone, email, postcode, message: [service && `Service: ${service}`, message].filter(Boolean).join("\n"), photos: photoPaths, photoCount: photoPaths.length }));
+  }
+
   // Instant thank-you text from the business number, so the customer knows it landed. Their reply joins the same thread.
-  if (contactId && e164 && isTextable(e164, client.country === "US" ? "US" : "GB") && client.twilio_number) {
+  if (!flowOn && contactId && e164 && isTextable(e164, client.country === "US" ? "US" : "GB") && client.twilio_number) {
     try {
       const { data: ct } = await db().from("contacts").select("opted_out_at").eq("id", contactId).maybeSingle<{ opted_out_at: string | null }>();
       const { data: cfg } = await db().from("seo_settings").select("config").eq("client_id", client.id).maybeSingle<{ config: { leadTextBack?: boolean } | null }>();
