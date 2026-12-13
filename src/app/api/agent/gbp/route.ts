@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { gapi, businessMetrics } from "@/lib/google";
 import { getLocation, listPosts, createPost, deletePost, addPhoto, searchKeywords, v4Path, withUtm, type RawLocation } from "@/lib/seo/gbp";
 import { getSettings, kvGet, logChange } from "@/lib/seo/store";
+import { notifyClient } from "@/lib/push";
 import type { SeoConfig } from "@/lib/seo/types";
 
 export const runtime = "nodejs";
@@ -155,6 +156,7 @@ export async function POST(request: Request) {
                 body: { languageCode: "en-GB", topicType: "STANDARD", summary: b.summary.slice(0, 1500), callToAction: actionType === "CALL" ? { actionType } : { actionType, url }, ...(b.photoUrl ? { media: [{ mediaFormat: "PHOTO", sourceUrl: b.photoUrl }] } : {}) },
               });
         await logChange({ clientId: b.clientId, target: "profile", summary: `Agent: Google post published${why ? ` (${why})` : ""}`, before: null, after: { summary: b.summary, url, photoUrl: b.photoUrl, actionType }, undo: { type: "post", name: post.name ?? "" }, auto: true });
+        await notifyClient(b.clientId, { title: "New post live on your Google profile", body: b.summary.slice(0, 140), url: post.searchUrl || "/" }).catch(() => null);
         return NextResponse.json({ ok: true, post });
       }
       case "posts.delete": {

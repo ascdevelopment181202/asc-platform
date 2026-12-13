@@ -294,6 +294,7 @@ async function applyProfile(a: SeoAction, s: SeoSettings, auto: boolean): Promis
     if (!path) throw new Error("Couldn't find the account that owns this profile.");
     const post = await createPost(path, { summary: f.after, url: cfg.domain ? withUtm(`https://${cfg.domain}`) : undefined });
     undo = { type: "post", name: post.name ?? "" };
+    await notifyClient(a.client_id, { title: "New post live on your Google profile", body: f.after.slice(0, 140), url: post.searchUrl || "/" }).catch(() => null);
   } else {
     // One kind of change at a time: don't stack edits while Google is still reviewing the last.
     if (loc.metadata?.hasPendingEdits) throw new Error("Google is still reviewing an earlier edit to this profile. Try again tomorrow.");
