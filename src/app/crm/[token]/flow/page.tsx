@@ -53,7 +53,15 @@ export default async function LeadFlow({ params, searchParams }: { params: Promi
   if (!cfg.enabled) {
     return (
       <Shell token={token} clientId={c.id} business={clientLabel(c)} active="flow" title="Lead flow">
-        <p className="text-sm text-neutral-600">The lead flow isn&apos;t switched on for this account yet. Ask ASC to turn it on.</p>
+        <Wash>
+          <FlowNav token={token} active="board" />
+          <div className={`${glass} max-w-2xl p-8`}>
+            <p className="text-3xl">⚡</p>
+            <h2 className="mt-2 text-xl font-bold">Almost ready</h2>
+            <p className="mt-1 text-sm text-slate-600">Add your prices, brochures and team, and ASC will switch the lead flow on. Every enquiry then gets checked, quoted, chased and booked from here.</p>
+            <Link href={`${page}/setup`} className={`${btn} mt-4`}>Start setup</Link>
+          </div>
+        </Wash>
       </Shell>
     );
   }

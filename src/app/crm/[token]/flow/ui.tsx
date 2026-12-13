@@ -14,11 +14,12 @@ export function Wash({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function FlowNav({ token, active, counts }: { token: string; active: "board" | "approve" | "prices"; counts?: { approve?: number } }) {
+export function FlowNav({ token, active, counts }: { token: string; active: "board" | "approve" | "prices" | "setup"; counts?: { approve?: number } }) {
   const tabs: [typeof active, string, string][] = [
     ["board", "Board", `/crm/${token}/flow`],
     ["approve", "Monday approvals", `/crm/${token}/flow/approve`],
     ["prices", "Price list", `/crm/${token}/flow/prices`],
+    ["setup", "Setup", `/crm/${token}/flow/setup`],
   ];
   return (
     <nav className={`${glassSoft} mb-5 inline-flex gap-1 p-1`}>
