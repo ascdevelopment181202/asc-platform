@@ -7,7 +7,8 @@ import { toGsm } from "./sms-text";
 export type OwnerPing = { title: string; body: string; url?: string };
 
 const DAILY_CAP = 40; // a runaway loop can't text an owner all day
-const absolute = (url?: string) => (!url ? "" : /^https?:\/\//.test(url) ? url : `${env.appUrl}${url}`);
+// tel: and other non-web links can't go in a text (they came out as "https://app...tel:+44..."), so they're left out.
+const absolute = (url?: string) => (!url ? "" : /^https?:\/\//.test(url) ? url : url.startsWith("/") ? `${env.appUrl}${url}` : "");
 // WhatsApp template variables can't hold new lines, tabs or runs of spaces.
 const oneLine = (s: string, max: number) => s.replace(/\s+/g, " ").trim().slice(0, max) || "-";
 
@@ -44,7 +45,7 @@ export async function pingOwner(c: Client, msg: OwnerPing): Promise<{ ok: boolea
       return { ok: false, channel: "none", error: "No owner mobile saved" };
     }
     const since = new Date(Date.now() - 86400_000).toISOString();
-    const { count } = await db().from("owner_pings").select("id", { count: "exact", head: true }).eq("client_id", c.id).eq("status", "sent").gte("created_at", since);
+    const { count } = await db().from("owner_pings").select("id", { count: "exact", head: true }).eq("client_id", c.id).in("status", ["sent", "delivered", "undelivered"]).gte("created_at", since);
     if ((count ?? 0) >= DAILY_CAP) {
       await log("none", "skipped", "Daily cap reached");
       return { ok: false, channel: "none", error: "Daily cap reached" };
@@ -78,7 +79,7 @@ export async function pingOwner(c: Client, msg: OwnerPing): Promise<{ ok: boolea
       return { ok: false, channel: "none", error };
     }
     const text = toGsm([msg.title, msg.body, link].filter(Boolean).join("\n")).slice(0, 320);
-    const params = new URLSearchParams({ To: to, Body: text });
+    const params = new URLSearchParams({ To: to, Body: text, StatusCallback: `${env.appUrl}/api/twilio/status` });
     if (c.twilio_number && c.messaging_service_sid) params.set("MessagingServiceSid", c.messaging_service_sid);
     else params.set("From", from!);
     const sid = await twilioPost(params);

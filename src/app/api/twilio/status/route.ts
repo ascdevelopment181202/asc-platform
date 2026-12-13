@@ -23,6 +23,11 @@ export async function POST(request: Request) {
     const contactId = rows?.[0]?.contact_id;
     const owner = rows?.[0]?.kind?.startsWith("owner");
     if (contactId && !owner) await trackDelivery(contactId, params.MessageStatus, params.ErrorCode);
+    // Alerts texted to the business owner's own phone: record whether they actually arrived.
+    if (!rows?.length) {
+      const status = params.MessageStatus === "delivered" ? "delivered" : ["undelivered", "failed"].includes(params.MessageStatus) ? params.MessageStatus : null;
+      if (status) await db().from("owner_pings").update({ status, ...(params.ErrorCode ? { error: `Twilio error ${params.ErrorCode}` } : {}) }).eq("twilio_sid", params.MessageSid);
+    }
   }
   return new Response(null, { status: 204 });
 }
