@@ -70,7 +70,7 @@ button{cursor:pointer}
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;display:grid;place-items:center;padding:20px;animation:fa .2s;backdrop-filter:blur(4px)}
 .modal{max-height:calc(100dvh - 40px);overflow:auto;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
-.toasts{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 36px))}
+.toasts{position:fixed;right:18px;top:84px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 36px))}
 .toast{display:flex;gap:11px;padding:12px 14px;border-radius:18px;background:rgba(15,23,42,.88);color:#fff;backdrop-filter:blur(16px);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);animation:ti .35s cubic-bezier(.2,.8,.2,1)}
 .toast i{width:34px;height:34px;flex:none;border-radius:11px;background:#25d366;display:grid;place-items:center;font-style:normal}
 .toast b{display:block;font-size:13.5px}.toast span{font-size:12.5px;color:#cbd5e1}
@@ -81,10 +81,46 @@ mark{border-radius:5px;padding:0 3px}
 .mob-only{display:none}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){body{overflow:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}.side{position:sticky;top:0;z-index:20;margin:8px;flex-direction:row;overflow-x:auto;padding:8px;border-radius:18px}.logo,.grp,.brand{display:none}.nav{flex:none}.nav span.t{display:none}.view{overflow:visible;padding:8px 12px 40px}.top{padding:10px 12px}.search,.me{display:none}.mob-only{display:inline-flex}}
+
+/* v2 design layer */
+body{background:#eef2f8;letter-spacing:-.005em}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#f4f7fc,#e8edf6)}
+.aurora span{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 24s ease-in-out infinite alternate;will-change:transform}
+.aurora span:nth-child(1){width:640px;height:640px;left:-140px;top:-200px;background:#7dd3fc}
+.aurora span:nth-child(2){width:580px;height:580px;right:-160px;top:-140px;background:#a5b4fc;animation-delay:-7s}
+.aurora span:nth-child(3){width:560px;height:560px;left:38%;bottom:-300px;background:#6ee7b7;opacity:.38;animation-delay:-13s}
+.aurora span:nth-child(4){width:400px;height:400px;left:6%;bottom:-160px;background:#fcd34d;opacity:.25;animation-delay:-4s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.52));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 24px 60px -30px rgba(30,41,59,.38),0 2px 8px -3px rgba(30,41,59,.08);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border-radius:26px}
+.glass2{background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 10px 26px -18px rgba(30,41,59,.35);border-radius:18px}
+.lift{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}.lift:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 22px 40px -22px rgba(30,41,59,.45)}
+.side{background:linear-gradient(180deg,rgba(12,20,38,.94),rgba(17,28,52,.9));border:1px solid rgba(255,255,255,.06)}
+.logo i{background:conic-gradient(from 200deg,#38bdf8,#818cf8,#22d3ee,#38bdf8);font-size:14px}
+.top h1{font-size:28px;letter-spacing:-.035em}
+.kpi{position:relative;overflow:hidden}.kpi b{font-size:32px;letter-spacing:-.04em}
+.kpi .ki{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.tourbtn{margin:14px 4px 0;border:0;border-radius:14px;padding:12px 14px;font-weight:700;color:#0f172a;background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 10px 24px -10px rgba(251,191,36,.8);display:flex;align-items:center;gap:10px;text-align:left}
+.tourbtn small{display:block;font-weight:500;font-size:11.5px;color:#713f12}
+.hero{padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.28),transparent 65%)}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+.flow button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:112px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 6px 16px -12px rgba(30,41,59,.4);transition:.2s}
+.flow button:hover{background:#fff;transform:translateY(-2px)}
+.flow b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.1}.flow span{font-size:12px;color:#64748b;font-weight:500}
+.flow i{flex:none;width:22px;display:grid;place-items:center;color:#94a3b8;font-style:normal}
+.coach{position:fixed;left:272px;bottom:18px;z-index:55;width:min(540px,calc(100vw - 300px));padding:18px 20px;border-radius:24px;color:#fff;background:linear-gradient(150deg,rgba(15,23,42,.92),rgba(30,41,59,.88));backdrop-filter:blur(20px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);animation:ti .35s cubic-bezier(.2,.8,.2,1)}
+.coach h3{margin:4px 0 4px;font-size:18px;letter-spacing:-.02em}.coach p{margin:0;color:#cbd5e1;font-size:13.5px;line-height:1.55}
+.coach .bar{height:4px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden}.coach .bar div{height:100%;background:linear-gradient(90deg,#fbbf24,#34d399);transition:width .4s}
+.coach .go{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:#fff;color:#0f172a;display:inline-flex;gap:8px;align-items:center}
+.coach .go:hover{background:#fef3c7}
+.coach .x{border:0;background:none;color:#94a3b8;font-weight:600;padding:8px}
+.pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{box-shadow:0 0 0 6px rgba(251,191,36,.35)}}
+.coach.r{left:auto;right:18px;width:min(400px,calc(100vw - 36px))}
+@media(max-width:860px){.side{align-items:center}.side>div:last-child{display:none}.coach{left:10px;right:10px;width:auto;bottom:10px}.tourbtn{display:none}}
 </style>
 </head>
 <body>
-<div class="mesh"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="app">
   <aside class="side" id="side"></aside>
   <div class="main">
@@ -99,6 +135,7 @@ mark{border-radius:5px;padding:0 3px}
 </div>
 <div id="layer"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="coachwrap"></div>
 
 <script>
 {
@@ -152,7 +189,7 @@ const S={view:'home',brand:'all',sel:null,modal:null,alerts:[],leads:[
  L({name:'Bolton Grange Care',contact:'Ruth Kay',industry:'care',channel:'Email',stage:'won',photos:4,address:'Grange Road, Bolton BL3',summary:'8 baths, anti-slip, ground floor',msg:'8 baths on the ground floor need anti-slip.',items:[line('Anti-slip treatment, bath',8),line('Call-out',1)],kind:'bath',tl:[['cust','Accepted the quote online','11:02'],['auto','Day 3 follow-up sent','Fri 07:00']]}),
  L({name:'Claire Booth',industry:'home',channel:'Website form',stage:'booked',photos:2,tech:'Dan',day:1,address:'14 Elm Road, Bolton BL1 4QR',summary:'Burn mark on a quartz worktop',msg:'Burn mark on our quartz worktop next to the hob.',items:[line('Worktop burn',1),line('Call-out',1)],kind:'worktop',tl:[['office','Jade booked it for tomorrow with Dan. Job sheet texted to Dan','14:20'],['cust','Accepted the quote online','13:58']]}),
  L({name:'Ashton Hall Care',contact:'Ian Webb',industry:'care',channel:'Email',stage:'done',photos:3,tech:'Lee',day:0,before:true,after:true,signed:true,address:'Ashton Road, Wigan WN4',summary:'Anti-slip, 5 baths',msg:'Anti-slip for 5 baths.',items:[line('Anti-slip treatment, bath',5),line('Call-out',1)],kind:'bath',tl:[['tech','Lee completed the job. Customer signed','12:40'],['tech','Lee added before and after photos','12:31']]}),
- L({brand:'rr',name:'Jo Patel',industry:'home',channel:'Website form',stage:'new',summary:'uPVC front door, deep scratch',msg:'Deep scratch down our white uPVC front door. Can it be fixed?',kind:'door',missing:['address','photos'],items:[line('uPVC scratch',1),line('Call-out',1)],tl:[['cust','Came in by website form','just now']]}),
+ L({name:'Jo Patel',industry:'home',channel:'Website form',stage:'new',summary:'uPVC front door, deep scratch',msg:'Deep scratch down our white uPVC front door. Can it be fixed?',kind:'door',missing:['address','photos'],items:[line('uPVC scratch',1),line('Call-out',1)],tl:[['cust','Came in by website form','just now']]}),
 ],won:[['Mar',4],['Apr',6],['May',5],['Jun',8],['Jul',7],['Aug',9],['Sep',11],['Oct',10],['Nov',13],['Dec',9]],rating:{n:127,avg:4.8},prices:PRICES};
 
 const STAGES=[['new','New','p-sky'],['info','Needs info','p-amb'],['ready','Ready to quote','p-grn'],['quoted','Quoted','p-vio'],['won','Won, to book','p-org'],['booked','Booked','p-blu'],['done','Done','p-tea']];
@@ -167,17 +204,24 @@ function toast(title,body,icon='💬'){const el=document.createElement('div');el
 
 // ---------- shell ----------
 const NAV=[['home','Today','home'],['board','Lead flow','board'],['approve','Monday approvals','check'],['diary','Diary','cal'],['tech','Technician app','phone'],['desk',"Jade's desk",'pound'],null,['prices','Price list','tag'],['brochures','Brochures and setup','book'],['reports','Reports','chart']];
-const TITLES={home:['Good morning, Paul','Here\'s what needs you today. Everything else is running on its own.'],board:['Lead flow','Every enquiry from the website, WhatsApp, Facebook and email, checked, quoted and chased.'],approve:['Monday approvals','Every quote Claude drafted this week. Check, tweak, send.'],diary:['Diary','Book won jobs with a technician. Customers get a confirmation and a reminder.'],tech:['Technician app','What Dan and Lee see on their phones. Replaces Connecteam.'],desk:["Jade's desk",'Finished jobs to check and invoice, and the few calls to make.'],prices:['Price list','Claude builds every quote from this list. It never makes prices up.'],brochures:['Brochures and setup','The brochure each kind of customer gets, your team, and how messages read.'],reports:['Reports','Emailed every Friday. Where work comes from and why jobs are won or lost.']};
+const TITLES={home:['Today','Everything Surface Magic has on, in one place.'],board:['Lead flow','Every enquiry from the website, WhatsApp, Facebook and email, checked, quoted and chased.'],approve:['Monday approvals','Every quote Claude drafted this week. Check, tweak, send.'],diary:['Diary','Book won jobs with a technician. Customers get a confirmation and a reminder.'],tech:['Technician app','What Dan and Lee see on their phones. Replaces Connecteam.'],desk:["Jade's desk",'Finished jobs to check and invoice, and the few calls to make.'],prices:['Price list','Claude builds every quote from this list. It never makes prices up.'],brochures:['Brochures and setup','The brochure each kind of customer gets, your team, and how messages read.'],reports:['Reports','Emailed every Friday. Where work comes from and why jobs are won or lost.']};
 function badge(k){const L=vis();return{board:L.filter(l=>['new','info'].includes(l.stage)).length,approve:L.filter(l=>l.stage==='ready').length,diary:L.filter(l=>l.stage==='won').length,desk:L.filter(l=>l.stage==='done'&&!l.invoiced).length}[k]||0}
 function renderSide(){
   $('#side').innerHTML=`<div class="logo"><i>SM</i><div><b>Surface Magic</b><span>Job hub</span></div></div>
-  <div class="brand"><button data-brand="all" class="${S.brand==='all'?'on':''}">Both</button><button data-brand="sm" class="${S.brand==='sm'?'on':''}">Surface Magic</button><button data-brand="rr" class="${S.brand==='rr'?'on':''}">Refresh Revive</button></div>`+
+`+
   NAV.map(n=>n?`<button class="nav ${S.view===n[0]?'on':''}" data-v="${n[0]}">${svg(n[2])}<span class="t">${n[1]}</span>${badge(n[0])?`<span class="n ${n[0]==='desk'?'r':''}">${badge(n[0])}</span>`:''}</button>`:'<div class="grp">Settings</div>').join('')+
-  `<div style="margin-top:auto;padding:12px;border-radius:16px;background:rgba(255,255,255,.05)"><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#e2e8f0;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)"></span>Claude is on</div><div style="font-size:11.5px;color:#94a3b8;margin-top:4px">Checking new enquiries and running the 7am chase.</div></div>`;
+  `<button class="tourbtn" data-act="tour"><span style="font-size:18px">▶</span><span>Play the walkthrough<small>Enquiry to 5-star review</small></span></button><div style="margin-top:auto;padding:12px;border-radius:16px;background:rgba(255,255,255,.05)"><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#e2e8f0;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)"></span>Claude is on</div><div style="font-size:11.5px;color:#94a3b8;margin-top:4px">Checking new enquiries and running the 7am chase.</div></div>`;
 }
 
 // ---------- views ----------
-function kpi(label,val,col,small){return `<div class="glass kpi"><span>${label}</span><b style="color:${col||'#0f172a'}">${val}</b>${small?`<small>${small}</small>`:''}</div>`}
+function kpi(label,val,col,small,ic){return `<div class="glass kpi lift">${ic?`<span class="ki" style="background:${col};box-shadow:0 8px 18px -8px ${col}">${svg(ic,17)}</span>`:''}<span>${label}</span><b style="color:${col||'#0f172a'}">${val}</b>${small?`<small>${small}</small>`:''}</div>`}
+function hero(Lv){
+  const c=k=>Lv.filter(l=>l.stage===k).length;
+  const d=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  return `<section class="glass hero"><div style="position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end"><div style="flex:1;min-width:260px"><span style="font-size:12.5px;font-weight:600;color:#0369a1">${d}</span><h2 style="margin:4px 0 6px;font-size:34px;letter-spacing:-.04em;line-height:1.05">Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}, Paul</h2><p style="margin:0;color:#475569;font-size:15px;max-width:560px">Claude has replied to every enquiry, chased the quiet ones and drafted this week's quotes. Here's the whole pipeline at a glance.</p></div>
+  <div style="display:flex;gap:8px"><button class="b" data-act="tour">▶ Play the walkthrough</button><button class="b q" data-v="board">Open lead flow</button></div></div>
+  <div class="flow" style="position:relative;z-index:1">${STAGES.map(([k,t],i)=>`${i?'<i>›</i>':''}<button data-v="${{new:'board',info:'board',ready:'approve',quoted:'board',won:'diary',booked:'diary',done:'desk'}[k]}"><b>${c(k)}</b><span>${t}</span></button>`).join('')}</div></section>`;
+}
 function vHome(){
   const Lv=vis(),wonVal=Lv.filter(l=>['won','booked','done'].includes(l.stage)).reduce((s,l)=>s+total(l.items),0);
   const todo=[
@@ -186,7 +230,7 @@ function vHome(){
    ['desk',`${badge('desk')} finished job${badge('desk')===1?'':'s'} to invoice`,'Photos and signature are on the job','pound','#f43f5e']].filter(t=>+t[1][0]>0||t[1].startsWith('1'));
   const act=Lv.flatMap(l=>l.tl.slice(0,2).map(t=>({l,t}))).slice(0,7);
   const mx=Math.max(...S.won.map(w=>w[1]));
-  return `<div class="kpis">${kpi('New enquiries this week',Lv.length,'#0f172a','+38% on last week')}${kpi('Waiting on the customer',Lv.filter(l=>l.stage==='info').length,'#d97706','chased at 7am')}${kpi('Quotes out',Lv.filter(l=>l.stage==='quoted').length,'#7c3aed','follow-ups to day 30')}${kpi('Won this month',gbp(wonVal),'#059669','+ VAT')}${kpi('Google rating',S.rating.avg.toFixed(1)+' ★','#d97706',S.rating.n+' reviews')}</div>
+  return `${hero(Lv)}<div class="kpis">${kpi('New enquiries this week',Lv.length,'#0ea5e9','+38% on last week','mail')}${kpi('Waiting on the customer',Lv.filter(l=>l.stage==='info').length,'#d97706','chased at 7am','wa')}${kpi('Quotes out',Lv.filter(l=>l.stage==='quoted').length,'#7c3aed','follow-ups to day 30','check')}${kpi('Won this month',gbp(wonVal),'#059669','+ VAT','pound')}${kpi('Google rating',S.rating.avg.toFixed(1)+' ★','#f59e0b',S.rating.n+' reviews','spark')}</div>
   <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px" class="g2">
    <div style="display:grid;gap:18px">
     <section class="glass" style="padding:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><b style="font-size:16px">Needs you</b><span class="pill p-red">${todo.length}</span><span style="margin-left:auto;font-size:12px;color:var(--mute)">That's everything. The rest runs itself.</span></div>
@@ -211,7 +255,7 @@ function card(l){
   if(l.stage==='won')foot='Ready to book';
   if(l.stage==='booked')foot=`${dayLabel(l.day)} · ${l.tech}`;
   if(l.stage==='done')foot=l.invoiced?'Invoiced, review asked':'<b style="color:#e0522f">Jade to invoice</b>';
-  return `<button class="glass2 ${l.flash?'flash':''}" data-open="${l.id}" style="width:100%;text-align:left;display:block;padding:12px;margin-bottom:10px;border-left:4px solid ${l.brand==='rr'?'var(--rr)':'var(--sm)'};transition:.15s;${S.sel===l.id?'box-shadow:0 0 0 2px #0f172a':''}" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+  return `<button class="glass2 lift ${l.flash?'flash':''}" data-open="${l.id}" style="width:100%;text-align:left;display:block;padding:12px;margin-bottom:10px;transition:.15s;${S.sel===l.id?'box-shadow:0 0 0 2px #0f172a':''}" >
    <div style="display:flex;gap:9px;align-items:flex-start">${l.photos?`<span style="width:40px;height:40px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.08)">${pic(l.kind,l.stage==='done',l.id*7)}</span>`:''}<div style="flex:1"><b style="display:block;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere">${esc(l.name)}</b><div style="font-size:12.5px;color:#475569;margin-top:2px;line-height:1.35">${esc(l.summary)}</div></div></div>
    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;align-items:center"><span class="pill">${esc(l.channel)}</span>${b?`<span class="pill p-vio">${b.label}</span>`:''}${f.join('')}${l.items&&!['new','info'].includes(l.stage)?`<b style="margin-left:auto;font-size:13px">${gbp(total(l.items))}</b>`:''}</div>
    ${foot?`<div style="font-size:11.5px;color:#64748b;margin-top:8px;font-weight:500">${foot}</div>`:''}</button>`;
@@ -237,7 +281,7 @@ function drawer(){
   if(l.stage==='booked')act.push(`<button class="b sl" data-act="techopen" data-id="${l.id}">Open ${l.tech}'s job sheet</button>`);
   if(l.stage==='done'&&!l.invoiced)act.push(`<button class="b br" data-act="invoice" data-id="${l.id}">Send invoice via Xero</button>`);
   return `<div class="drawer-bg" data-act="close"></div><aside class="drawer glass" style="border-radius:28px">
-  <div style="display:flex;gap:8px;align-items:center"><span class="pill ${STAGES.find(s=>s[0]===l.stage)?.[2]||'p-red'}">${STAGES.find(s=>s[0]===l.stage)?.[1]||'Lost'}</span><span class="pill">${l.brand==='rr'?'Refresh Revive':'Surface Magic'}</span><button class="iconbtn" data-act="close" style="margin-left:auto;width:36px;height:36px;background:rgba(255,255,255,.7)" aria-label="Close">${svg('x',16)}</button></div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="pill ${STAGES.find(s=>s[0]===l.stage)?.[2]||'p-red'}">${STAGES.find(s=>s[0]===l.stage)?.[1]||'Lost'}</span><button class="iconbtn" data-act="close" style="margin-left:auto;width:36px;height:36px;background:rgba(255,255,255,.7)" aria-label="Close">${svg('x',16)}</button></div>
   <h2 style="margin:12px 0 2px;font-size:24px;letter-spacing:-.02em">${esc(l.name)}</h2><p style="margin:0;color:var(--mute);font-size:13px">${esc(l.channel)}${l.contact?` · ${esc(l.contact)}`:''}${l.address?` · ${esc(l.address)}`:''}</p>
   <div class="glass2" style="margin-top:16px;padding:14px"><div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:#6d28d9">${svg('spark',15)} Claude's check</div>
    <p style="margin:8px 0 12px;font-size:14px;line-height:1.6">${highlight(l.msg)}</p>
@@ -254,7 +298,7 @@ function vApprove(){
   const Lv=vis().filter(l=>l.stage==='ready');const t=Lv.reduce((s,l)=>s+total(l.items),0);
   if(!Lv.length)return `<div class="glass" style="padding:50px;text-align:center;max-width:620px"><div style="font-size:40px">☕</div><h2 style="margin:8px 0 4px">All sent</h2><p style="color:var(--mute);margin:0">New drafts appear here as soon as an enquiry has everything Claude needs. The follow-ups have started.</p><button class="b q" data-v="board" style="margin-top:16px">Back to the board</button></div>`;
   return `<div class="glass" style="padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:16px;position:sticky;top:0;z-index:5"><div><b style="font-size:16px">${Lv.length} quote${Lv.length===1?'':'s'} · ${gbp(t)} + VAT</b><br><span style="color:var(--mute);font-size:13px">Untick to hold one back. Change a quantity and the total updates.</span></div><button class="b g" data-act="sendall" style="margin-left:auto;padding:12px 22px;font-size:15px">✓ Looks right, send</button></div>
-  ${Lv.map(l=>`<section class="glass" style="padding:20px;margin-bottom:14px;border-left:5px solid ${l.brand==='rr'?'var(--rr)':'var(--sm)'}"><div style="display:flex;gap:16px;flex-wrap:wrap"><input type="checkbox" checked data-q="${l.id}" style="width:22px;height:22px;accent-color:#10b981;margin-top:3px" aria-label="Approve ${esc(l.name)}">
+  ${Lv.map(l=>`<section class="glass" style="padding:20px;margin-bottom:14px"><div style="display:flex;gap:16px;flex-wrap:wrap"><input type="checkbox" checked data-q="${l.id}" style="width:22px;height:22px;accent-color:#10b981;margin-top:3px" aria-label="Approve ${esc(l.name)}">
   <div style="flex:1;min-width:260px"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b style="font-size:17px">${esc(l.name)}</b><span class="pill p-vio">${broOf(l)?.label||''}</span><span style="color:var(--mute);font-size:13px">${esc(l.summary)}</span></div>
   ${l.items.map((i,n)=>`<div style="display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px"><span style="flex:1">${i.d}</span><input type="number" min="0" value="${i.q}" data-qi="${l.id}:${n}" class="in" style="width:76px;text-align:right" aria-label="Quantity"><span style="width:70px;color:var(--mute);text-align:right">× ${gbp(i.u)}</span><b style="width:70px;text-align:right">${gbp(i.q*i.u)}</b></div>`).join('')}
   <div style="display:flex;border-top:1px solid rgba(15,23,42,.08);margin-top:12px;padding-top:10px;font-size:16px;font-weight:800"><span style="flex:1">Total</span>${gbp(total(l.items))} + VAT</div></div>
@@ -283,7 +327,7 @@ function vTech(){
 }
 function vDesk(){
   const done=vis().filter(l=>l.stage==='done');
-  return `<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${kpi('To invoice',done.filter(l=>!l.invoiced).length,'#e0522f')}${kpi('Calls to make',vis().filter(l=>l.stage==='info'&&l.chase>=2).length,'#e0522f')}${kpi('Invoiced this month',gbp(done.filter(l=>l.invoiced).reduce((s,l)=>s+total(l.items)*1.2,0)+4860))}${kpi('Xero','Connected','#059669')}</div>
+  return `<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${kpi('To invoice',done.filter(l=>!l.invoiced).length,'#e0522f')}${kpi('Calls to make',vis().filter(l=>l.stage==='info'&&l.chase>=2).length,'#e0522f')}${kpi('Invoiced this month',gbp(done.filter(l=>l.invoiced).reduce((s,l)=>s+total(l.items)*1.2,0)+4860))}${kpi('Xero','Linked','#059669')}</div>
   ${done.map(l=>`<section class="glass" style="padding:20px;margin-bottom:14px"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="flex:1;min-width:220px"><b style="font-size:17px">${esc(l.name)}</b><br><span style="color:var(--mute);font-size:13px">${dayLabel(l.day)} · ${l.tech} · ${gbp(total(l.items))} + VAT</span></div>${l.invoiced?`<span class="pill p-grn" style="font-size:12px;padding:6px 12px">✓ INV-${1040+l.id} sent through Xero · review requested</span>`:`<button class="b br" data-act="invoice" data-id="${l.id}">Send invoice via Xero</button>`}</div>
   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">${[false,true].map(a=>`<span style="width:120px;height:120px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 8px 20px -12px rgba(0,0,0,.4)">${pic(l.kind,a,l.id*7+(a?3:0))}<span class="pill" style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff">${a?'After':'Before'}</span></span>`).join('')}<span class="glass2" style="width:200px;height:120px;display:grid;place-items:center;text-align:center"><span><span style="font:italic 26px Georgia,serif;color:#1e3a8a">${esc(l.contact||l.name)}</span><br><span style="font-size:11px;color:var(--mute)">Signed on site</span></span></span></div></section>`).join('')||'<div class="glass" style="padding:40px;text-align:center;color:var(--mute)">Nothing to invoice. Finished jobs land here.</div>'}`;
 }
@@ -344,27 +388,52 @@ function alertsModal(){
 
 // ---------- actions ----------
 const PRESETS=[
- {name:'The Crescent Hotel',contact:'Amira Shah',industry:'hotels',channel:'Email',summary:'Anti-slip for 10 en-suite trays',msg:'Hi, could you quote for anti-slip on 10 shower trays in our en-suite rooms? We\'re at 22 Market Street, Bury BL9 0AJ.',kind:'tray',photos:0,missing:['photos'],items:[line('Anti-slip treatment, shower',10),line('Call-out',1)]},
+ {name:'The Crescent Hotel',contact:'Amira Shah',address:'22 Market Street, Bury BL9 0AJ',industry:'hotels',channel:'Email',summary:'Anti-slip for 10 en-suite trays',msg:'Hi, could you quote for anti-slip on 10 shower trays in our en-suite rooms? We\'re at 22 Market Street, Bury BL9 0AJ.',kind:'tray',photos:0,missing:['photos'],items:[line('Anti-slip treatment, shower',10),line('Call-out',1)]},
  {name:'Oakfield Nursing Home',contact:'Helen Ward',industry:'care',channel:'Website form',summary:'6 baths, residents slipping',msg:'We have 6 baths that residents find slippery. 3 Park Lane, Chorley PR7 1AA. Photos attached.',kind:'bath',photos:3,missing:[],items:[line('Anti-slip treatment, bath',6),line('Call-out',1)]},
  {name:'Dave Morris',industry:'home',channel:'WhatsApp',summary:'Burn on kitchen worktop',msg:'Hi mate, burn mark on the kitchen worktop. Can you sort it?',kind:'worktop',photos:0,missing:['address','photos'],items:[line('Worktop burn',1),line('Call-out',1)]},
 ];
 let pi=0;
-function newLead(){
-  const p=PRESETS[pi++%PRESETS.length];const l=L({...p,stage:'new',tl:[['cust',`Came in by ${p.channel.toLowerCase()}`,now()]]});l.flash=true;S.leads.unshift(l);
+function newLead(ix){
+  const p=PRESETS[ix??(pi++%PRESETS.length)];const l=L({...p,stage:'new',tl:[['cust',`Came in by ${p.channel.toLowerCase()}`,now()]]});l.flash=true;S.leads.unshift(l);
   if(S.view!=='board')S.view='board';render();toast(`New enquiry: ${l.name}`,`${l.channel} · ${l.summary}`,'📥');
-  claudeCheck(l);
+  claudeCheck(l);return l;
 }
 function claudeCheck(l){
   setTimeout(()=>{const b=broOf(l);if(l.missing.length){l.stage='info';ev(l,'auto',`Asked for ${l.missing.join(' and ')}. ${b.label} brochure sent`)}else{l.stage='ready';ev(l,'auto',`Everything in. ${b.label} brochure sent, quote drafted: ${gbp(total(l.items))}`)}
    alertPaul(`New lead: ${l.name} (${b.label})`,l.missing.length?`Needs ${l.missing.join(' and ')}, we've asked them.`:`Ready to quote: ${gbp(total(l.items))} drafted.`);render()},2200);
 }
 function sendQuote(l){l.stage='quoted';l.fu=0;ev(l,'office',`Paul approved and sent the quote: ${gbp(total(l.items))} + VAT`)}
+let T=null,TL=null;
+const nextDay=()=>{for(let o=1;o<8;o++){const d=new Date(base);d.setDate(d.getDate()+o);if(d.getDay()%6)return o}return 1};
+const go=v=>{S.view=v;S.sel=null;S.modal=null;$('#view').scrollTop=0};
+const TOUR=[
+ {t:'From a Sunday-night email to a 5-star review',d:'Each click is one thing the real system does. Paul and Jade only touch it three times.',b:'An enquiry comes in',run(){go('board');TL=newLead(0);setTimeout(()=>{S.sel=TL.id;render()},2700)}},
+ {t:'Claude reads it in seconds',d:'It found the address, the size of the job and the surface. Photos were missing, so it asked for them and sent the Hotels brochure. Paul got a WhatsApp.',b:'The hotel replies with photos',run(){const l=TL;l.missing=[];l.photos=3;ev(l,'cust','Replied with 3 photos');l.stage='ready';ev(l,'auto',`Everything in. Quote drafted from your price list: ${gbp(total(l.items))}`);alertPaul(`Ready to quote: ${l.name}`,`Draft ${gbp(total(l.items))} waiting for Monday.`)}},
+ {t:'Priced from your price list',d:'Everything is in, so the quote is drafted. Claude never invents a price, and nothing goes out until you say so.',b:'Go to Monday approvals',run(){go('approve')}},
+ {t:'Monday morning: one screen, one click',d:'Every draft from the week together. Change a quantity or untick one to hold it back.',b:'Looks right, send them',run(){vis().filter(l=>l.stage==='ready').forEach(sendQuote);toast('Quotes sent','Each customer has a link to view and accept. Follow-ups start tomorrow.','✅');S.modal=()=>quoteModal(TL.id)}},
+ {r:1,t:'What the customer sees',d:'A clean quote with one Accept button. If they go quiet, follow-ups go out on days 1, 3, 7, 21 and 30, then Claude asks why.',b:'The hotel accepts',run(){const l=TL;l.stage='won';ev(l,'cust','Accepted the quote online');alertPaul(`Quote accepted: ${l.name}`,`${gbp(total(l.items))} · ready to book.`);S.modal=()=>quoteModal(l.id)}},
+ {r:1,t:'Won. Straight to the diary',d:'The card moves itself. No copying details into another app.',b:'Open the diary',run(){go('diary')}},
+ {t:'Book it in two clicks',d:'Pick a technician and a day. The customer gets a confirmation and a reminder, and the technician gets the job sheet by text.',b:'Book it with Dan',run(){const l=TL,day=nextDay();l.stage='booked';l.tech='Dan';l.day=day;ev(l,'office',`Booked for ${dayLabel(day)} with Dan. Job sheet texted to Dan`);toast('Booked',`${l.name}, ${dayLabel(day)} with Dan. Confirmation sent.`,'📅')}},
+ {r:1,t:'Instead of Connecteam',d:'This is what lands on Dan\'s phone. Address, what to do, a call button. Nothing to install.',b:"Open Dan's phone",run(){go('tech');S.techJob=TL.id;signed=false}},
+ {r:1,t:'On site',d:'Before photo, after photo, and the customer signs on the screen before Dan leaves.',b:'Do the job',run(){TL.before=TL.after=true;signed=true;setTimeout(scribble,60)}},
+ {r:1,t:'Signed off',d:'One button. Paul gets a WhatsApp, and the job goes to Jade.',b:'Complete the job',run(){const j=TL;j.stage='done';ev(j,'tech','Dan completed the job. Customer signed');alertPaul(`Job done: ${j.name}`,'Dan has finished and the customer signed. On Jade\'s desk to invoice.')}},
+ {t:"Jade's desk",d:'Photos and the signature are already on the job, so checking takes seconds.',b:"Go to Jade's desk",run(){go('desk')}},
+ {t:'Invoice, then the review asks itself',d:'Jade sends the invoice through Xero. The review request goes out automatically.',b:'Send the invoice',run(){const l=TL;l.invoiced=true;ev(l,'office',`Jade sent INV-${1040+l.id} through Xero`);ev(l,'auto','Review request sent');toast('Invoice sent',`INV-${1040+l.id} · ${gbp(total(l.items)*1.2)} inc. VAT.`,'💷');setTimeout(()=>{S.rating.n++;toast('New 5-star Google review',`${first(l)}: "Brilliant job, looks brand new."`,'⭐');render()},2200)}},
+ {t:'That\'s the whole job',d:'Enquiry, chase, quote, follow-up, booking, job sheet, invoice and review, all in one place, replacing Monday and Connecteam.',b:'Finish',run(){T=null;go('home')}},
+];
+function scribble(){const c=$('#sig');if(!c)return;const x=c.getContext('2d');x.lineWidth=5;x.lineCap='round';x.strokeStyle='#1e3a8a';x.beginPath();x.moveTo(60,150);x.bezierCurveTo(120,40,160,200,220,110);x.bezierCurveTo(260,60,280,170,340,120);x.bezierCurveTo(380,90,420,150,520,100);x.stroke()}
+function coach(){
+  const w=$('#coachwrap');if(T===null){w.innerHTML='';return}
+  const s=TOUR[T];
+  w.innerHTML=`<div class="coach ${s.r?'r':''}" role="dialog" aria-label="Walkthrough"><div style="display:flex;align-items:center;gap:8px"><span class="pill" style="background:rgba(251,191,36,.18);color:#fde68a">Step ${T+1} of ${TOUR.length}</span><button class="x" data-act="tourend" style="margin-left:auto">End tour</button></div><h3>${s.t}</h3><p>${s.d}</p><div style="display:flex;gap:10px;align-items:center;margin-top:14px"><button class="go pulse" data-act="tournext">${s.b} →</button></div><div class="bar"><div style="width:${(T+1)/TOUR.length*100}%"></div></div></div>`;
+}
 function render(){
   const [t,sub]=TITLES[S.view];$('#title').textContent=t;$('#sub').textContent=sub;
   renderSide();
   $('#view').innerHTML={home:vHome,board:vBoard,approve:vApprove,diary:vDiary,tech:vTech,desk:vDesk,prices:vPrices,brochures:vBrochures,reports:vReports}[S.view]();
   $('#layer').innerHTML=drawer()+(S.modal?S.modal():'');
-  if(S.view==='tech')bindSig();
+  if(S.view==='tech'){bindSig();if(signed&&T!==null)scribble()}
+  coach();
   S.leads.forEach(l=>l.flash=false);
 }
 let signed=false;
@@ -377,6 +446,9 @@ document.addEventListener('click',e=>{
   if(d.open){S.sel=+d.open;render();return}
   const l=d.id&&byId(+d.id);
   switch(d.act){
+   case'tour':T=0;go('home');render();break;
+   case'tourend':T=null;render();break;
+   case'tournext':{const s=TOUR[T];if(T<TOUR.length-1)T++;s.run();render();break}
    case'close':S.sel=null;render();break;
    case'mclose':if(e.target===t||t.tagName==='BUTTON'){S.modal=null;render()}break;
    case'newlead':newLead();break;
@@ -406,7 +478,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
 $('#bell').onclick=()=>{S.modal=alertsModal;$('#belldot').style.display='none';render()};
 $('#q').oninput=e=>{const v=e.target.value.toLowerCase();if(!v)return;const l=S.leads.find(x=>x.name.toLowerCase().includes(v));if(l){S.view='board';S.sel=l.id;render();e.target.focus()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.sel||S.modal)){S.sel=null;S.modal=null;render()}});
-render();
+T=0;render();
 claudeCheck(S.leads.find(l=>l.stage==='new'));
 setTimeout(()=>alertPaul('7am sweep done','Chased Sarah Kelly · Day 3 follow-up to Hampton Lodge · 2 quotes waiting for you'),1500);
 }
