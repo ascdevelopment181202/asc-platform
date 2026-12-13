@@ -42,7 +42,7 @@
  "pages": [
   {
    "path": "/roof-cleaning-horwich/",
-   "updated": "2026-12-07",
+   "updated": "2026-12-13",
    "title": "Roof Cleaning and Moss Removal in Horwich | Refresh Revive",
    "description": "Roof cleaning and moss removal in Horwich from £450. Moss lifted by hand and low pressure, never jet washed, roof treated to slow regrowth, with drone footage.",
    "crumbs": [
@@ -104,6 +104,7 @@
       "@type": "HomeAndConstructionBusiness",
       "@id": "https://www.refreshrevivecleaning.co.uk/#business",
       "name": "Refresh Revive Exterior Cleaning",
+      "legalName": "Refresh Revive Exterior Cleaning Ltd",
       "url": "https://www.refreshrevivecleaning.co.uk/",
       "telephone": "+447549064190",
       "email": "info@refreshrevivecleaning.co.uk",
@@ -117,8 +118,8 @@
       },
       "geo": {
        "@type": "GeoCoordinates",
-       "latitude": 53.565166,
-       "longitude": -2.4070661
+       "latitude": 53.585261,
+       "longitude": -2.440043
       },
       "areaServed": [
        {
@@ -138,7 +139,12 @@
         "name": "Westhoughton"
        }
       ],
-      "priceRange": "From £135"
+      "priceRange": "From £135",
+      "sameAs": [
+       "https://www.checkatrade.com/trades/refreshreviveexteriorcleaning5947496",
+       "https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning",
+       "https://find-and-update.company-information.service.gov.uk/company/16672313"
+      ]
      },
      {
       "@type": "Service",
@@ -608,6 +614,11 @@
    "path": "/gutter-cleaning-bolton/",
    "find": "downpipes checked, fascias and soffits washed, with camera footage of every run.\",\"offers\"",
    "replace": "downpipes checked, camera footage of the gutter runs. Fascia and soffit cleaning is quoted separately.\",\"offers\""
+  },
+  {
+   "path": "/gutter-cleaning-bolton/",
+   "find": "\"text\":\"Gutter and roofline cleaning starts from ",
+   "replace": "\"text\":\"Gutter cleaning for a terraced or semi-detached house starts from "
   }
  ]
 }
