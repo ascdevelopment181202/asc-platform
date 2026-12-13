@@ -53,7 +53,15 @@ export default async function LeadFlow({ params, searchParams }: { params: Promi
   if (!cfg.enabled) {
     return (
       <Shell token={token} clientId={c.id} business={clientLabel(c)} active="flow" title="Lead flow">
-        <p className="text-sm text-neutral-600">The lead flow isn&apos;t switched on for this account yet. Ask ASC to turn it on.</p>
+        <Wash>
+          <FlowNav token={token} active="board" />
+          <div className={`${glass} max-w-2xl p-8`}>
+            <p className="text-3xl">⚡</p>
+            <h2 className="mt-2 text-xl font-bold">Almost ready</h2>
+            <p className="mt-1 text-sm text-slate-600">Add your prices, brochures and team, and ASC will switch the lead flow on. Every enquiry then gets checked, quoted, chased and booked from here.</p>
+            <Link href={`${page}/setup`} className={`${btn} mt-4`}>Start setup</Link>
+          </div>
+        </Wash>
       </Shell>
     );
   }
@@ -116,9 +124,9 @@ export default async function LeadFlow({ params, searchParams }: { params: Promi
           ))}
         </section>
 
-        <div className={`grid gap-5 ${selected ? "2xl:grid-cols-[minmax(0,1fr)_440px]" : ""}`}>
+        <div>
           <div className="overflow-x-auto pb-3">
-            <div className="grid min-w-[1180px] grid-cols-7 gap-3">
+            <div className="grid min-w-[1120px] grid-cols-7 gap-3">
               {COLUMNS.map((col) => {
                 const items = leads.filter((l) => l.stage === col.stage);
                 return (
@@ -165,8 +173,9 @@ export default async function LeadFlow({ params, searchParams }: { params: Promi
             )}
           </div>
 
+          {selected && <Link href={page} aria-label="Close" className="fixed inset-0 z-30 bg-slate-900/15" />}
           {selected && (
-            <aside className="space-y-4">
+            <aside className="fixed inset-y-0 right-0 z-40 w-full max-w-[480px] space-y-4 overflow-y-auto border-l border-white/60 bg-gradient-to-b from-white/70 to-sky-50/70 p-4 shadow-2xl backdrop-blur-2xl sm:p-5">
               <section className={`${glass} p-5`}>
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">

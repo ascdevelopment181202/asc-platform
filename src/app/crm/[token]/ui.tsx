@@ -85,7 +85,7 @@ async function navCounts(clientId: string) {
     db().from("seo_settings").select("config").eq("client_id", clientId).maybeSingle<{ config: { leadFlow?: { enabled?: boolean } } | null }>(),
     db().from("leads").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("stage", "ready_to_quote"),
   ]);
-  return { leads: leads.count ?? 0, tasks: tasks.count ?? 0, site: !!site.data?.site, flow: settings.data?.config?.leadFlow?.enabled === true, ready: flow.count ?? 0 };
+  return { leads: leads.count ?? 0, tasks: tasks.count ?? 0, site: !!site.data?.site, flow: !!settings.data?.config?.leadFlow, ready: flow.count ?? 0 }; // the tab shows once ASC starts setup, so the client can fill it in before it goes live
 }
 
 export async function Shell({ token, clientId, business, active, title, subtitle, actions, children }: { token: string; clientId?: string; business: string; active: Tab; title: string; subtitle?: string; actions?: React.ReactNode; children: React.ReactNode }) {

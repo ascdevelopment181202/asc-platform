@@ -14,16 +14,17 @@ export function Wash({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function FlowNav({ token, active, counts }: { token: string; active: "board" | "approve" | "prices"; counts?: { approve?: number } }) {
+export function FlowNav({ token, active, counts }: { token: string; active: "board" | "approve" | "prices" | "setup"; counts?: { approve?: number } }) {
   const tabs: [typeof active, string, string][] = [
     ["board", "Board", `/crm/${token}/flow`],
     ["approve", "Monday approvals", `/crm/${token}/flow/approve`],
     ["prices", "Price list", `/crm/${token}/flow/prices`],
+    ["setup", "Setup", `/crm/${token}/flow/setup`],
   ];
   return (
-    <nav className={`${glassSoft} mb-5 inline-flex gap-1 p-1`}>
+    <nav className={`${glassSoft} mb-5 inline-flex max-w-full gap-1 overflow-x-auto p-1`}>
       {tabs.map(([k, label, href]) => (
-        <Link key={k} href={href} className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${active === k ? "bg-slate-900 text-white shadow" : "text-slate-600 hover:bg-white/70"}`}>
+        <Link key={k} href={href} className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition ${active === k ? "bg-slate-900 text-white shadow" : "text-slate-600 hover:bg-white/70"}`}>
           {label}
           {k === "approve" && !!counts?.approve && <span className={`${pill} ${active === k ? "bg-white/20 text-white" : "bg-emerald-500 text-white"}`}>{counts.approve}</span>}
         </Link>

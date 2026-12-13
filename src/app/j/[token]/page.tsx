@@ -6,7 +6,8 @@ import { clientLabel } from "@/lib/clients";
 import { brandOf } from "@/lib/brand";
 import { leadByJobToken } from "@/lib/lead-flow-jobs";
 import type { Doc } from "@/lib/crm";
-import { finishJob, uploadPhoto } from "./actions";
+import { finishJob } from "./actions";
+import { PhotoButtons } from "./photo-upload";
 import { SignaturePad } from "./signature";
 
 export const dynamic = "force-dynamic";
@@ -76,21 +77,7 @@ export default async function JobSheet({ params, searchParams }: Props) {
               </div>
             ))}
           </div>
-          {!done && (
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {(["before", "after"] as const).map((kind) => (
-                <form key={kind} action={uploadPhoto} className="contents">
-                  <input type="hidden" name="token" value={token} />
-                  <input type="hidden" name="kind" value={kind} />
-                  <label className="flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/60 px-3 py-3 text-center text-sm font-semibold text-slate-700">
-                    📷 {kind === "before" ? "Before photo" : "After photo"}
-                    <input type="file" name="photo" accept="image/*" capture="environment" className="sr-only" required />
-                    <button className="mt-2 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">Upload</button>
-                  </label>
-                </form>
-              ))}
-            </div>
-          )}
+          {!done && <PhotoButtons token={token} />}
         </section>
 
         {done ? (

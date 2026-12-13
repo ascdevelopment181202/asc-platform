@@ -21,3 +21,12 @@ export async function finishJob(f: FormData) {
   const r = await completeJob(token, String(f.get("signature") ?? ""), String(f.get("issues") ?? "").trim());
   back(token, r.ok ? "ok" : "err", r.ok ? "Job complete. Thanks!" : r.error ?? "Something went wrong.");
 }
+
+/** Same upload, called from the photo buttons (which shrink the photo first) and answering instead of redirecting. */
+export async function uploadPhotoData(f: FormData): Promise<{ ok: boolean; error?: string }> {
+  const token = String(f.get("token") ?? "");
+  const kind = f.get("kind") === "after" ? "after" : "before";
+  const file = f.get("photo");
+  if (!(file instanceof File) || !file.size) return { ok: false, error: "Take or choose a photo first." };
+  return addJobPhoto(token, kind, file);
+}
