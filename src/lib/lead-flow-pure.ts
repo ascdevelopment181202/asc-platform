@@ -5,7 +5,7 @@
 // the configured days, then gives the office a call task.
 
 export type LeadChannel = "website" | "whatsapp" | "email" | "text" | "messenger" | "instagram" | "phone";
-export type LeadStage = "new" | "needs_info" | "ready_to_quote" | "quoted" | "won" | "lost";
+export type LeadStage = "new" | "needs_info" | "ready_to_quote" | "quoted" | "won" | "booked" | "done" | "lost";
 export type Detail = "address" | "photos" | "sizes" | "surface";
 
 export const DETAILS: Detail[] = ["address", "photos", "sizes", "surface"];
@@ -16,7 +16,9 @@ export const STAGE_LABEL: Record<LeadStage, string> = {
   needs_info: "Needs info",
   ready_to_quote: "Ready to quote",
   quoted: "Quoted",
-  won: "Won",
+  won: "Won, to book",
+  booked: "Booked",
+  done: "Done",
   lost: "Lost",
 };
 
@@ -54,6 +56,8 @@ export type LeadFlowConfig = {
   replyTo: string | null; // where customer email replies go
   businessContext: string; // a line telling Claude what the business does
   inbox: string | null; // the address enquiry emails are forwarded to, e.g. surfacemagic@in.ascdev.tech
+  technicians: { name: string; mobile: string }[]; // who gets job links
+  vatPercent: number; // added to quotes, 20 for a VAT-registered UK business
 };
 
 const DEFAULTS: LeadFlowConfig = {
@@ -68,6 +72,8 @@ const DEFAULTS: LeadFlowConfig = {
   replyTo: null,
   businessContext: "",
   inbox: null,
+  technicians: [],
+  vatPercent: 20,
 };
 
 const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -105,6 +111,10 @@ export function leadFlowConfig(config: unknown): LeadFlowConfig {
     replyTo: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str(c.replyTo, 160)) ? str(c.replyTo, 160) : null,
     businessContext: str(c.businessContext, 600),
     inbox: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str(c.inbox, 160)) ? str(c.inbox, 160).toLowerCase() : null,
+    technicians: Array.isArray(c.technicians)
+      ? (c.technicians as Record<string, unknown>[]).map((t) => ({ name: str(t?.name, 40), mobile: str(t?.mobile, 20) })).filter((t) => t.name).slice(0, 20)
+      : [],
+    vatPercent: [0, 5, 20].includes(Number(c.vatPercent)) ? Number(c.vatPercent) : DEFAULTS.vatPercent,
   };
 }
 
@@ -293,4 +303,98 @@ export function freshReply(text: string): string {
     out.push(line);
   }
   return out.join("\n").trim().slice(0, 4000);
+}
+
+
+// ---------- Week 2: quotes and follow-ups ----------
+
+export const FOLLOW_UP_DAYS = [1, 3, 7, 21, 30];
+export const LOST_REASONS = ["No reply after 30 days", "Price", "Went with someone else", "Timing", "Not something we do", "Other"];
+
+/** What the morning sweep should do with a quote that's out: follow-up number n (by its day), mark lost, or nothing. */
+export function followUpAction(l: { stage: LeadStage; quoted_at: string | null; followup_count: number }, now = new Date()): { kind: "followup"; n: number; day: number } | { kind: "lost" } | null {
+  if (l.stage !== "quoted" || !l.quoted_at) return null;
+  const days = Math.floor((now.getTime() - new Date(l.quoted_at).getTime()) / DAY);
+  const next = FOLLOW_UP_DAYS[l.followup_count];
+  if (next === undefined) return null;
+  if (days < next) return null;
+  return next === FOLLOW_UP_DAYS[FOLLOW_UP_DAYS.length - 1] ? { kind: "lost" } : { kind: "followup", n: l.followup_count + 1, day: next };
+}
+
+/** The follow-up for each day after the quote went out. */
+export function followUpMessage(p: { name: string | null; business: string; signOff: string; day: number; link: string; channel: "email" | "text" }): string {
+  const hi = firstName(p.name) ? `Hi ${firstName(p.name)}` : "Hi";
+  const line: Record<number, string> = {
+    1: `${hi}, just checking your quote from ${p.business} came through OK. What do you think?`,
+    3: `${hi}, any thoughts on the quote? We have dates free soon if you'd like to get it booked.`,
+    7: `${hi}, following up on your quote from ${p.business}. If anything needs changing, just reply and we'll sort it.`,
+    21: `${hi}, your quote from ${p.business} is still valid. Accept it online and we'll find you a date.`,
+  };
+  const body = line[p.day] ?? line[7];
+  const sign = p.signOff || p.business;
+  return p.channel === "email" ? `${body}\n\nYour quote: ${p.link}\n\nThanks,\n${sign}` : `${body} ${p.link} ${sign}`;
+}
+
+export function lostWhyMessage(p: { name: string | null; business: string; signOff: string; channel: "email" | "text" }): string {
+  const hi = firstName(p.name) ? `Hi ${firstName(p.name)}` : "Hi";
+  const body = `${hi}, we haven't heard back so we'll close your quote for now. If you have a second, what stopped it going ahead? Just reply with a word: price, timing, went elsewhere. Either way, thanks for considering ${p.business}.`;
+  return p.channel === "email" ? `${body}\n\nThanks,\n${p.signOff || p.business}` : body;
+}
+
+/** A reply to the "why" message, read as one of the lost reasons, or null. */
+export function reasonFromReply(text: string): string | null {
+  const t = text.toLowerCase();
+  if (/price|expensive|cost|cheaper|budget/.test(t)) return "Price";
+  if (/elsewhere|someone else|another (company|firm)|other company|went with/.test(t)) return "Went with someone else";
+  if (/timing|time|later|next year|not now|busy|postpone/.test(t)) return "Timing";
+  return null;
+}
+
+export type PriceItem = { id: string; label: string; unit: string; price_pence: number; keywords: string[]; always: boolean };
+export type QuoteLine = { description: string; quantity: number; unitPence: number };
+
+const NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20 };
+
+/** A rule-based draft when Claude isn't available: keyword hits, with a quantity read from "6 shower trays" or "40m2". */
+export function ruleQuote(text: string, items: PriceItem[]): QuoteLine[] {
+  const t = ` ${text.toLowerCase().replace(/\s+/g, " ")} `;
+  const out: QuoteLine[] = [];
+  for (const it of items) {
+    if (it.always) continue;
+    const kw = it.keywords.find((k) => k && t.includes(k.toLowerCase()));
+    if (!kw) continue;
+    let qty = 1;
+    if (/m²|m2|sqm/.test(it.unit)) {
+      const m = /(\d+(?:\.\d+)?)\s*(m2|m²|sqm|square metres|square meters)/.exec(t);
+      if (m) qty = Number(m[1]);
+    } else {
+      const m = new RegExp(`(\\d+|${Object.keys(NUM).join("|")})\\s+(?:\\w+\\s+)?${kw.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).exec(t);
+      if (m) qty = NUM[m[1]] ?? Number(m[1]) ?? 1;
+    }
+    out.push({ description: it.label, quantity: Math.max(1, Math.min(qty, 999)), unitPence: it.price_pence });
+  }
+  for (const it of items) if (it.always) out.push({ description: it.label, quantity: 1, unitPence: it.price_pence });
+  return out;
+}
+
+/** Claude's pick, checked against the real price list: only known items, prices from the list (never from Claude), sane quantities. */
+export function cleanQuotePick(raw: unknown, items: PriceItem[]): QuoteLine[] | null {
+  const lines = (raw as { lines?: { id?: unknown; quantity?: unknown }[] } | null)?.lines;
+  if (!Array.isArray(lines)) return null;
+  const out: QuoteLine[] = [];
+  const seen = new Set<string>();
+  for (const l of lines) {
+    const it = items.find((x) => x.id === l?.id);
+    const q = Number(l?.quantity);
+    if (!it || seen.has(it.id) || !Number.isFinite(q) || q <= 0) continue;
+    seen.add(it.id);
+    out.push({ description: it.label, quantity: Math.min(Math.round(q * 100) / 100, 999), unitPence: it.price_pence });
+  }
+  for (const it of items) if (it.always && !seen.has(it.id)) out.push({ description: it.label, quantity: 1, unitPence: it.price_pence });
+  return out.length ? out : null;
+}
+
+export function quoteTotals(lines: QuoteLine[], vatPercent: number): { subtotal: number; total: number } {
+  const subtotal = Math.round(lines.reduce((s, l) => s + l.quantity * l.unitPence, 0));
+  return { subtotal, total: Math.round(subtotal * (1 + vatPercent / 100)) };
 }

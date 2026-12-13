@@ -11,7 +11,7 @@ import { leadWhatsAppConfig } from "./lead-whatsapp-config";
 import { AiUnavailable, claudeJson, MODELS } from "./seo/ai";
 import { getSettings } from "./seo/store";
 import {
-  appendMessage, chaseMessage, cleanAiRead, firstMessage, leadFlowConfig, localHour, mergeMissing, ownerAlert, pickBrochure, ruleCheck, stageFor, sweepAction,
+  appendMessage, chaseMessage, reasonFromReply, cleanAiRead, firstMessage, leadFlowConfig, localHour, mergeMissing, ownerAlert, pickBrochure, ruleCheck, stageFor, sweepAction,
   ASK_FOR, CHANNEL_LABEL, DETAILS, type AiRead, type Brochure, type Detail, type LeadChannel, type LeadFlowConfig, type LeadStage,
 } from "./lead-flow-pure";
 
@@ -51,6 +51,21 @@ export type Lead = {
   handed_off_at: string | null;
   created_at: string;
   updated_at: string;
+  quote_doc_id: string | null;
+  quoted_at: string | null;
+  followup_count: number;
+  last_followup_at: string | null;
+  lost_reason: string | null;
+  won_at: string | null;
+  appointment_id: string | null;
+  tech_name: string | null;
+  job_token: string | null;
+  job_photos: { path: string; kind: "before" | "after" }[];
+  job_issues: string | null;
+  signature_path: string | null;
+  job_done_at: string | null;
+  invoice_doc_id: string | null;
+  invoiced_at: string | null;
 };
 
 /** The client's lead flow settings. Off unless switched on in admin. */
@@ -59,10 +74,10 @@ export async function flowConfig(clientId: string): Promise<LeadFlowConfig> {
   return leadFlowConfig(s?.config ?? null);
 }
 
-const event = (l: Pick<Lead, "id" | "client_id">, kind: string, body?: string | null) =>
+export const event = (l: Pick<Lead, "id" | "client_id">, kind: string, body?: string | null) =>
   db().from("lead_events").insert({ lead_id: l.id, client_id: l.client_id, kind, body: body?.slice(0, 2000) ?? null }).then(undefined, () => null);
 
-const crmFlowLink = (c: Client, leadId?: string) => `${env.appUrl}/crm/${c.dashboard_token}/flow${leadId ? `?lead=${leadId}` : ""}`;
+export const crmFlowLink = (c: Client, leadId?: string) => `${env.appUrl}/crm/${c.dashboard_token}/flow${leadId ? `?lead=${leadId}` : ""}`;
 
 export type IntakeInput = {
   client: Client;
@@ -156,6 +171,19 @@ export async function customerMessage(p: { client: Client; channel: LeadChannel;
       await addToLead(open, { text: p.text, photos: p.photos ?? [], photoCount: p.photoCount ?? p.photos?.length ?? 0, label: `Reply by ${CHANNEL_LABEL[p.channel].toLowerCase()}` });
       return;
     }
+    // A reply to "what stopped it going ahead?" fills in the real lost reason.
+    if (p.contactId || p.email) {
+      const since = new Date(Date.now() - 21 * 86400_000).toISOString();
+      let q = db().from("leads").select("*").eq("client_id", p.client.id).eq("stage", "lost").eq("lost_reason", "No reply after 30 days").gte("stage_changed_at", since);
+      q = p.contactId ? q.eq("contact_id", p.contactId) : q.ilike("email", p.email!);
+      const { data: lost } = await q.limit(1).maybeSingle<Lead>();
+      const reason = lost ? reasonFromReply(p.text) : null;
+      if (lost && reason) {
+        await db().from("leads").update({ lost_reason: reason, updated_at: new Date().toISOString() }).eq("id", lost.id);
+        await event(lost, "stage", `Customer said why it didn't go ahead: ${reason}`);
+        return;
+      }
+    }
     if (p.createIfNew) {
       await intakeLead({ client: p.client, channel: p.channel, sourceRef: p.sourceRef, name: p.name, phone: p.phone, email: p.email, message: p.text, photos: p.photos, photoCount: p.photoCount, contactId: p.contactId });
     }
@@ -212,6 +240,7 @@ export async function checkLead(leadId: string, mode: CheckMode): Promise<void> 
   if (!c) return;
   const cfg = await flowConfig(c.id);
   if (!cfg.enabled) return;
+  if (!["new", "needs_info", "ready_to_quote"].includes(l.stage)) return; // past quoting: a re-check must never move it back
 
   const rule = ruleCheck({ message: l.message ?? "", postcode: l.postcode, address: l.address, photoCount: l.photo_count, surface: l.surface, sizes: l.sizes }, cfg.required);
   let ai: AiRead | null = null;
@@ -250,6 +279,10 @@ export async function checkLead(leadId: string, mode: CheckMode): Promise<void> 
   const fresh: Lead = { ...l, ...update } as Lead;
   await event(l, "checked", missing.length ? `Missing: ${missing.join(", ")}${aiError ? ` (rules only: ${aiError})` : ""}` : `Complete${aiError ? ` (rules only: ${aiError})` : ""}`);
   if (stage !== was) await event(l, "stage", `${was} → ${stage}`);
+  if (stage === "ready_to_quote" && !l.quote_doc_id) {
+    const { draftQuote } = await import("./lead-flow-jobs");
+    await draftQuote(l.id).catch((e) => event(l, "error", `Draft quote failed: ${e instanceof Error ? e.message : e}`));
+  }
 
   const firstContact = !l.info_requested_at && !l.brochure_sent_at;
   if (firstContact && (mode === "first" || mode === "retry" || mode === "manual")) {
@@ -295,7 +328,7 @@ export async function checkLead(leadId: string, mode: CheckMode): Promise<void> 
  * Sends one message to the customer on the best channel: back where they wrote in when we can, else email,
  * else a text. Returns how it went ("email", "text", "WhatsApp", "Facebook") or null if nothing could be sent.
  */
-async function messageCustomer(c: Client, cfg: LeadFlowConfig, l: Lead, m: { subject: string; email: string; text: string }): Promise<string | null> {
+export async function messageCustomer(c: Client, cfg: LeadFlowConfig, l: Lead, m: { subject: string; email: string; text: string }): Promise<string | null> {
   const country = c.country === "US" ? "US" : "GB";
   const e164 = normalizePhone(l.phone, country);
   const tryEmail = async () => {
@@ -379,6 +412,8 @@ export async function sweepClient(c: Client, cfg: LeadFlowConfig, now = new Date
 
   // 2. The morning sweep, once a day at the client's chosen hour.
   if (localHour(c.timezone || "Europe/London", now) !== cfg.sweepHour) return log;
+  const { sweepQuotes } = await import("./lead-flow-jobs");
+  log.push(...(await sweepQuotes(c, cfg, now).catch((e) => [`${label}: quote sweep failed: ${e instanceof Error ? e.message : e}`])));
   const { data: waiting } = await db().from("leads").select("*").eq("client_id", c.id).eq("stage", "needs_info").is("handed_off_at", null).limit(200).returns<Lead[]>();
   for (const l of waiting ?? []) {
     const act = sweepAction(l, cfg.chaseDays, now);

@@ -610,6 +610,10 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
                 <label className="col-span-2">Lead inbox (enquiry emails forwarded here)<input name="inbox" type="email" className={input} defaultValue={flow.inbox ?? ""} placeholder="surfacemagic@in.ascdev.tech" /></label>
               </div>
               <p>Needed to quote:{(["address", "photos", "sizes", "surface"] as const).map((d) => <label key={d} className="ml-3 inline-flex items-center gap-1"><input type="checkbox" name={`req_${d}`} defaultChecked={flow.required.includes(d)} />{d}</label>)}</p>
+              <div className="grid grid-cols-3 gap-2">
+                <label className="col-span-2">Technicians, one per line: <code>Name | mobile</code><textarea name="technicians" rows={2} className={input} defaultValue={flow.technicians.map((t) => `${t.name} | ${t.mobile}`).join("\n")} placeholder="Dan | 07700 900123" /></label>
+                <label>VAT on quotes<select name="vatPercent" defaultValue={String(flow.vatPercent)} className={input}><option value="20">20%</option><option value="5">5%</option><option value="0">None</option></select></label>
+              </div>
               <label className="block">What the business does (for Claude)<textarea name="businessContext" rows={2} className={input} defaultValue={flow.businessContext} placeholder="Repairs and anti-slip treatment for baths, shower trays, tiles, worktops and uPVC, for hotels, care homes, housebuilders and homeowners." /></label>
               <button className={btn}>Save lead flow</button>
             </form>

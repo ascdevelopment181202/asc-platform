@@ -87,3 +87,39 @@ test("owner alert and helpers", () => {
   assert.equal(freshReply("Photos attached, it's BL1 4QR\n\nOn Mon, 1 Dec 2026 at 09:00, Paul wrote:\n> Hi"), "Photos attached, it's BL1 4QR");
   assert.match(appendMessage("first", "second", "Reply"), /first\n\n\[Reply\] second/);
 });
+
+import { cleanQuotePick, followUpAction, quoteTotals, reasonFromReply, ruleQuote } from "./lead-flow-pure";
+
+const ITEMS = [
+  { id: "a", label: "Anti-slip treatment, shower tray", unit: "each", price_pence: 6500, keywords: ["shower tray", "tray"], always: false },
+  { id: "b", label: "Anti-slip treatment, bath", unit: "each", price_pence: 7500, keywords: ["bath"], always: false },
+  { id: "c", label: "Floor anti-slip", unit: "m²", price_pence: 1800, keywords: ["floor"], always: false },
+  { id: "v", label: "Call-out and set-up", unit: "visit", price_pence: 4500, keywords: [], always: true },
+];
+
+test("follow-ups: day 1, 3, 7, 21, then lost on day 30", () => {
+  const q = "2026-12-01T09:00:00Z";
+  const base = { stage: "quoted" as const, quoted_at: q };
+  assert.equal(followUpAction({ ...base, followup_count: 0 }, new Date("2026-12-01T20:00:00Z")), null);
+  assert.deepEqual(followUpAction({ ...base, followup_count: 0 }, new Date("2026-12-02T10:00:00Z")), { kind: "followup", n: 1, day: 1 });
+  assert.deepEqual(followUpAction({ ...base, followup_count: 3 }, new Date("2026-12-22T10:00:00Z")), { kind: "followup", n: 4, day: 21 });
+  assert.equal(followUpAction({ ...base, followup_count: 4 }, new Date("2026-12-29T10:00:00Z")), null);
+  assert.deepEqual(followUpAction({ ...base, followup_count: 4 }, new Date("2026-12-31T10:00:00Z")), { kind: "lost" });
+  assert.equal(followUpAction({ ...base, stage: "won", followup_count: 0 }, new Date("2026-12-31T10:00:00Z")), null);
+});
+
+test("quotes: rules read quantities, Claude's pick is checked against the list", () => {
+  const r = ruleQuote("We have 6 shower trays and 20m2 of floor", ITEMS);
+  assert.deepEqual(r.map((l) => [l.description, l.quantity]), [["Anti-slip treatment, shower tray", 6], ["Floor anti-slip", 20], ["Call-out and set-up", 1]]);
+  const c = cleanQuotePick({ lines: [{ id: "b", quantity: 4 }, { id: "zzz", quantity: 2 }, { id: "b", quantity: 9 }, { id: "a", quantity: -1 }] }, ITEMS);
+  assert.deepEqual(c?.map((l) => [l.description, l.quantity, l.unitPence]), [["Anti-slip treatment, bath", 4, 7500], ["Call-out and set-up", 1, 4500]]);
+  assert.equal(cleanQuotePick({ nope: 1 }, ITEMS), null);
+  assert.deepEqual(quoteTotals([{ description: "x", quantity: 2, unitPence: 6500 }], 20), { subtotal: 13000, total: 15600 });
+});
+
+test("lost reasons from a reply", () => {
+  assert.equal(reasonFromReply("Too expensive sorry"), "Price");
+  assert.equal(reasonFromReply("we went with someone else"), "Went with someone else");
+  assert.equal(reasonFromReply("maybe next year"), "Timing");
+  assert.equal(reasonFromReply("thanks"), null);
+});

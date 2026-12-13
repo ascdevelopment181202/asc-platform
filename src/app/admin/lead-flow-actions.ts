@@ -29,6 +29,8 @@ export async function saveLeadFlow(f: FormData) {
     replyTo: str(f, "replyTo") || null,
     inbox: str(f, "inbox") || null,
     businessContext: str(f, "businessContext"),
+    technicians: str(f, "technicians").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((p) => p[0]).map(([name, mobile]) => ({ name, mobile: mobile ?? "" })),
+    vatPercent: Number(str(f, "vatPercent") || 20),
   };
   const clean = leadFlowConfig({ leadFlow: raw }); // drops anything malformed, so the saved config always reads back the same
   const dropped = brochures.length - clean.brochures.length;
