@@ -1,3 +1,4 @@
+import type { LeadFlowConfig } from "../lead-flow-pure";
 // Shared types for the SEO autopilot. Pure: no I/O, safe to import from tests and client components.
 
 export type SiteType = "vercel" | "hosted" | "wordpress" | "other";
@@ -55,6 +56,7 @@ export type SeoConfig = {
   placeId?: string; // Google Maps place id, for the review watcher
   reviewWatch?: boolean; // check Google Maps for new reviews every 4 hours
   grid?: GridConfig; // Google Profile manager: Maps rank grid
+  leadFlow?: Partial<LeadFlowConfig>; // Surface Magic job flow: brochures, info check, morning chase (src/lib/lead-flow-pure.ts)
 };
 
 /** Where and how wide the Maps rank grid scans. The centre is the business itself unless moved. */

@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { db, type Client } from "@/lib/supabase";
 import { notifyClient } from "@/lib/push";
 import { bumpConversation, cancelPendingReviews, upsertContact } from "@/lib/sms";
+import { customerMessage } from "@/lib/lead-flow";
 import { metaEnv, pageById, pageByInstagram, socialKey, socialName, validMetaSignature, channelLabel, type MetaPage, type SocialChannel } from "@/lib/meta";
 
 export const runtime = "nodejs";
@@ -85,6 +86,10 @@ async function handleEvent(page: MetaPage, channel: SocialChannel, accountId: st
 
   await bumpConversation(contact.id, bodyText, "inbound", true);
   await cancelPendingReviews(contact.id, "replied");
+  // Lead flow: photos sent on Messenger or Instagram count towards what we need to quote.
+  const photoCount = (ev.message?.attachments ?? []).filter((a) => a.type === "image").length;
+  const { count: prior } = await db().from("replies").select("id", { count: "exact", head: true }).eq("contact_id", contact.id);
+  after(() => customerMessage({ client, channel, sourceRef: `reply:${reply.id}`, contactId: contact.id, name: contact.name, text: text, photoCount, createIfNew: (prior ?? 0) <= 1 }));
   const who = contact.name ?? `Someone on ${channelLabel(channel)}`;
   after(() => notifyClient(client.id, { title: `${who} (${channelLabel(channel)})`, body: bodyText, url: `/m/${client.dashboard_token}/c/${contact.id}`, tag: contact.id }));
 }

@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { clientLabel } from "@/lib/clients";
 import { displayPhone, localeFor } from "@/lib/phone";
 import { docTitle, money } from "@/lib/crm";
-import { acceptQuote } from "./actions";
+import { acceptQuote, declineQuote } from "./actions";
 import { loadPublicDoc } from "@/lib/doc-pdf";
 import { brandOf } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ accepted?: string }> };
+type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ accepted?: string; declined?: string }> };
 
 const load = loadPublicDoc;
 
@@ -112,12 +112,26 @@ export default async function PublicDoc({ params, searchParams }: Props) {
           <div className="mt-8 print:hidden">
             {doc.status === "accepted" || sp.accepted ? (
               <p className="rounded-xl bg-emerald-50 p-4 text-center font-medium text-emerald-800">✅ Quote accepted. {clientLabel(c)} will be in touch to book it in.</p>
+            ) : doc.status === "declined" || sp.declined ? (
+              <p className="rounded-xl bg-neutral-100 p-4 text-center font-medium text-neutral-700">Thanks for letting us know. If anything changes, just get in touch.</p>
             ) : (
               <form action={acceptQuote}>
                 <input type="hidden" name="token" value={token} />
                 <button className="w-full rounded-xl px-4 py-4 text-lg font-semibold" style={accent}>Accept quote</button>
-                <p className="mt-2 text-center text-xs text-neutral-500">Questions? Reply to the text this came from.</p>
+                <p className="mt-2 text-center text-xs text-neutral-500">Questions? Reply to the message this came from.</p>
               </form>
+            )}
+            {doc.status === "sent" && !sp.accepted && !sp.declined && (
+              <details className="mt-4 text-center text-sm text-neutral-500">
+                <summary className="cursor-pointer">Not going ahead?</summary>
+                <form action={declineQuote} className="mx-auto mt-3 flex max-w-sm gap-2">
+                  <input type="hidden" name="token" value={token} />
+                  <select name="reason" className="flex-1 rounded-xl border border-neutral-200 px-3 py-2 text-sm" aria-label="Reason">
+                    <option>Price</option><option>Went with someone else</option><option>Timing</option><option>Other</option>
+                  </select>
+                  <button className="rounded-xl border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-700">Let them know</button>
+                </form>
+              </details>
             )}
           </div>
         )}

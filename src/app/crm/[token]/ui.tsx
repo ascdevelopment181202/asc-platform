@@ -4,10 +4,11 @@ import { stageInfo } from "@/lib/crm";
 import { db } from "@/lib/supabase";
 import type { Stage } from "@/lib/sms";
 
-type Tab = "leads" | "customers" | "tasks" | "reports" | "messages" | "website";
+type Tab = "leads" | "flow" | "customers" | "tasks" | "reports" | "messages" | "website";
 
 const PATHS: Record<string, string> = {
   leads: "M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z",
+  flow: "M4 6h6v4H4zM14 14h6v4h-6zM7 10v4a2 2 0 0 0 2 2h5M17 14v-4a2 2 0 0 0-2-2h-5",
   messages: "M4 5h16v11H8l-4 4z",
   customers: "M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M21 19v-1a4 4 0 0 0-3-3.9M15.5 4.1a3 3 0 0 1 0 5.8",
   tasks: "M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11",
@@ -77,18 +78,21 @@ export const isRealPhone = (p: string | null | undefined) => !!e164(p);
 
 async function navCounts(clientId: string) {
   const now = new Date().toISOString();
-  const [leads, tasks, site] = await Promise.all([
+  const [leads, tasks, site, settings, flow] = await Promise.all([
     db().from("contacts").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("stage", "new"),
     db().from("contact_tasks").select("id", { count: "exact", head: true }).eq("client_id", clientId).is("done_at", null).lte("due_at", now),
     db().from("client_integrations").select("site").eq("client_id", clientId).maybeSingle<{ site: unknown }>(),
+    db().from("seo_settings").select("config").eq("client_id", clientId).maybeSingle<{ config: { leadFlow?: { enabled?: boolean } } | null }>(),
+    db().from("leads").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("stage", "ready_to_quote"),
   ]);
-  return { leads: leads.count ?? 0, tasks: tasks.count ?? 0, site: !!site.data?.site };
+  return { leads: leads.count ?? 0, tasks: tasks.count ?? 0, site: !!site.data?.site, flow: settings.data?.config?.leadFlow?.enabled === true, ready: flow.count ?? 0 };
 }
 
 export async function Shell({ token, clientId, business, active, title, subtitle, actions, children }: { token: string; clientId?: string; business: string; active: Tab; title: string; subtitle?: string; actions?: React.ReactNode; children: React.ReactNode }) {
-  const counts = clientId ? await navCounts(clientId).catch(() => ({ leads: 0, tasks: 0, site: false })) : { leads: 0, tasks: 0, site: false };
+  const counts = clientId ? await navCounts(clientId).catch(() => ({ leads: 0, tasks: 0, site: false, flow: false, ready: 0 })) : { leads: 0, tasks: 0, site: false, flow: false, ready: 0 };
   const nav: { key: Tab; href: string; label: string; badge?: number; tone?: string }[] = [
     { key: "leads", href: `/crm/${token}`, label: "Leads", badge: counts.leads, tone: "bg-sky-500" },
+    ...(counts.flow ? [{ key: "flow" as Tab, href: `/crm/${token}/flow`, label: "Lead flow", badge: counts.ready, tone: "bg-emerald-500" }] : []),
     { key: "messages", href: `/m/${token}`, label: "Messages" },
     { key: "customers", href: `/crm/${token}/customers`, label: "Customers" },
     { key: "tasks", href: `/crm/${token}/tasks`, label: "Tasks", badge: counts.tasks, tone: "bg-rose-500" },

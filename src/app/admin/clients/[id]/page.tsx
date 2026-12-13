@@ -21,6 +21,8 @@ import { countryOf, EMERGENCY_AFTER_HOURS, fill, firstSendLabel, reviewSettings,
 import { segmentsOf, toGsm } from "@/lib/sms-text";
 import { displayUk, forwardingCodes } from "@/lib/phone";
 import { a2pStatus } from "@/lib/twilio";
+import { saveLeadFlow } from "../../lead-flow-actions";
+import { leadFlowConfig } from "@/lib/lead-flow-pure";
 import { saveAutopilot, saveBranding, saveCompetitor, saveReviewLocation, saveUsageSettings } from "../../brand-actions";
 import { gbp, KIND_LABEL, usageThisMonth } from "@/lib/usage";
 
@@ -46,7 +48,7 @@ const MESSAGE_LABELS: Record<string, string> = {
 
 const isoDaysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
-export default async function ClientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ sms_ok?: string; sms_err?: string; brand_ok?: string; brand_err?: string; meta?: string }> }) {
+export default async function ClientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ sms_ok?: string; sms_err?: string; brand_ok?: string; brand_err?: string; meta?: string; flow_ok?: string }> }) {
   const sp = await searchParams;
   const { sms_ok: smsOk, sms_err: smsErr } = sp;
   const { id } = await params;
@@ -54,6 +56,8 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
   const { data: c } = await supabase.from("clients").select("*").eq("id", id).maybeSingle<Client>();
   if (!c) notFound();
   const metaPages = await pagesForClient(c.id);
+  const { data: flowSettings } = await db().from("seo_settings").select("config").eq("client_id", c.id).maybeSingle<{ config: unknown }>();
+  const flow = leadFlowConfig(flowSettings?.config ?? null);
 
   type Enquiry = { id: string; created_at: string; name: string; phone: string | null; email: string | null; service: string | null; message: string | null };
   const [{ data: sub }, { data: messages }, { data: tasks }, { data: site }, { data: leads }] = await Promise.all([
@@ -586,6 +590,34 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
             </Card>
           )}
 
+          <div id="leadflow" />
+          <Card title={`Lead flow: ${flow.enabled ? "on" : "off"}`}>
+            {sp.flow_ok && <p className="mb-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">{sp.flow_ok}</p>}
+            <p className="mb-3 text-sm text-neutral-600">Every enquiry (website, WhatsApp, texts, Facebook, email) gets the right brochure and a request for whatever is missing. Each morning it chases, then gives the office a call task. Owner alerts use the owner ping setting above.</p>
+            <form action={saveLeadFlow} className="space-y-2 text-sm">
+              <input type="hidden" name="clientId" value={c.id} />
+              <label className="flex items-center gap-2"><input type="checkbox" name="enabled" defaultChecked={flow.enabled} /> Switched on</label>
+              <label className="block">Brochures, one per line: <code>key | label | https link | keywords</code>
+                <textarea name="brochures" rows={4} className={input} defaultValue={flow.brochures.map((b) => `${b.key} | ${b.label} | ${b.url} | ${b.keywords.join(", ")}`).join("\n")} placeholder="hotel | Hotels | https://.../hotels.pdf | hotel, guest rooms, ihg, hilton" />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label>Default brochure key<input name="defaultBrochure" className={input} defaultValue={flow.defaultBrochure ?? ""} placeholder="homeowner" /></label>
+                <label>Chase on days<input name="chaseDays" className={input} defaultValue={flow.chaseDays.join(", ")} /></label>
+                <label>Sweep hour (their time)<input name="sweepHour" type="number" min={0} max={23} className={input} defaultValue={flow.sweepHour} /></label>
+                <label>Office person<input name="officeName" className={input} defaultValue={flow.officeName === "the office" ? "" : flow.officeName} placeholder="Jade" /></label>
+                <label>Sign messages as<input name="signOff" className={input} defaultValue={flow.signOff} placeholder="Paul, Surface Magic" /></label>
+                <label>Customer replies go to<input name="replyTo" type="email" className={input} defaultValue={flow.replyTo ?? ""} placeholder="enquiries@..." /></label>
+                <label className="col-span-2">Lead inbox (enquiry emails forwarded here)<input name="inbox" type="email" className={input} defaultValue={flow.inbox ?? ""} placeholder="surfacemagic@in.ascdev.tech" /></label>
+              </div>
+              <p>Needed to quote:{(["address", "photos", "sizes", "surface"] as const).map((d) => <label key={d} className="ml-3 inline-flex items-center gap-1"><input type="checkbox" name={`req_${d}`} defaultChecked={flow.required.includes(d)} />{d}</label>)}</p>
+              <div className="grid grid-cols-3 gap-2">
+                <label className="col-span-2">Technicians, one per line: <code>Name | mobile</code><textarea name="technicians" rows={2} className={input} defaultValue={flow.technicians.map((t) => `${t.name} | ${t.mobile}`).join("\n")} placeholder="Dan | 07700 900123" /></label>
+                <label>VAT on quotes<select name="vatPercent" defaultValue={String(flow.vatPercent)} className={input}><option value="20">20%</option><option value="5">5%</option><option value="0">None</option></select></label>
+              </div>
+              <label className="block">What the business does (for Claude)<textarea name="businessContext" rows={2} className={input} defaultValue={flow.businessContext} placeholder="Repairs and anti-slip treatment for baths, shower trays, tiles, worktops and uPVC, for hotels, care homes, housebuilders and homeowners." /></label>
+              <button className={btn}>Save lead flow</button>
+            </form>
+          </Card>
           <div id="sms" />
           <Card title="Facebook and Instagram messages">
             {sp.meta ? <p className="mb-2 rounded bg-neutral-100 px-2 py-1 text-sm">{sp.meta}</p> : null}
