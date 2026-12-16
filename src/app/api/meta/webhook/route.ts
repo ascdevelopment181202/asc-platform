@@ -1,3 +1,5 @@
+import { isWhatsAppStop, waToE164 } from "@/lib/campaign-whatsapp-pure";
+import { optOutWhatsApp } from "@/lib/campaign-whatsapp";
 import { after } from "next/server";
 import { db, type Client } from "@/lib/supabase";
 import { notifyClient } from "@/lib/push";
@@ -34,6 +36,10 @@ export async function POST(request: Request) {
   try {
     body = JSON.parse(raw) as Payload;
   } catch {
+    return new Response("ok");
+  }
+  if (body.object === "whatsapp_business_account") {
+    await whatsAppOptOuts(body as unknown as WaPayload).catch((err) => console.error("WhatsApp opt-out failed", err instanceof Error ? err.message : err));
     return new Response("ok");
   }
   const channel: SocialChannel | null = body.object === "page" ? "messenger" : body.object === "instagram" ? "instagram" : null;
@@ -92,4 +98,22 @@ async function handleEvent(page: MetaPage, channel: SocialChannel, accountId: st
   after(() => customerMessage({ client, channel, sourceRef: `reply:${reply.id}`, contactId: contact.id, name: contact.name, text: text, photoCount, createIfNew: (prior ?? 0) <= 1 }));
   const who = contact.name ?? `Someone on ${channelLabel(channel)}`;
   after(() => notifyClient(client.id, { title: `${who} (${channelLabel(channel)})`, body: bodyText, url: `/m/${client.dashboard_token}/c/${contact.id}`, tag: contact.id }));
+}
+
+type WaPayload = {
+  entry?: { changes?: { value?: { metadata?: { phone_number_id?: string }; messages?: { from?: string; type?: string; text?: { body?: string }; button?: { text?: string; payload?: string }; interactive?: { button_reply?: { title?: string } } }[] } }[] }[];
+};
+
+/** A customer replied STOP (or tapped Meta's "Stop promotions") to a WhatsApp campaign: stop sending them campaigns. */
+async function whatsAppOptOuts(body: WaPayload) {
+  for (const entry of body.entry ?? []) {
+    for (const change of entry.changes ?? []) {
+      const phoneNumberId = change.value?.metadata?.phone_number_id;
+      if (!phoneNumberId) continue;
+      for (const m of change.value?.messages ?? []) {
+        const said = m.text?.body ?? m.button?.text ?? m.button?.payload ?? m.interactive?.button_reply?.title ?? "";
+        if (m.from && isWhatsAppStop(said)) await optOutWhatsApp(phoneNumberId, waToE164(m.from));
+      }
+    }
+  }
 }
