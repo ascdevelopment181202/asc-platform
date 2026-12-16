@@ -24,6 +24,14 @@ async function metaSend(cfg: Extract<LeadWhatsAppConfig, { provider: "meta" }>, 
   return json.messages[0].id;
 }
 
+/** Sends an approved template ({{1}} first name, Twilio also {{2}} business) and returns the message id and a log label. Throws on failure. */
+export async function sendWhatsAppTemplate(cfg: LeadWhatsAppConfig, to: string, first: string, business: string): Promise<{ sid: string; label: string }> {
+  if (cfg.provider === "meta") return { sid: await metaSend(cfg, to, first), label: `[WhatsApp template ${cfg.template}] ${first}` };
+  const vars = JSON.stringify({ 1: first, 2: business.slice(0, 60) });
+  const sid = await twilioPost(new URLSearchParams({ From: `whatsapp:${cfg.from}`, To: `whatsapp:${to}`, ContentSid: cfg.contentSid, ContentVariables: vars }));
+  return { sid, label: `[WhatsApp template ${cfg.contentSid}] ${vars}` };
+}
+
 /**
  * Instant WhatsApp reply to a new lead from the business's own number, using its approved template.
  * Twilio templates get {{1}} first name and {{2}} business name; Meta templates get {{1}} first name. Never throws.
@@ -31,16 +39,7 @@ async function metaSend(cfg: Extract<LeadWhatsAppConfig, { provider: "meta" }>, 
 export async function sendLeadWhatsApp(p: { client: Client; cfg: LeadWhatsAppConfig; to: string; customerName: string; business: string; contactId: string | null }): Promise<boolean> {
   const first = templateFirstName(p.customerName);
   try {
-    let sid: string;
-    let label: string;
-    if (p.cfg.provider === "meta") {
-      sid = await metaSend(p.cfg, p.to, first);
-      label = `[WhatsApp template ${p.cfg.template}] ${first}`;
-    } else {
-      const vars = JSON.stringify({ 1: first, 2: p.business.slice(0, 60) });
-      sid = await twilioPost(new URLSearchParams({ From: `whatsapp:${p.cfg.from}`, To: `whatsapp:${p.to}`, ContentSid: p.cfg.contentSid, ContentVariables: vars }));
-      label = `[WhatsApp template ${p.cfg.contentSid}] ${vars}`;
-    }
+    const { sid, label } = await sendWhatsAppTemplate(p.cfg, p.to, first, p.business);
     await db().from("sms_log").insert({ client_id: p.client.id, contact_id: p.contactId, to_number: p.to, body: label, kind: "lead_thanks", segments: 0, twilio_message_sid: sid, status: "sent", channel: "whatsapp" }).then(undefined, () => null);
     return true;
   } catch (err) {

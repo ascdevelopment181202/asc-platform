@@ -4,6 +4,7 @@ import { firstThatFits } from "@/lib/sms-text";
 import { db, type Client } from "@/lib/supabase";
 import { clientLabel, once } from "@/lib/clients";
 import { notifyAdmin } from "@/lib/email";
+import { sendCampaignWhatsApp } from "@/lib/campaign-whatsapp";
 import { firstNameOf, inSendingWindow, reviewText, sendSms, type Contact, type Job } from "@/lib/sms";
 import { whenLabel, zonedParts, type Appointment } from "@/lib/crm";
 import { notifyClient } from "@/lib/push";
@@ -127,22 +128,26 @@ export async function GET(request: Request) {
   // One-off texts waiting for the sending window (referral thank-yous).
   const { data: outbox } = await db()
     .from("outbox")
-    .select("*, contacts(phone, opted_out_at)")
+    .select("*, contacts(phone, name, opted_out_at)")
     .is("sent_at", null)
     .is("cancelled_at", null)
     .lte("send_at", now.toISOString())
+    .order("send_at")
     .limit(50)
-    .returns<{ id: string; client_id: string; contact_id: string; campaign_id: string | null; body: string; send_at: string; contacts: { phone: string; opted_out_at: string | null } | null }[]>();
+    .returns<{ id: string; client_id: string; contact_id: string; campaign_id: string | null; channel: "sms" | "whatsapp"; body: string; send_at: string; contacts: { phone: string; name: string | null; opted_out_at: string | null } | null }[]>();
   for (const o of outbox ?? []) {
     const c = await getClient(o.client_id);
     if (!c || !inSendingWindow(c, now)) continue;
-    if (!o.contacts || o.contacts.opted_out_at || now.getTime() - Date.parse(o.send_at) > 3 * DAY || !(await canText(c))) {
+    const whatsapp = o.channel === "whatsapp";
+    if (!o.contacts || o.contacts.opted_out_at || now.getTime() - Date.parse(o.send_at) > 3 * DAY || (!whatsapp && !(await canText(c)))) {
       await db().from("outbox").update({ cancelled_at: now.toISOString() }).eq("id", o.id);
       continue;
     }
     const { data: claimed } = await db().from("outbox").update({ sent_at: now.toISOString() }).eq("id", o.id).is("sent_at", null).select("id");
     if (!claimed?.length) continue;
-    const r = await sendSms({ client: c, to: o.contacts.phone, body: o.body, kind: o.campaign_id ? "campaign" : "manual", contactId: o.contact_id });
+    const r = whatsapp
+      ? await sendCampaignWhatsApp(c, { id: o.id, contact_id: o.contact_id, to: o.contacts.phone, name: o.contacts.name })
+      : await sendSms({ client: c, to: o.contacts.phone, body: o.body, kind: o.campaign_id ? "campaign" : "manual", contactId: o.contact_id });
     (r.ok ? sent : skipped).push(`outbox ${clientLabel(c)}${r.ok ? "" : `: ${r.error}`}`);
   }
 
