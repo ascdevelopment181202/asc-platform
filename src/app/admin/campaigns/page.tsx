@@ -1,7 +1,7 @@
 import { db, type Client } from "@/lib/supabase";
 import { clientLabel } from "@/lib/clients";
 import { campaignWhatsApp, listWhatsAppCampaigns, pastCustomers } from "@/lib/campaign-whatsapp";
-import { estimateCostGbp } from "@/lib/campaign-whatsapp-pure";
+import { dailyCostGbp, estimateCostGbp } from "@/lib/campaign-whatsapp-pure";
 import { btn, btnQuiet, fmt, input } from "../ui";
 import { approveAction, cancelAction, draftAction } from "./actions";
 
@@ -25,7 +25,7 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
       <div>
         <h1 className="text-2xl font-semibold">WhatsApp campaigns</h1>
         <p className="text-sm text-neutral-600">
-          One WhatsApp message to everyone a client has done a job for. You draft it, check the numbers, then approve it. Messages go out Monday to Saturday, 9am to 7pm, spread through the day. Anyone who replies STOP is taken off.
+          A WhatsApp message to the people a client has done a job for, either as a daily drip (say 20 a day, carrying on automatically and picking up new customers as jobs finish) or to everyone at once. You draft it, check the numbers, then approve it. Messages go out Monday to Saturday, 9am to 7pm. Anyone who replies STOP is taken off.
         </p>
       </div>
       {sp.ok === "approved" && <p className="rounded-lg bg-green-50 p-3 text-sm text-green-800">Approved. {sp.n} messages are queued and will go out through the sending hours.</p>}
@@ -50,8 +50,10 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
             </div>
             <p className="whitespace-pre-wrap rounded-lg bg-[#e7fbe7] p-3 text-sm">{c.body}</p>
             <div className="text-sm text-neutral-700">
-              {c.recipients} people · about £{estimateCostGbp(c.recipients)} in WhatsApp fees · {c.per_hour} an hour
-              {c.status !== "awaiting_approval" && ` · sent ${c.sent}, waiting ${c.queued}, failed ${c.failed}`}
+              {c.per_day
+                ? `Daily drip: ${c.per_day} a day, Monday to Saturday, about £${dailyCostGbp(c.per_day)} a day · ${c.recipients} past customers when last counted · keeps going and picks up new past customers until stopped`
+                : `${c.recipients} people · about £${estimateCostGbp(c.recipients)} in WhatsApp fees · ${c.per_hour} an hour`}
+              {c.status !== "awaiting_approval" && ` · sent ${c.sent}, waiting today ${c.queued}, failed ${c.failed}`}
             </div>
             {c.status === "awaiting_approval" && (
               <form action={approveAction} className="flex flex-wrap items-end gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
@@ -66,10 +68,10 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
                 <button className={btn}>Approve and queue</button>
               </form>
             )}
-            {(c.status === "awaiting_approval" || (c.status === "queued" && c.queued > 0)) && (
+            {(c.status === "awaiting_approval" || (c.status === "queued" && (c.queued > 0 || c.per_day))) && (
               <form action={cancelAction}>
                 <input type="hidden" name="id" value={c.id} />
-                <button className={`${btnQuiet} text-red-700`}>{c.status === "queued" ? "Stop the rest" : "Cancel"}</button>
+                <button className={`${btnQuiet} text-red-700`}>{c.status === "queued" ? (c.per_day ? "Stop the drip" : "Stop the rest") : "Cancel"}</button>
               </form>
             )}
           </div>
@@ -92,18 +94,23 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
         {chosen && preview && (
           <>
             <p className="text-sm text-neutral-700">
-              {clientLabel(chosen)}: <b>{preview.recipients.length}</b> past customers with a mobile number ({preview.skippedNoMobile} without one, opted-out people already left out). About £{estimateCostGbp(preview.recipients.length)} in WhatsApp fees.
+              {clientLabel(chosen)}: <b>{preview.recipients.length}</b> past customers with a mobile number ({preview.skippedNoMobile} without one, opted-out people already left out). About 5p a message in WhatsApp fees: £{dailyCostGbp(20)} a day at 20 a day, or £{estimateCostGbp(preview.recipients.length)} to reach all of them.
             </p>
             {!sender && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">No WhatsApp sender and approved template are set up for this client yet (seo_settings config, campaignWhatsApp). You can draft now, but it can&apos;t be approved until that&apos;s in place.</p>}
             <form action={draftAction} className="space-y-3">
               <input type="hidden" name="clientId" value={chosen.id} />
               <input name="name" required placeholder="Campaign name, e.g. January past customers" className={`${input} w-full`} />
               <textarea name="preview" required rows={6} className={`${input} w-full`} placeholder="Paste the approved template text exactly as Meta approved it, with {{1}} where the first name goes." />
-              <div className="flex flex-wrap gap-3">
-                <input name="tag" placeholder="Only this tag (optional)" className={input} />
-                <label className="flex items-center gap-2 text-sm">
-                  Per hour <input name="perHour" type="number" min={20} max={500} defaultValue={100} className={`${input} w-24`} />
+              <div className="flex flex-wrap items-center gap-3 text-sm">
+                <label className="flex items-center gap-2">
+                  <input type="radio" name="mode" value="drip" defaultChecked /> Daily drip:
+                  <input name="perDay" type="number" min={1} max={250} defaultValue={20} className={`${input} w-20`} /> a day, ongoing
                 </label>
+                <label className="flex items-center gap-2">
+                  <input type="radio" name="mode" value="all" /> Everyone now, at
+                  <input name="perHour" type="number" min={20} max={500} defaultValue={100} className={`${input} w-20`} /> an hour
+                </label>
+                <input name="tag" placeholder="Only this tag (optional)" className={input} />
               </div>
               <button className={btn}>Save for approval</button>
             </form>

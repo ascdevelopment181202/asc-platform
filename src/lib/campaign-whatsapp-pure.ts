@@ -44,3 +44,25 @@ export const isWhatsAppStop = (text: string) => STOP.has(text.trim().toLowerCase
 
 /** "+447700900123" from a WhatsApp "from" field ("447700900123"). */
 export const waToE164 = (from: string) => (from.startsWith("+") ? from : `+${from.replace(/\D/g, "")}`);
+
+/** "2026-12-21" in UK time. */
+export const ukDate = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+
+/**
+ * Today's drip batch: n send times spread evenly between now (or 9am) and 7pm UK, Monday to Saturday.
+ * Empty when it's Sunday or already past the last useful slot.
+ */
+export function dripSlots(now: Date, n: number, startHour = 9, endHour = 19): Date[] {
+  if (n <= 0 || ukDay(now) === "Sun") return [];
+  const h = ukHour(now);
+  if (h >= endHour - 1) return [];
+  const ukMidnight = new Date(`${ukDate(now)}T00:00:00Z`);
+  const tzShift = (ukHour(ukMidnight) + 24) % 24; // 0 in GMT, 1 in BST
+  const open = new Date(ukMidnight.getTime() + (startHour - tzShift) * 3600_000);
+  const close = new Date(ukMidnight.getTime() + (endHour - tzShift) * 3600_000);
+  const start = now > open ? now : open;
+  const gap = Math.floor((close.getTime() - start.getTime()) / n);
+  return Array.from({ length: n }, (_, i) => new Date(start.getTime() + 60_000 + i * gap));
+}
+
+export const dailyCostGbp = (perDay: number) => Math.round(perDay * UK_MARKETING_USD * USD_TO_GBP * 100) / 100;

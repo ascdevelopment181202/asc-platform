@@ -15,11 +15,13 @@ export async function draftAction(formData: FormData) {
   const preview = String(formData.get("preview") ?? "").trim();
   const tag = String(formData.get("tag") ?? "").trim().toLowerCase();
   const perHour = Math.min(500, Math.max(20, Number(formData.get("perHour")) || 100));
+  const drip = formData.get("mode") !== "all";
+  const perDay = drip ? Math.min(250, Math.max(1, Number(formData.get("perDay")) || 20)) : null;
   if (!clientId || !name || !preview) back(`err=${encodeURIComponent("Pick a client, and give the campaign a name and the template text.")}`);
   const { data: c } = await db().from("clients").select("*").eq("id", clientId).maybeSingle<Client>();
   if (!c) back(`err=${encodeURIComponent("Client not found.")}`);
   try {
-    await draftWhatsAppCampaign(c!, { name, preview, tag, perHour });
+    await draftWhatsAppCampaign(c!, { name, preview, tag, perHour, perDay });
   } catch (e) {
     back(`err=${msg(e)}`);
   }

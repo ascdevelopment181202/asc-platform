@@ -4,7 +4,7 @@ import { firstThatFits } from "@/lib/sms-text";
 import { db, type Client } from "@/lib/supabase";
 import { clientLabel, once } from "@/lib/clients";
 import { notifyAdmin } from "@/lib/email";
-import { sendCampaignWhatsApp } from "@/lib/campaign-whatsapp";
+import { dripTopUp, sendCampaignWhatsApp } from "@/lib/campaign-whatsapp";
 import { firstNameOf, inSendingWindow, reviewText, sendSms, type Contact, type Job } from "@/lib/sms";
 import { whenLabel, zonedParts, type Appointment } from "@/lib/crm";
 import { notifyClient } from "@/lib/push";
@@ -124,6 +124,9 @@ export async function GET(request: Request) {
     }
     (ok ? sent : skipped).push(`${clientLabel(c)} step ${m.step}${ok ? "" : `: ${error}`}`);
   }
+
+  // WhatsApp drip campaigns: queue today's batch once per sending day.
+  sent.push(...(await dripTopUp(now).catch((err) => (skipped.push(`whatsapp drip: ${err instanceof Error ? err.message : err}`), []))));
 
   // One-off texts waiting for the sending window (referral thank-yous).
   const { data: outbox } = await db()

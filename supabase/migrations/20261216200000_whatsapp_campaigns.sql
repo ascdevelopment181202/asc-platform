@@ -15,3 +15,7 @@ alter table public.outbox add constraint outbox_channel_check check (channel in 
 alter table public.outbox add column if not exists error text;
 
 create index if not exists campaigns_awaiting_idx on public.campaigns (created_at desc) where status = 'awaiting_approval';
+
+-- Drip mode: send to N past customers a day, picking up new past customers as they are added, until stopped.
+alter table public.campaigns add column if not exists per_day integer;
+alter table public.campaigns add column if not exists last_batch_on date;

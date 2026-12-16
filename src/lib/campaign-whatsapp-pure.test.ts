@@ -30,3 +30,16 @@ test("cost estimate and stop words", () => {
   assert.equal(isWhatsAppStop("can you stop by tuesday"), false);
   assert.equal(waToE164("447700900123"), "+447700900123");
 });
+
+test("drip: today's batch is spread 9am to 7pm UK, none on Sunday or after 6pm", async () => {
+  const { dripSlots, dailyCostGbp } = await import("./campaign-whatsapp-pure");
+  const mon = dripSlots(new Date("2027-01-05T07:00:00Z"), 20); // Tuesday 7am
+  assert.equal(mon.length, 20);
+  assert.equal(mon[0].toISOString(), "2027-01-05T09:01:00.000Z");
+  for (const s of mon) assert.ok(ukHour(s) >= 9 && ukHour(s) < 19);
+  assert.equal(dripSlots(new Date("2027-01-10T10:00:00Z"), 20).length, 0); // Sunday
+  assert.equal(dripSlots(new Date("2027-01-05T18:30:00Z"), 20).length, 0);
+  const summer = dripSlots(new Date("2027-06-01T06:00:00Z"), 15); // BST
+  assert.equal(ukHour(summer[0]), 9);
+  assert.equal(dailyCostGbp(20), 1);
+});
