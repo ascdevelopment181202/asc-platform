@@ -101,4 +101,33 @@ for (const e of site.edits || []) {
   }
 })(PUB);
 
+// 5. Sitemap lastmod: the real date each page last changed (site.json "lastmod" map and page "updated").
+// Only ever moves a date forward; a page without a known date keeps what it has.
+{
+  const sm = path.join(PUB, 'sitemap.xml');
+  let x = fs.readFileSync(sm, 'utf8');
+  const dates = { ...(site.lastmod || {}) };
+  for (const pg of site.pages || []) if (pg.updated) dates[pg.path] = pg.updated;
+  let n = 0;
+  for (const [p, d] of Object.entries(dates)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`bad lastmod ${p}`);
+    const re = new RegExp(`(<loc>${BASE.replace(/[.]/g, '\\.')}${p.replace(/[.]/g, '\\.')}</loc>)(<lastmod>([^<]*)</lastmod>)?`);
+    const m = x.match(re);
+    if (!m) continue;
+    if (m[3] && m[3] >= d) continue;
+    x = x.replace(re, `$1<lastmod>${d}</lastmod>`);
+    n++;
+  }
+  if (!x.includes('</urlset>')) throw new Error('sitemap broken');
+  fs.writeFileSync(sm, x);
+  log.push(`lastmod ${n} updated`);
+}
+
+// 6. IndexNow key file, so Bing (and ChatGPT search, which uses Bing) can be told about changed pages.
+if (site.indexnow) {
+  if (!/^[a-f0-9]{32}$/.test(site.indexnow)) throw new Error('bad indexnow key');
+  fs.writeFileSync(path.join(PUB, `${site.indexnow}.txt`), site.indexnow);
+  log.push('indexnow key');
+}
+
 console.log('p13 applied: ' + log.join('; '));
