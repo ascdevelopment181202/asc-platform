@@ -2,19 +2,19 @@
  "version": "2026-12-10",
  "indexnow": "c23bb1cf555a5f8669d41f408f894c26",
  "lastmod": {
-  "/": "2026-12-10",
+  "/": "2026-12-20",
   "/roof-cleaning-bolton/": "2026-12-16",
   "/render-cleaning-bolton/": "2026-12-18",
   "/driveway-cleaning-bolton/": "2026-12-17",
   "/gutter-cleaning-bolton/": "2026-12-19",
   "/window-cleaning-bolton/": "2026-12-14",
   "/commercial-exterior-cleaning/": "2026-12-14",
-  "/exterior-cleaning-horwich/": "2026-12-14",
-  "/exterior-cleaning-westhoughton/": "2026-12-16",
-  "/exterior-cleaning-bury/": "2026-12-14",
-  "/exterior-cleaning-wigan/": "2026-12-14",
-  "/exterior-cleaning-chorley/": "2026-12-14",
-  "/exterior-cleaning-cheshire/": "2026-12-14"
+  "/exterior-cleaning-horwich/": "2026-12-20",
+  "/exterior-cleaning-westhoughton/": "2026-12-20",
+  "/exterior-cleaning-bury/": "2026-12-20",
+  "/exterior-cleaning-wigan/": "2026-12-20",
+  "/exterior-cleaning-chorley/": "2026-12-20",
+  "/exterior-cleaning-cheshire/": "2026-12-20"
  },
  "meta": {
   "/": {
@@ -36,7 +36,8 @@
    "title": "Exterior Cleaning in Bury | Refresh Revive"
   },
   "/exterior-cleaning-wigan/": {
-   "title": "Exterior Cleaning in Wigan | Refresh Revive"
+   "title": "Roof and Exterior Cleaning in Wigan | Refresh Revive",
+   "description": "Roof cleaning in Wigan from £595: moss off by hand, low-pressure hot water, biocide guaranteed for two years. Driveways from £150. Free written quote."
   },
   "/exterior-cleaning-chorley/": {
    "title": "Exterior Cleaning in Chorley | Refresh Revive",
@@ -1823,6 +1824,151 @@
    "path": "/driveway-cleaning-bolton/",
    "find": "</style>",
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
+  },
+  {
+   "path": "/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-cheshire/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/exterior-cleaning-cheshire/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter cleaning from "
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "gutters and roofline from ",
+   "replace": "gutter clearing from "
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "Gutter, fascia and soffit cleaning</a> from ",
+   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
+  },
+  {
+   "path": "/exterior-cleaning-cheshire/",
+   "find": "Gutter, fascia and soffit cleaning</a> from ",
+   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "Gutter, fascia and soffit cleaning</a> from ",
+   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "Gutter, fascia and soffit cleaning</a> from ",
+   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "Gutter, fascia and soffit cleaning</a> from ",
+   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "Gutter, fascia and soffit cleaning</a> from ",
+   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
+   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide guaranteed for two years</li>"
+  },
+  {
+   "path": "/exterior-cleaning-cheshire/",
+   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
+   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide guaranteed for two years</li>"
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
+   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide guaranteed for two years</li>"
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
+   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed, see <a href='/roof-cleaning-horwich/'>roof cleaning and moss removal in Horwich</a></li>"
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
+   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide guaranteed for two years</li>"
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "<h1>Exterior cleaning in Wigan</h1><p class='lead'>Roof cleaning, render soft washing, driveway and patio cleaning, and gutter cleaning in Wigan. We are based in Bolton, about 8 miles away, and cover Wigan and nearby Westhoughton and Chorley.</p>",
+   "replace": "<h1>Roof cleaning and exterior cleaning in Wigan</h1><p class='lead'>Roof cleaning in Wigan starts from £595: thick moss comes off by hand, the tiles are cleaned with low-pressure hot water, never a jet washer, and the full service adds a biocide guaranteed for two years. We also clean driveways and patios from £150, render from £320 and gutters from £135. We are based at Nelson Mill in Bolton, about 8 miles away, and cover Wigan and nearby Westhoughton and Chorley.</p>"
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "<h2>Why people in Wigan use us</h2>",
+   "replace": "<h2>Roof cleaning in Wigan</h2><p>Moss holds rain against the tiles and washes down into the gutters every time it rains, which is why a mossy roof and blocked gutters usually turn up together. We clean roofs; we do not do roof repairs.</p><div style='margin:20px 0'><img src='/m/p1.webp' alt='Paul Dorning removing roof moss by hand from a scaffold tower' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p>There are two levels of roof clean, and we will tell you honestly which one your roof needs:</p><ul class='tick'><li><b>Moss wash.</b> The moss is taken off and the roof is washed down with cold water. A gutter clean is included free.</li><li><b>Full roof clean.</b> The moss is taken off, the tiles are cleaned with a low-pressure rotary head fed with water heated up to 100&deg;C, and the roof is treated with a biocide. A gutter clean and drone footage of the finished roof are included free, and the biocide treatment is guaranteed for two years: if the moss comes back in that time, we come back.</li></ul><p><b>How the price works.</b> We measure your roof on Google Earth before we price it, so the written quote is based on its real size. Roof cleaning starts from £595, and a typical semi-detached roof is about £795 with the full service. There is no extra charge for Wigan.</p><p><b>On the day.</b> A typical semi-detached roof takes two of us one full day. You do not need to be home, but we need an outside tap. The moss is bagged and taken away and the gutters are vacuumed out. More detail on our <a href='/roof-cleaning-bolton/'>roof cleaning and moss removal</a> page, and our <a href='/roof-cleaning-westhoughton/'>roof cleaning in Westhoughton</a> page covers the towns between Bolton and Wigan.</p><p class='btns' style='margin:18px 0 0'><a class='btn b1' href='/#contact'>Get a free roof quote</a><a class='call' href='tel:07549064190'>Call 07549 064190</a><a class='btn' style='border:1.5px solid var(--line)' href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20price%20for%20cleaning%20my%20roof%20in%20Wigan'>WhatsApp a photo of your roof</a></p><h2>Driveway and patio cleaning in Wigan</h2><p>Driveways and patios start from £150. We clean with hot water and a 20-inch rotary surface cleaner, which cleans evenly without the stripes a jet washer leaves, then re-sand block paving joints with kiln-dried sand where they need it. Tarmac cleaning also starts from £150 (we clean it; we do not repair cracks or recolour it). If you are thinking of replacing a tired drive or patio, ask us to clean a test patch first. See <a href='/driveway-cleaning-bolton/'>driveway and patio cleaning</a> for the full method.</p><div style='margin:20px 0'><img src='/m/p17.webp' alt='Slate patio before and after cleaning' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><h2>Why people in Wigan use us</h2>"
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>How much does roof cleaning cost in Wigan?</summary><p>Roof cleaning in Wigan starts from £595. We measure your roof on Google Earth before we price it, so the written quote is based on its real size. A typical semi-detached roof is about £795 with the full service, which includes moss removal, a low-pressure hot water clean, a biocide treatment guaranteed for two years, a free gutter clean and drone footage. There is no extra charge for Wigan.</p></details><details><summary>How long does a roof clean take, and do I need to be home?</summary><p>A typical semi-detached roof takes two of us one full day. You do not need to be home, but we need an outside tap. The moss is bagged and taken away and the gutters are vacuumed out before we leave.</p></details><details><summary>How much does driveway cleaning cost in Wigan?</summary><p>Driveways and patios start from £150, and tarmac cleaning from £150. We clean with hot water and a 20-inch rotary surface cleaner and re-sand block paving joints where they need it. You get a free written quote, normally within one working day.</p></details>"
+  },
+  {
+   "path": "/exterior-cleaning-wigan/",
+   "find": "\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How much does roof cleaning cost in Wigan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Roof cleaning in Wigan starts from £595. We measure your roof on Google Earth before we price it, so the written quote is based on its real size. A typical semi-detached roof is about £795 with the full service, which includes moss removal, a low-pressure hot water clean, a biocide treatment guaranteed for two years, a free gutter clean and drone footage. There is no extra charge for Wigan.\"}},{\"@type\":\"Question\",\"name\":\"How long does a roof clean take, and do I need to be home?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A typical semi-detached roof takes two of us one full day. You do not need to be home, but we need an outside tap. The moss is bagged and taken away and the gutters are vacuumed out before we leave.\"}},{\"@type\":\"Question\",\"name\":\"How much does driveway cleaning cost in Wigan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Driveways and patios start from £150, and tarmac cleaning from £150. We clean with hot water and a 20-inch rotary surface cleaner and re-sand block paving joints where they need it. You get a free written quote, normally within one working day.\"}},"
   }
  ]
 }
