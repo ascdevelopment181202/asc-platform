@@ -85,9 +85,14 @@ export async function createEnquiry(input: EnquiryInput): Promise<{ ok: boolean;
         replyTo: email || env.adminEmail,
       });
     }
-    await notifyAdmin(`Lead for ${c.businessName}: ${name}`, lines);
   } catch (err) {
     console.error("Enquiry email failed", err);
+  }
+  // Ayush's copy goes out even if the client's email fails.
+  try {
+    await notifyAdmin(`Lead for ${c.businessName}: ${name}`, lines);
+  } catch (err) {
+    console.error("Admin lead email failed", err);
   }
   // Lead flow (brochure, info check, chase) when it's switched on for this client. Runs after the response.
   if (saved) {
@@ -180,9 +185,14 @@ export async function createExternalLead(input: LeadInput): Promise<{ ok: boolea
   const lines = [`New quote request from your website, ${business}:`, "", `Name: ${name}`, phone && `Phone: ${phone}`, email && `Email: ${email}`, postcode && `Postcode: ${postcode}`, service && `Service: ${service}`, message && `Message: ${message}`, photoPaths.length ? `Photos: ${photoPaths.length} (open the lead in your app to see them)` : null, "", phone ? `Call them back as soon as you can: ${phone}` : `Reply to them as soon as you can: ${email}`, "", "Sent by ASC Development"].filter((l): l is string => typeof l === "string");
   try {
     if (client.email) await sendEmail({ to: client.email, subject: `New quote request: ${name}${service ? ` (${service})` : ""}`, text: lines.join("\n"), replyTo: email || env.adminEmail });
-    await notifyAdmin(`Lead for ${business}: ${name}`, lines);
   } catch (err) {
     console.error("Lead email failed", err);
+  }
+  // Ayush's copy goes out even if the client's email fails.
+  try {
+    await notifyAdmin(`Lead for ${business}: ${name}`, lines);
+  } catch (err) {
+    console.error("Admin lead email failed", err);
   }
 
   // Copy to the client's own CRM board if they've connected Monday.com (never blocks or breaks the lead).
