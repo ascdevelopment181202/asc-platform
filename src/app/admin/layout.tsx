@@ -11,6 +11,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin", label: "Today" },
     { href: "/admin/clients", label: "Clients" },
     ...(seoEnv.on() ? [{ href: "/admin/seo", label: "SEO" }, { href: "/admin/gbp", label: "Google Profile" }] : []),
+    { href: "/admin/contracts", label: "Contracts" },
     { href: "/admin/usage", label: "Costs" },
     { href: "/admin/guide", label: "Guide" },
   ];
