@@ -38,7 +38,7 @@ for (const [name, out, sha] of FILES) {
 const EDITS = [
  [
   "['Roof cleaning & moss removal','Moss removed and the roof treated so it grows back slower, with footage from above so you can see the result.','From £595','p1s']",
-  "['Roof cleaning & moss removal','Moss removed by hand. Our full roof clean adds low-pressure hot water, a biocide treatment and a two-year moss regrowth guarantee.','From £595','p1s','/roof-cleaning-bolton/']"
+  "['Roof cleaning & moss removal','Moss wash from £595, with no biocide. Our full roof clean adds low-pressure hot water, a biocide treatment and a two-year moss regrowth guarantee.','From £595','p1s','/roof-cleaning-bolton/']"
  ],
  [
   "'From £150','p20s']",
@@ -46,7 +46,7 @@ const EDITS = [
  ],
  [
   "'From £320','ba3a']",
-  "'From £320','p14s','/render-cleaning-bolton/']"
+  "'From £320','','/render-cleaning-bolton/']"
  ],
  [
   "['Gutters & roofline','Gutters cleared with a high-reach vacuum, downpipes checked, and fascias and soffits washed. Camera footage of every run.','From £135','p9s']",
@@ -66,11 +66,15 @@ const EDITS = [
  ],
  [
   "<img src='/m/${s[3]}.webp' alt='' loading='lazy'></div>`",
-  "<img src='/m/${s[3]}.webp' alt='' loading='lazy'></a>`"
+  "${s[3]?`<img src='/m/${s[3]}.webp' alt='' loading='lazy'>`:''}</a>`"
  ],
  [
   "[31,'roof','Porch roof and roofline after cleaning',.75]",
   "[31,'roof','Porch roof and roofline, before',.75]"
+ ],
+ [
+  "[29,'roof','Clean porch roof and render',.75]",
+  "[29,'roof','Porch roof after cleaning',.75]"
  ],
  [
   "var BA=['Block paving driveway','Roof moss removal','Render soft wash','Stone paving'];",
