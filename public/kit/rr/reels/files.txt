@@ -47,3 +47,5 @@ reel3.py
 reel4.py
 reel5.py
 reel6.py
+reel7.py
+reel8.py
