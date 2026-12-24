@@ -40,7 +40,7 @@ def proof_card(bg):
     BG = ImageEnhance.Brightness(kb(bg, 1.0).filter(ImageFilter.GaussianBlur(22))).enhance(.24)
     big = text([[(serif(250, 500, False), '5.0', 'gold')]], shadow=.5)
     st = stars(54, 18)
-    l1 = text([[(sans(44, 700, 90), 'ON GOOGLE  ·  29 REVIEWS', 'bone')]], track=3)
+    l1 = text([[(sans(44, 700, 90), 'ON GOOGLE  ·  30 REVIEWS', 'bone')]], track=3)
     l2 = text([[(serif(52, 500), 'every one of them five stars', 'mist')]])
     def fn(t, d):
         fr = BG.copy().convert('RGBA')
