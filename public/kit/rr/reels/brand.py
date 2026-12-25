@@ -36,11 +36,12 @@ def wipe_scene(B, A, lab, ws=.42, we=1.12, cy=.5, z0=1.06):
         return fr
     return fn
 
+RC = os.environ.get('RR_REVIEWS', '30')
 def proof_card(bg):
     BG = ImageEnhance.Brightness(kb(bg, 1.0).filter(ImageFilter.GaussianBlur(22))).enhance(.24)
     big = text([[(serif(250, 500, False), '5.0', 'gold')]], shadow=.5)
     st = stars(54, 18)
-    l1 = text([[(sans(44, 700, 90), 'ON GOOGLE  ·  29 REVIEWS', 'bone')]], track=3)
+    l1 = text([[(sans(44, 700, 90), 'ON GOOGLE  ·  ' + RC + ' REVIEWS', 'bone')]], track=3)
     l2 = text([[(serif(52, 500), 'every one of them five stars', 'mist')]])
     def fn(t, d):
         fr = BG.copy().convert('RGBA')
