@@ -7,13 +7,13 @@
   "/render-cleaning-bolton/": "2026-12-18",
   "/driveway-cleaning-bolton/": "2026-12-23",
   "/gutter-cleaning-bolton/": "2026-12-19",
-  "/window-cleaning-bolton/": "2026-12-22",
+  "/window-cleaning-bolton/": "2026-12-25",
   "/commercial-exterior-cleaning/": "2026-12-24",
   "/exterior-cleaning-horwich/": "2026-12-22",
   "/exterior-cleaning-westhoughton/": "2026-12-23",
-  "/exterior-cleaning-bury/": "2026-12-22",
+  "/exterior-cleaning-bury/": "2026-12-25",
   "/exterior-cleaning-wigan/": "2026-12-22",
-  "/exterior-cleaning-chorley/": "2026-12-22",
+  "/exterior-cleaning-chorley/": "2026-12-25",
   "/exterior-cleaning-cheshire/": "2026-12-22"
  },
  "meta": {
@@ -30,15 +30,16 @@
    "description": "Roof moss removal, render soft washing, driveway and gutter cleaning in Westhoughton. 5.0 on Google, £5m insured, free written quote in one working day."
   },
   "/exterior-cleaning-bury/": {
-   "title": "Exterior Cleaning in Bury | Refresh Revive"
+   "title": "Driveway and Exterior Cleaning in Bury | Refresh Revive",
+   "description": "Driveway cleaning in Bury from £150 with hot water and a rotary cleaner, plus conservatory roofs, gutters, render and roofs. 5.0 on Google, free quote."
   },
   "/exterior-cleaning-wigan/": {
    "title": "Roof and Exterior Cleaning in Wigan | Refresh Revive",
    "description": "Roof moss wash in Wigan from £595, or a full roof clean with hot water, biocide and a two-year guarantee. Driveways from £150. Free written quote."
   },
   "/exterior-cleaning-chorley/": {
-   "title": "Exterior Cleaning in Chorley | Refresh Revive",
-   "description": "Roof moss removal, render soft washing, driveway and gutter cleaning in Chorley. 5.0 on Google, £5m insured, free written quote in one working day."
+   "title": "Exterior and Conservatory Cleaning Chorley | Refresh Revive",
+   "description": "Conservatory roof cleaning in Chorley from £110 as an add-on, plus driveways from £150, gutters from £120, render and roofs. 5.0 on Google, free quote."
   },
   "/exterior-cleaning-cheshire/": {
    "title": "Exterior Cleaning in Cheshire | Refresh Revive",
@@ -2348,6 +2349,242 @@
     ]
    },
    "llms": "Commercial exterior cleaning in Bolton"
+  },
+  {
+   "path": "/window-cleaning-bolton/",
+   "updated": "2026-12-25",
+   "title": "Window and Conservatory Cleaning in Bolton | Refresh Revive",
+   "description": "Conservatory roof cleaning in Bolton as an add-on from £110, and pure water window cleaning from the ground. 5.0 on Google, £5m insured, free quote.",
+   "crumbs": [
+    [
+     "Home",
+     "/"
+    ],
+    [
+     "Window and conservatory cleaning",
+     null
+    ]
+   ],
+   "h1": "Window and conservatory cleaning in Bolton",
+   "lead": "Window and conservatory cleaning in Bolton from Refresh Revive: windows, frames and sills are cleaned on the outside with pure water from a water-fed pole, so nobody needs a ladder against your house, and conservatory roofs are washed back to clear as an add-on from £110. Window cleaning is priced on quotation, and every gutter clean comes with a free window clean. Director-led by Paul Dorning, 5.0 on Google, £5m insured.",
+   "price": "Conservatory roofs from £110 as an add-on",
+   "trust": [
+    "Director-led by Paul Dorning",
+    "5.0 on Google from 30 reviews",
+    "£5m public liability insurance",
+    "Photo, video and drone proof of every job",
+    "Free written quote, normally within one working day"
+   ],
+   "html": "\n<p class='btns' style='margin:22px 0 0'><a class='btn b1' href='/#contact'>Get my free quote</a><a class='call' href='tel:07549064190'>Call 07549 064190</a><a class='btn' style='border:1.5px solid var(--line)' href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20quote%20for%20window%20and%20conservatory%20cleaning'>WhatsApp a photo</a></p>\n<p style='margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--line);background:rgba(0,0,0,.03);border-radius:10px'><b>In short:</b> outside window cleaning with pure water, including accessible frames and sills, done from the ground with a water-fed pole. Conservatory roofs washed back to clear as an add-on from £110. Window cleaning is priced on quotation; a window clean is free with every gutter clean. Free written quote, normally within one working day.</p>\n<div style='margin:28px 0 0'><img src='/m/p8.webp' alt='Water-fed pole cleaning a first-floor window on a Bolton brick house from the ground' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div>\n<h2>What is included</h2>\n<ul class='tick'><li><b>Windows.</b> The outside of your windows only: exterior glass, plus accessible frames and sills.</li><li><b>Conservatory roofs.</b> Washed back to clear, so the light comes back in. An add-on from £110.</li><li><b>Photos when we finish.</b> You get photos of the finished job, the same as with every service we do.</li></ul>\n<h2>Pure water from a water-fed pole</h2>\n<p>We clean windows with pure water, which has had the minerals taken out. With nothing left in the water to dry on the glass, it dries without spots or streaks.</p>\n<p>The water goes up through a long pole from the ground, which is how we reach first-floor windows without a ladder against your walls. It is the same way we clean windows on apartment blocks and business premises for our <a href='/commercial-exterior-cleaning/'>commercial customers</a>.</p>\n<h2>Conservatory roof cleaning</h2>\n<p>A conservatory roof sits under trees, birds and the Bolton weather, and green algae and dirt build up in the ridges and along the edges until the roof looks cloudy from inside. We wash conservatory roofs back to clear as an add-on from £110. The final price depends on the size of the roof and how dirty it is, and you get it in writing before we start.</p>\n<p>Many people book the conservatory roof at the same visit as a <a href='/gutter-cleaning-bolton/'>gutter clean</a>, because the gutters along a conservatory fill with the same leaves and moss. As Robert, one of our Google reviewers, put it: \"Paul came to clean my gutters and conservatory, fantastic service and it all looks like new again!\"</p>\n<h2>A free window clean with every gutter clean</h2>\n<p>Every <a href='/gutter-cleaning-bolton/'>gutter clean in Bolton</a> comes with a free window clean. Gutter cleaning guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, cleared from the ground with a SkyVac vacuum that reaches up to 40 feet, with camera footage. Z Ay, another Google reviewer, wrote: \"The gutters were cleared and the soffits and windows cleaned. Professional, friendly and easy to deal with.\"</p>\n<h2>How it works</h2>\n<ol class='how'><li><b>Send a photo.</b> Tell us what needs cleaning, or send a couple of photos of the windows and conservatory on WhatsApp.</li><li><b>Free written quote.</b> Normally within one working day, with the price fixed before we start.</li><li><b>The clean.</b> Windows, frames and sills with pure water from the ground; the conservatory roof washed back to clear.</li><li><b>Photos.</b> You get photos of the finished job.</li></ol>\n<h2>What it costs</h2>\n<ul class='tick'><li>Conservatory roof cleaning: an add-on from £110</li><li>Window cleaning: priced on quotation, depending on the number and size of windows and the access</li><li>Free window clean with every gutter clean (gutters from £120)</li></ul>\n<h2>Why people choose us</h2>\n<ul class='tick'><li>5.0 on Google from 30 reviews</li><li>£5m public liability insurance</li><li>Director-led by Paul Dorning, based at Nelson Mill, Bolton BL1 2QE</li><li>Photo, video and drone proof of every job</li></ul>\n<h2>Where we work</h2>\n<p>We are based in Bolton and clean windows and conservatories across Bolton, <a href='/exterior-cleaning-horwich/'>Horwich</a>, <a href='/exterior-cleaning-westhoughton/'>Westhoughton</a>, Bromley Cross, Harwood, Farnworth, <a href='/exterior-cleaning-bury/'>Bury</a>, Ramsbottom, <a href='/exterior-cleaning-wigan/'>Wigan</a> and <a href='/exterior-cleaning-chorley/'>Chorley</a>. While we are there we can also look at your <a href='/driveway-cleaning-bolton/'>driveway</a>, <a href='/render-cleaning-bolton/'>render</a> or <a href='/roof-cleaning-bolton/'>roof</a>.</p>\n",
+   "faqTitle": "Window and conservatory questions",
+   "faq": [
+    {
+     "q": "How much does conservatory cleaning cost in Bolton?",
+     "a": "Conservatory roof cleaning is an add-on from £110. The final price depends on the size of the roof and how dirty it is. Send a couple of photos on WhatsApp or use the quote form and you will get a free written quote, normally within one working day."
+    },
+    {
+     "q": "How much does window cleaning cost?",
+     "a": "Window cleaning is priced on quotation, because it depends on the number and size of the windows and the access. Every gutter clean comes with a free window clean."
+    },
+    {
+     "q": "What is pure water window cleaning?",
+     "a": "Pure water has had the minerals taken out, so it dries on the glass without leaving spots or streaks."
+    },
+    {
+     "q": "Do you clean the inside of the windows?",
+     "a": "No. We clean the outside of your windows only: the exterior glass and the accessible frames and sills."
+    },
+    {
+     "q": "Do you need a ladder to clean upstairs windows?",
+     "a": "No. We use a water-fed pole from the ground, which reaches first-floor windows without a ladder against your walls."
+    },
+    {
+     "q": "Can I add the conservatory roof to a gutter clean?",
+     "a": "Yes. Many customers book the conservatory roof at the same visit as a gutter clean. Gutter cleaning guide prices are £120 terraced, £180 semi-detached and £240 detached, each with a free window clean."
+    }
+   ],
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://www.refreshrevivecleaning.co.uk/#business",
+      "name": "Refresh Revive Exterior Cleaning",
+      "legalName": "Refresh Revive Exterior Cleaning Ltd",
+      "url": "https://www.refreshrevivecleaning.co.uk/",
+      "telephone": "+447549064190",
+      "email": "info@refreshrevivecleaning.co.uk",
+      "image": "https://www.refreshrevivecleaning.co.uk/m/hero.jpg",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "Unit 5, Nelson Mill, Gaskell Street",
+       "addressLocality": "Bolton",
+       "postalCode": "BL1 2QE",
+       "addressCountry": "GB"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 53.585261,
+       "longitude": -2.440043
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Bolton"
+       },
+       {
+        "@type": "City",
+        "name": "Horwich"
+       },
+       {
+        "@type": "City",
+        "name": "Westhoughton"
+       },
+       {
+        "@type": "City",
+        "name": "Bury"
+       },
+       {
+        "@type": "City",
+        "name": "Wigan"
+       },
+       {
+        "@type": "City",
+        "name": "Chorley"
+       },
+       {
+        "@type": "City",
+        "name": "Salford"
+       },
+       {
+        "@type": "City",
+        "name": "Manchester"
+       }
+      ],
+      "priceRange": "From £120",
+      "sameAs": [
+       "https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning",
+       "https://find-and-update.company-information.service.gov.uk/company/16672313"
+      ]
+     },
+     {
+      "@type": "Service",
+      "@id": "https://www.refreshrevivecleaning.co.uk/window-cleaning-bolton/#service",
+      "name": "Window and conservatory cleaning in Bolton",
+      "serviceType": "Window and conservatory cleaning",
+      "provider": {
+       "@id": "https://www.refreshrevivecleaning.co.uk/#business"
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Bolton"
+       },
+       {
+        "@type": "City",
+        "name": "Horwich"
+       },
+       {
+        "@type": "City",
+        "name": "Westhoughton"
+       },
+       {
+        "@type": "City",
+        "name": "Bury"
+       },
+       {
+        "@type": "City",
+        "name": "Wigan"
+       },
+       {
+        "@type": "City",
+        "name": "Chorley"
+       },
+       {
+        "@type": "City",
+        "name": "Salford"
+       },
+       {
+        "@type": "City",
+        "name": "Manchester"
+       }
+      ],
+      "url": "https://www.refreshrevivecleaning.co.uk/window-cleaning-bolton/",
+      "description": "Conservatory roof cleaning in Bolton as an add-on from £110, and pure water window cleaning from the ground. 5.0 on Google, £5m insured, free quote."
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.refreshrevivecleaning.co.uk/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Window and conservatory cleaning",
+        "item": "https://www.refreshrevivecleaning.co.uk/window-cleaning-bolton/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "How much does conservatory cleaning cost in Bolton?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Conservatory roof cleaning is an add-on from £110. The final price depends on the size of the roof and how dirty it is. Send a couple of photos on WhatsApp or use the quote form and you will get a free written quote, normally within one working day."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "How much does window cleaning cost?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Window cleaning is priced on quotation, because it depends on the number and size of the windows and the access. Every gutter clean comes with a free window clean."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "What is pure water window cleaning?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Pure water has had the minerals taken out, so it dries on the glass without leaving spots or streaks."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Do you clean the inside of the windows?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "No. We clean the outside of your windows only: the exterior glass and the accessible frames and sills."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Do you need a ladder to clean upstairs windows?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "No. We use a water-fed pole from the ground, which reaches first-floor windows without a ladder against your walls."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Can I add the conservatory roof to a gutter clean?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes. Many customers book the conservatory roof at the same visit as a gutter clean. Gutter cleaning guide prices are £120 terraced, £180 semi-detached and £240 detached, each with a free window clean."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "llms": "Window and conservatory cleaning in Bolton"
   }
  ],
  "edits": [
@@ -2652,11 +2889,6 @@
    "replace": "<li>5.0 on Google from 30 reviews</li>"
   },
   {
-   "path": "/window-cleaning-bolton/",
-   "find": "<li>5.0 on Google from 29 reviews</li>",
-   "replace": "<li>5.0 on Google from 30 reviews</li>"
-  },
-  {
    "path": "/",
    "find": "\"reviewCount\":\"29\"",
    "replace": "\"reviewCount\":\"30\""
@@ -2770,11 +3002,6 @@
    "path": "/",
    "find": "<span class='mono'>Christmas offer · limited slots</span>\n<h3 id='popt'>Free drone roof inspection</h3>\n<p>Worth £150. See exactly what condition your roof is in, on video. Book a gutter clean and we add a window clean and soffit wash free.</p>\n<a class='btn' href='#contact' id='popgo'>Claim my free inspection</a>",
    "replace": "<span class='mono'>Included free</span>\n<h3 id='popt'>Free window clean</h3>\n<p>Book a gutter clean and we clean your windows free. Gutter cleaning is from £120 for a terraced house.</p>\n<a class='btn' href='#contact' id='popgo'>Get my free quote</a>"
-  },
-  {
-   "path": "/window-cleaning-bolton/",
-   "find": "<li>Run by director Paul Dorning, who is on site for jobs</li><li>5.0 on Google from 30 reviews</li>",
-   "replace": "<li>Director-led by Paul Dorning</li><li><a href='https://search.google.com/local/reviews?placeid=ChIJh_mN7wRVkUcRJvaN8wdmDH0' target='_blank' rel='noopener'>5.0 on Google from 30 reviews</a></li>"
   },
   {
    "path": "/exterior-cleaning-horwich/",
@@ -3235,6 +3462,46 @@
    "path": "/exterior-cleaning-westhoughton/",
    "find": "<li><a href='/driveway-cleaning-bolton/'>Driveway and patio cleaning</a> from ",
    "replace": "<li><a href='/driveway-cleaning-westhoughton/'>Driveway and patio cleaning in Westhoughton</a> from "
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "<h1>Exterior cleaning in Bury</h1><p class='lead'>Roof cleaning, render soft washing, driveway and patio cleaning, and gutter cleaning in Bury. We are based in Bolton, about 6 miles away, and cover Bury and nearby Ramsbottom and Harwood.</p>",
+   "replace": "<h1>Driveway cleaning and exterior cleaning in Bury</h1><p class='lead'>Driveway cleaning in Bury starts from £150: block paving, tarmac, Indian sandstone and porcelain are cleaned with hot water and a 20-inch rotary surface cleaner, then treated, and block paving joints are re-sanded where they need it. We also wash conservatory roofs back to clear from £110 as an add-on, clear gutters from £120 and soft wash render from £320. We are based at Nelson Mill in Bolton, about 6 miles away, and cover Bury, Ramsbottom and Harwood.</p>"
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "<h2>Why people in Bury use us</h2>",
+   "replace": "<h2>Driveway cleaning in Bury</h2><p>Bury drives and patios go green and slippery through the winter, and block paving loses its sand as weeds and moss push up through the joints. We clean them with hot water and a 20-inch rotary surface cleaner at controlled pressure, so the finish is even with no stripes, then treat the surface and re-sand block paving joints where needed. If you are thinking of replacing your paving, ask us to clean a test patch first.</p><div style='margin:20px 0'><img src='/m/p21s.webp' alt='Patio being cleaned with a rotary surface cleaner' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p>Prices start from £150, the same as in Bolton. Cleaning does not repair cracks or recolour tarmac. See our <a href='/driveway-cleaning-bolton/'>driveway cleaning page</a> for the full method and price list, or <a href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20quote%20for%20driveway%20cleaning%20in%20Bury'>WhatsApp us a photo of your drive</a>.</p><h2>Conservatory and window cleaning in Bury</h2><p>We wash conservatory roofs back to clear as an add-on from £110, and clean windows, frames and sills on the outside with pure water from a water-fed pole. Every gutter clean comes with a free window clean. Details on our <a href='/window-cleaning-bolton/'>window and conservatory cleaning page</a>.</p><h2>Why people in Bury use us</h2>"
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>How much does driveway cleaning cost in Bury?</summary><p>Driveway and patio cleaning in Bury starts from £150, the same as in Bolton. Block paving, tarmac, Indian sandstone and porcelain are cleaned with hot water and a 20-inch rotary surface cleaner, treated, and block paving joints are re-sanded where needed. Send a photo for a free written quote, normally within one working day.</p></details><details><summary>Do you clean conservatory roofs in Bury?</summary><p>Yes. We wash conservatory roofs back to clear as an add-on from £110, often at the same visit as a gutter clean. Every gutter clean also comes with a free window clean.</p></details>"
+  },
+  {
+   "path": "/exterior-cleaning-bury/",
+   "find": "\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How much does driveway cleaning cost in Bury?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Driveway and patio cleaning in Bury starts from £150, the same as in Bolton. Block paving, tarmac, Indian sandstone and porcelain are cleaned with hot water and a 20-inch rotary surface cleaner, treated, and block paving joints are re-sanded where needed. Send a photo for a free written quote, normally within one working day.\"}},{\"@type\":\"Question\",\"name\":\"Do you clean conservatory roofs in Bury?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. We wash conservatory roofs back to clear as an add-on from £110, often at the same visit as a gutter clean. Every gutter clean also comes with a free window clean.\"}},"
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "and gutter cleaning in Chorley. We are based in Bolton, about 9 miles away,",
+   "replace": "and gutter cleaning in Chorley, and conservatory roofs washed back to clear from £110 as an add-on. We are based in Bolton, about 9 miles away,"
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "<h2>Why people in Chorley use us</h2>",
+   "replace": "<h2>Conservatory cleaning in Chorley</h2><p>A conservatory roof collects green algae, leaves and dirt in its ridges until it looks cloudy from inside. We wash conservatory roofs back to clear as an add-on from £110, priced in writing before we start, and many customers book it at the same visit as a <a href='/gutter-cleaning-bolton/'>gutter clean</a>, which comes with a free window clean. Windows, frames and sills are cleaned on the outside with pure water from a water-fed pole, so no ladder goes against your house.</p><div style='margin:20px 0'><img src='/m/p8.webp' alt='Water-fed pole cleaning a first-floor window from the ground' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p>See our <a href='/window-cleaning-bolton/'>window and conservatory cleaning page</a> for what is included.</p><h2>Why people in Chorley use us</h2>"
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "<h2>Questions</h2>",
+   "replace": "<h2>Questions</h2><details><summary>Do you clean conservatories in Chorley?</summary><p>Yes. We wash conservatory roofs back to clear as an add-on from £110, and clean windows, frames and sills on the outside with pure water from a water-fed pole. Every gutter clean comes with a free window clean. Send a photo for a free written quote.</p></details>"
+  },
+  {
+   "path": "/exterior-cleaning-chorley/",
+   "find": "\"FAQPage\",\"mainEntity\":[",
+   "replace": "\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do you clean conservatories in Chorley?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. We wash conservatory roofs back to clear as an add-on from £110, and clean windows, frames and sills on the outside with pure water from a water-fed pole. Every gutter clean comes with a free window clean. Send a photo for a free written quote.\"}},"
   }
  ]
 }
