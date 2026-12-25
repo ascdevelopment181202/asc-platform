@@ -50,7 +50,7 @@ const EDITS = [
  ],
  [
   "['Gutters & roofline','Gutters cleared with a high-reach vacuum, downpipes checked, and fascias and soffits washed. Camera footage of every run.','From £135','p9s']",
-  "['Gutters & roofline','Gutters cleared with a high-reach vacuum and downpipes checked, with camera footage of every run. Free window clean included. Soffit washing is an optional add-on.','From £120','p9s','/gutter-cleaning-bolton/']"
+  "['Gutters & roofline','Gutters cleared with a high-reach vacuum and downpipes checked, with camera footage of every run. Soffit washing is an optional add-on.','From £120','p9s','/gutter-cleaning-bolton/']"
  ],
  [
   "'On request','p8s']",
