@@ -53,7 +53,7 @@ function biz(){var p=val('prop');return p==='Business premises'||p==='Flats or a
 function lines(){var s=svcs(),p=val('prop'),g=GUT[p],out=[],B=biz();
 s.forEach(function(v){var L=null;
 if(B&&v!=='Something else'){L={n:v,t:'Quoted individually'}}
-else if(v==='Roof cleaning')L={n:'Roof moss wash (no biocide)',t:'from '+gbp(595),a:595,from:1,note:'The full roof clean adds low-pressure hot water, a biocide and a two-year moss guarantee. We measure the roof first (a typical semi is about '+gbp(795)+').'};
+else if(v==='Roof cleaning')L={n:'Roof moss wash',t:'from '+gbp(595),a:595,from:1,note:'No biocide. The full roof clean adds a biocide and a 2-year guarantee (typical semi about '+gbp(795)+').'};
 else if(v==='Render cleaning')L={n:'Render soft washing',t:'from '+gbp(320),a:320,from:1};
 else if(v==='Driveway cleaning')L={n:'Driveway cleaning',t:'from '+gbp(150),a:150,from:1};
 else if(v==='Patio cleaning')L={n:'Patio cleaning',t:'from '+gbp(150),a:150,from:1};
@@ -63,8 +63,8 @@ else if(v==='Commercial site')L={n:'Commercial site',t:'Quoted individually'};
 else L={n:'Something else',t:'Priced from photos'};
 out.push(L)});
 if(!B)ADD.forEach(function(x){var i=document.getElementById('qa-'+x.k);if(!i||!i.checked)return;
-if(x.k==='soffit'){out.push(g?{n:'Soffit wash (add-on)',t:gbp(g/2),a:g/2}:{n:'Soffit wash (add-on)',t:'Half the gutter price'})}
-else out.push({n:x.n+' (add-on)',t:'from '+gbp(x.from),a:x.from,from:1})});
+if(x.k==='soffit'){out.push(g?{n:'Soffit wash (add-on)',t:gbp(g/2),a:g/2,add:1}:{n:'Soffit wash (add-on)',t:'Half the gutter price',add:1})}
+else out.push({n:x.n+' (add-on)',t:'from '+gbp(x.from),a:x.from,from:1,add:1})});
 return out}
 function total(){var L=lines(),a=0,from=false,any=false;L.forEach(function(x){if(x.a){a+=x.a;any=true;if(x.from)from=true}});return {a:a,from:from,any:any}}
 function summary(){var t=total();return lines().map(function(x){return '- '+x.n+': '+x.t}).concat(t.any?['Guide total: '+(t.from?'from ':'')+gbp(t.a)]:[])}
@@ -73,11 +73,11 @@ function render(){var B=biz(),s=svcs(),g=GUT[val('prop')],box=document.getElemen
 var keep={};ADD.forEach(function(x){var i=document.getElementById('qa-'+x.k);keep[x.k]=!!(i&&i.checked)});
 var hasG=s.indexOf('Gutters, fascias and soffits')>-1;
 box.innerHTML=ADD.filter(function(x){return x.k!=='soffit'||hasG}).map(function(x){var t=x.k==='soffit'?(g?gbp(g/2):'half the gutter price'):'from '+gbp(x.from);
-return "<label><input type='checkbox' id='qa-"+x.k+"'"+(keep[x.k]?' checked':'')+"><span><b>"+x.n+"</b><i>"+t+"</i></span></label>"}).join('');
+return "<label><input type='checkbox' id='qa-"+x.k+"'"+(keep[x.k]?' checked':'')+"><span><b>"+x.n+"</b><i>"+'+ '+t+"</i></span></label>"}).join('');
 wrap.style.display=B?'none':'';
-var L=lines();document.getElementById('qprice').innerHTML=L.map(function(x){return "<div class='ql'><span>"+esc(x.n)+(x.note?"<small>"+esc(x.note)+"</small>":'')+"</span><b>"+esc(x.t)+"</b></div>"}).join('');
+var L=lines();document.getElementById('qprice').innerHTML=L.filter(function(x){return !x.add}).map(function(x){return "<div class='ql'><span>"+esc(x.n)+(x.note?"<small>"+esc(x.note)+"</small>":'')+"</span><b>"+esc(x.t)+"</b></div>"}).join('');
 var t=total(),tot=document.getElementById('qtot');
-tot.innerHTML=t.any?"<span>Guide total</span><b>"+(t.from?'from ':'')+gbp(t.a)+"</b>":"<span>Paul will price this from your photos or a quick visit.</span>";
+var na=L.filter(function(x){return x.add}).length;tot.innerHTML=t.any?"<span>Guide total"+(na?"<small>incl. "+na+" add-on"+(na>1?'s':'')+"</small>":'')+"</span><b>"+(t.from?'from ':'')+gbp(t.a)+"</b>":"<span>Paul will price this from your photos or a quick visit.</span>";
 if(B)tot.innerHTML="<span>Commercial and apartment work is quoted individually after a look at the site.</span>"}
 f.addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('qa-')===0)render()});
 
