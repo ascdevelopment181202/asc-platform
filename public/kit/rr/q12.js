@@ -14,7 +14,7 @@ f.addEventListener('change',function(e){if(e.target.name==='svc')refreshWa()});
 refreshWa();
 
 function err(i,on){var p=steps[i].querySelector('.qerr');if(p)p.hidden=!on}
-function show(i,dir){if(i===2){render();seen=true}if(i===4&&send)send.firstChild.textContent=mode==='book'?'Send and pick a day ':'Send my quote request';steps[cur].classList.remove('on','back');cur=i;var s=steps[i];s.classList.toggle('back',dir<0);s.classList.add('on');
+function show(i,dir){if(i===2){render();seen=true}if(i===4&&send){send.firstChild.textContent=mode==='book'?'Send and pick a day ':'Send my quote request';var lg=steps[4].querySelector('legend');if(lg)lg.firstChild.textContent=mode==='book'?'Who should Paul book in?':'Where should we send your quote?'}steps[cur].classList.remove('on','back');cur=i;var s=steps[i];s.classList.toggle('back',dir<0);s.classList.add('on');
 bar.style.width=((i+1)/steps.length*100)+'%';qn.textContent=i+1;
 var r=f.getBoundingClientRect();if(r.top<70)document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});
 var first=s.querySelector('input:not([type=hidden]):not(.hp),textarea');if(first&&dir>0&&matchMedia('(min-width:761px)').matches&&first.type!=='checkbox'&&first.type!=='radio'&&first.type!=='file')setTimeout(function(){first.focus({preventScroll:true})},350)}
@@ -69,17 +69,18 @@ return out}
 function total(){var L=lines(),a=0,from=false,any=false;L.forEach(function(x){if(x.a){a+=x.a;any=true;if(x.from)from=true}});return {a:a,from:from,any:any}}
 function summary(){var t=total();return lines().map(function(x){return '- '+x.n+': '+x.t}).concat(t.any?['Guide total: '+(t.from?'from ':'')+gbp(t.a)]:[])}
 function esc(s){return String(s).replace(/[<>&]/g,'')}
-function render(){var B=biz(),s=svcs(),g=GUT[val('prop')],box=document.getElementById('qadd'),wrap=document.getElementById('qaddw');
+function render(){renderAdd();renderPrice()}
+function renderAdd(){var B=biz(),s=svcs(),g=GUT[val('prop')],box=document.getElementById('qadd'),wrap=document.getElementById('qaddw');
 var keep={};ADD.forEach(function(x){var i=document.getElementById('qa-'+x.k);keep[x.k]=!!(i&&i.checked)});
 var hasG=s.indexOf('Gutters, fascias and soffits')>-1;
 box.innerHTML=ADD.filter(function(x){return x.k!=='soffit'||hasG}).map(function(x){var t=x.k==='soffit'?(g?gbp(g/2):'half the gutter price'):'from '+gbp(x.from);
 return "<label><input type='checkbox' id='qa-"+x.k+"'"+(keep[x.k]?' checked':'')+"><span><b>"+x.n+"</b><i>"+'+ '+t+"</i></span></label>"}).join('');
-wrap.style.display=B?'none':'';
-var L=lines();document.getElementById('qprice').innerHTML=L.filter(function(x){return !x.add}).map(function(x){return "<div class='ql'><span>"+esc(x.n)+(x.note?"<small>"+esc(x.note)+"</small>":'')+"</span><b>"+esc(x.t)+"</b></div>"}).join('');
+wrap.style.display=B?'none':''}
+function renderPrice(){var B=biz(),L=lines();document.getElementById('qprice').innerHTML=L.filter(function(x){return !x.add}).map(function(x){return "<div class='ql'><span>"+esc(x.n)+(x.note?"<small>"+esc(x.note)+"</small>":'')+"</span><b>"+esc(x.t)+"</b></div>"}).join('');
 var t=total(),tot=document.getElementById('qtot');
 var na=L.filter(function(x){return x.add}).length;tot.innerHTML=t.any?"<span>Guide total"+(na?"<small>incl. "+na+" add-on"+(na>1?'s':'')+"</small>":'')+"</span><b>"+(t.from?'from ':'')+gbp(t.a)+"</b>":"<span>Paul will price this from your photos or a quick visit.</span>";
 if(B)tot.innerHTML="<span>Commercial and apartment work is quoted individually after a look at the site.</span>"}
-f.addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('qa-')===0)render()});
+f.addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('qa-')===0)renderPrice()});
 
 var off=document.getElementById('qoff'),offShown=false;if(off&&off.parentNode!==document.body)document.body.appendChild(off);
 function offerLive(){return Date.now()<OFFER_END&&!biz()}
@@ -88,7 +89,7 @@ try{if(sessionStorage.getItem('rrqoff'))return;sessionStorage.setItem('rrqoff','
 offShown=true;var t=total(),p=document.getElementById('qofp');
 if(t.any&&!t.from)p.textContent='Your guide price of '+gbp(t.a)+' comes down to '+gbp(Math.round(t.a*0.9))+' when you book your visit online before 31 January 2027.';
 else if(t.any)p.textContent='Book your visit online before 31 January 2027 and we will take 10% off your price (your guide total is from '+gbp(t.a)+').';
-off.hidden=false;document.getElementById('qofgo').focus({preventScroll:true})}
+var dp=document.getElementById('pop');if(dp)dp.classList.remove('on');off.hidden=false;document.getElementById('qofgo').focus({preventScroll:true})}
 function closeOffer(){off.hidden=true}
 document.getElementById('qofx').onclick=closeOffer;document.getElementById('qofno').onclick=closeOffer;
 off.addEventListener('click',function(e){if(e.target===off)closeOffer()});
@@ -117,7 +118,7 @@ f.addEventListener('submit',function(e){e.preventDefault();if(cur!==steps.length
 var extra=[val('prop')&&'Property: '+val('prop'),val('when')&&'When: '+val('when'),'Best way to reply: '+(val('via')||'Call')].filter(Boolean);
 if(seen)extra=extra.concat(['','Guide price shown on the website:'],summary());
 if(mode==='book')extra.push('','Wants to book a visit online (sent the booking link).');
-if(offer)extra.push('Took the online booking offer: 10% off the guide price, booked before 31 January 2027.');
+if(offer&&mode==='book')extra.push('Took the online booking offer: 10% off the guide price, booked before 31 January 2027.');
 var note=f.msg.value.trim();
 var d={t:T,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),postcode:f.postcode.value.trim().toUpperCase(),service:svcs().join(', '),
 message:(note?note+'\n\n':'')+extra.join('\n'),company:f.company.value,path:location.pathname||'/'};

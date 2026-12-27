@@ -134,7 +134,7 @@
 .qalt{display:block;margin:12px auto 0;background:none;border:0;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--txt);text-decoration:underline;text-underline-offset:3px}
 .qbook{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;padding:15px 24px;border-radius:12px}
 .qbook[hidden]{display:none}
-.qoff{position:fixed;inset:0;z-index:200;background:rgba(15,15,14,.55);display:grid;place-items:center;padding:18px}
+.qoff{position:fixed;inset:0;z-index:1000;background:rgba(15,15,14,.55);display:grid;place-items:center;padding:18px}
 .qoff[hidden]{display:none}
 .qoffb{position:relative;background:#fff;color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:30px 26px 22px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:qin .35s var(--ease)}
 .qoffb h3{margin:8px 0 10px;font-weight:800;font-size:26px;line-height:1.1;text-transform:uppercase;font-variation-settings:'wdth' 85}
@@ -142,3 +142,6 @@
 .qoffb .qgo{margin:0 auto;width:100%}
 .qoffb small{display:block;margin-top:12px;font-size:12px;color:var(--txt)}
 .qoffx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--txt)}
+
+/* the drone pop-up is invisible when not .on but still caught taps over the form on phones */
+.pop:not(.on){pointer-events:none}
