@@ -2,7 +2,7 @@
  "version": "2026-12-10",
  "indexnow": "c23bb1cf555a5f8669d41f408f894c26",
  "lastmod": {
-  "/": "2026-12-25",
+  "/": "2026-12-27",
   "/roof-cleaning-bolton/": "2026-12-16",
   "/render-cleaning-bolton/": "2026-12-26",
   "/driveway-cleaning-bolton/": "2026-12-23",
@@ -3509,6 +3509,11 @@
    "path": "/",
    "find": "<li><b>Window clean, with any gutter clean</b><span>Free</span></li>\n",
    "replace": ""
+  },
+  {
+   "path": "/",
+   "find": "<li><a href='/exterior-cleaning-cheshire/'>Cheshire</a></li></ul></div></div><div class='legal'>",
+   "replace": "<li><a href='/exterior-cleaning-cheshire/'>Cheshire</a></li></ul></div><div><b style='display:block;margin-bottom:6px'>Local services</b><ul style='list-style:none;margin:0;padding:0;display:grid;gap:4px'><li><a href='/roof-cleaning-horwich/'>Roof cleaning in Horwich</a></li><li><a href='/render-cleaning-horwich/'>Render cleaning in Horwich</a></li><li><a href='/driveway-cleaning-horwich/'>Driveway cleaning in Horwich</a></li><li><a href='/roof-cleaning-westhoughton/'>Roof cleaning in Westhoughton</a></li><li><a href='/render-cleaning-westhoughton/'>Render cleaning in Westhoughton</a></li><li><a href='/driveway-cleaning-westhoughton/'>Driveway cleaning in Westhoughton</a></li></ul></div></div><div class='legal'>"
   }
  ]
 }
