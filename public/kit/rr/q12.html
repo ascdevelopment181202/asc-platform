@@ -1,12 +1,12 @@
 <div class='qx rv d2' id='quote'>
 <form id='qf' novalidate>
-<div class='qhead'><div><span class='qk'>Free quote &middot; 60 seconds</span><h3>Get your free quote</h3></div><div class='qstep' aria-live='polite'>Step <b id='qn'>1</b> of 4</div></div>
+<div class='qhead'><div><span class='qk'>Free quote &middot; 60 seconds</span><h3>Get your free quote</h3></div><div class='qstep' aria-live='polite'>Step <b id='qn'>1</b> of 5</div></div>
 <div class='qbar' aria-hidden='true'><i id='qbar'></i></div>
 
 <fieldset class='qs on' data-s='1'>
 <legend>What needs cleaning? <small>Tap all that apply</small></legend>
 <div class='tiles'>
-<label class='tile'><input type='checkbox' name='svc' value='Roof cleaning'><span class='ti'><svg viewBox='0 0 32 32'><path d='M3 16 16 5l13 11'/><path d='M7 13v14h18V13'/><path d='M13 27v-7h6v7'/></svg></span><b>Roof</b><small>Moss removal and treatment</small></label>
+<label class='tile'><input type='checkbox' name='svc' value='Roof cleaning'><span class='ti'><svg viewBox='0 0 32 32'><path d='M3 16 16 5l13 11'/><path d='M7 13v14h18V13'/><path d='M13 27v-7h6v7'/></svg></span><b>Roof</b><small>Moss wash or full roof clean</small></label>
 <label class='tile'><input type='checkbox' name='svc' value='Render cleaning'><span class='ti'><svg viewBox='0 0 32 32'><rect x='5' y='6' width='22' height='20' rx='1'/><path d='M5 13h22M5 20h22M12 6v7M20 13v7M14 20v6'/></svg></span><b>Render</b><small>Soft wash, K-Rend, silicone</small></label>
 <label class='tile'><input type='checkbox' name='svc' value='Driveway cleaning'><span class='ti'><svg viewBox='0 0 32 32'><path d='M11 4 6 28M21 4l5 24'/><path d='M16 6v4M16 14v4M16 22v4'/></svg></span><b>Driveway</b><small>Block paving, tarmac, resin</small></label>
 <label class='tile'><input type='checkbox' name='svc' value='Patio cleaning'><span class='ti'><svg viewBox='0 0 32 32'><rect x='5' y='5' width='22' height='22' rx='1'/><path d='M5 16h22M16 5v22M5 10.5h11M16 21.5h11'/></svg></span><b>Patio</b><small>Slabs, Indian stone, porcelain</small></label>
@@ -43,6 +43,16 @@
 </fieldset>
 
 <fieldset class='qs' data-s='3'>
+<legend>Your guide price <small>From what you picked. Paul confirms the final price before any work starts.</small></legend>
+<div class='qprice' id='qprice' aria-live='polite'></div>
+<div id='qaddw'><div class='qlab'>Add to the same visit?</div><div class='qadd' id='qadd'></div></div>
+<div class='qtot' id='qtot'></div>
+<p class='qsmall'>Guide prices, subject to inspection. Free written quote, normally within one working day.</p>
+<div class='qnav'><button type='button' class='qback' data-go='back'>Back</button><button type='button' class='qgo' data-go='book'>Book a visit<svg viewBox='0 0 20 20'><path d='M4 10h12M11 5l5 5-5 5'/></svg></button></div>
+<button type='button' class='qalt' data-go='next'>Or send photos for a fixed price</button>
+</fieldset>
+
+<fieldset class='qs' data-s='4'>
 <legend>Show us the job <small>Photos get you a faster, more accurate price</small></legend>
 <label class='drop' id='qdrop'><input type='file' name='photos' accept='image/*' multiple><svg viewBox='0 0 32 32'><path d='M4 10a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z'/><circle cx='16' cy='17' r='5'/></svg><b>Add photos</b><small>Take them now or choose from your phone. Up to 4.</small></label>
 <div class='thumbs' id='qthumbs'></div>
@@ -50,7 +60,7 @@
 <div class='qnav'><button type='button' class='qback' data-go='back'>Back</button><button type='button' class='qgo' data-go='next'><span data-lbl>Skip photos</span><svg viewBox='0 0 20 20'><path d='M4 10h12M11 5l5 5-5 5'/></svg></button></div>
 </fieldset>
 
-<fieldset class='qs' data-s='4'>
+<fieldset class='qs' data-s='5'>
 <legend>Where should we send your quote?</legend>
 <div class='two'>
 <label class='qf'><span class='qlab'>Your name</span><input name='name' autocomplete='name' placeholder='First and last name'></label>
@@ -78,9 +88,11 @@
 <li><b>Today</b>Paul looks over the job<span id='qdph'> and your photos</span>.</li>
 <li><b>Within one working day</b>Your free written quote.</li>
 </ol>
-<div class='qdbtns'><a class='qwa2' data-wa href='https://wa.me/447549064190' target='_blank' rel='noopener'><svg viewBox='0 0 24 24'><path d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z'/></svg>Send more photos on WhatsApp</a><a class='qcall' href='tel:07549064190'>Or call 07549 064190</a></div>
+<div class='qdbtns'><a class='qbook' id='qbook' href='https://app.ascdev.tech/b/ac67c38a8602e85d' target='_blank' rel='noopener' hidden>Pick your day and time</a><a class='qwa2' data-wa href='https://wa.me/447549064190' target='_blank' rel='noopener'><svg viewBox='0 0 24 24'><path d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z'/></svg>Send more photos on WhatsApp</a><a class='qcall' href='tel:07549064190'>Or call 07549 064190</a></div>
 </div>
 </form>
-<ul class='qtrust'><li>Free, no obligation</li><li>&pound;5m public liability</li><li>Director-led, Paul on every job</li></ul>
+<div class='qoff' id='qoff' hidden role='dialog' aria-modal='true' aria-labelledby='qofh'><div class='qoffb'><button type='button' class='qoffx' id='qofx' aria-label='Close'>&times;</button><span class='qk'>Before you go</span><h3 id='qofh'>Book online and get 10% off</h3><p id='qofp'>Book your visit online before 31 January 2027 and we will take 10% off your guide price.</p><button type='button' class='qgo' id='qofgo'>Book with 10% off</button><button type='button' class='qalt' id='qofno'>No thanks</button><small>Online bookings made through this form before 31 January 2027. Prices subject to inspection.</small></div></div>
+
+<ul class='qtrust'><li>Free, no obligation</li><li>&pound;5m public liability</li><li>Director-led by Paul Dorning</li></ul>
 </div>
 <form id='qform' hidden aria-hidden='true'><div id='chips'></div></form>
