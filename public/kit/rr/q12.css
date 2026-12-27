@@ -110,23 +110,26 @@
 
 /* ---- instant guide price, add-ons, online booking offer (27 Dec 2026) ---- */
 .qprice{border:1.5px solid var(--hair);border-radius:16px;overflow:hidden}
-.ql{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:13px 16px;border-top:1px solid var(--hair);font-size:15px}
+.ql{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 16px;border-top:1px solid var(--hair);font-size:15px}
 .ql:first-child{border-top:0}
-.ql span{font-weight:600;line-height:1.35}
-.ql small{display:block;font-weight:400;font-size:12.5px;color:var(--txt);margin-top:3px}
-.ql b{white-space:nowrap;font-size:15.5px}
+.ql span{font-weight:600;line-height:1.3;min-width:0}
+.ql small{display:block;font-weight:400;font-size:12.5px;color:var(--txt);margin-top:2px;line-height:1.35}
+.ql b{white-space:nowrap;font-size:15px;flex:none}
 #qaddw .qlab{margin-top:18px}
-.qadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.qadd label{position:relative;cursor:pointer}
+.qadd{display:grid;gap:6px}
+.qadd label{position:relative;cursor:pointer;display:block}
 .qadd input{position:absolute;opacity:0;pointer-events:none}
-.qadd span{display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 36px;border:1.5px solid var(--hair);border-radius:12px;font-size:14px;line-height:1.3;transition:border-color .2s,background .2s;position:relative}
-.qadd span::before{content:'';position:absolute;left:12px;top:13px;width:14px;height:14px;border:1.5px solid #bdb5a6;border-radius:4px;background:#fff}
-.qadd i{font-style:normal;color:var(--txt);font-size:12.5px}
+.qadd span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px 11px 40px;border:1.5px solid var(--hair);border-radius:12px;font-size:14.5px;line-height:1.25;transition:border-color .2s,background .2s;position:relative}
+.qadd span::before{content:'';position:absolute;left:14px;top:50%;margin-top:-8px;width:16px;height:16px;border:1.5px solid #bdb5a6;border-radius:4px;background:#fff}
+.qadd b{font-weight:600}
+.qadd i{font-style:normal;color:var(--txt);font-size:14px;white-space:nowrap}
 .qadd input:checked+span{border-color:var(--ink);background:var(--bone)}
 .qadd input:checked+span::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.qadd input:checked+span i{color:var(--ink);font-weight:600}
 .qadd input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
-.qtot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff}
-.qtot span{font-size:14.5px}.qtot b{font-size:22px;font-weight:800;white-space:nowrap}
+.qtot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff}
+.qtot span{font-size:14.5px;line-height:1.25}.qtot small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.qtot b{font-size:22px;font-weight:800;white-space:nowrap}
 .qsmall{font-size:12.5px;color:var(--txt);margin:10px 0 0}
 .qalt{display:block;margin:12px auto 0;background:none;border:0;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--txt);text-decoration:underline;text-underline-offset:3px}
 .qbook{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;padding:15px 24px;border-radius:12px}
@@ -139,4 +142,3 @@
 .qoffb .qgo{margin:0 auto;width:100%}
 .qoffb small{display:block;margin-top:12px;font-size:12px;color:var(--txt)}
 .qoffx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--txt)}
-@media (max-width:520px){.qadd{grid-template-columns:1fr}}
