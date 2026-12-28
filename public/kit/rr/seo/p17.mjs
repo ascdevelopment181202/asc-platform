@@ -342,3 +342,103 @@ let n595 = 0;
 for (const f of ['public/index.html', 'public/a.js', 'public/q.js']) if (/£595/.test(fs.readFileSync(f, 'utf8'))) throw new Error('p17 part 2: £595 left in ' + f);
 if (/class='hat'|id='snow'|class='bulbs'|10% off/.test(fs.readFileSync('public/index.html', 'utf8'))) throw new Error('p17 part 2: Christmas markup or 10% offer text left');
 console.log('p17 part 2: New Year theme, 30 roofs in 30 days, £495 in ' + n595 + ' files, booking Thu and Fri, new photos');
+
+// ---- Part 3: 'Watch us work' (Ayush, 28 Dec 2026). Seven new clips w1 to w7, cut from the finished reels and Paul's 4K
+// drone footage, replace the old low-resolution reel1 to reel7.
+for (const [name, out, sha] of [
+ [
+  "w1.mp4",
+  "public/m/w1.mp4",
+  "091d884fd635f6da1106951489748574a7d31be25a9159a115b0c031d9c6f78e"
+ ],
+ [
+  "w1.jpg",
+  "public/m/w1.jpg",
+  "0a19e183b3e547b1bb50d219945cca24dd547b1c4e3d6eb2b1e4560d16df28b3"
+ ],
+ [
+  "w2.mp4",
+  "public/m/w2.mp4",
+  "a38ccd663e3c92f2298497f7ad8848bb5e323dd7a7c9204432ffc6f77c3ce23c"
+ ],
+ [
+  "w2.jpg",
+  "public/m/w2.jpg",
+  "b56e1fcba6efc163f034c923f212ae49f123e22288b0fe08819ebb389943b95a"
+ ],
+ [
+  "w3.mp4",
+  "public/m/w3.mp4",
+  "56c04d31dbcdfa0daeba15766a4c5a7f1d8dcf9867943da8deeccb8731b8894e"
+ ],
+ [
+  "w3.jpg",
+  "public/m/w3.jpg",
+  "76ceb0c80fb0cb5d2a73ef859a29cb22f6e5e12dbf38b13ed9bfba451b8f7b02"
+ ],
+ [
+  "w4.mp4",
+  "public/m/w4.mp4",
+  "a14e5b23cd0d3b54e0611a48311cab7579d087d652ebe5a30d93a63458b2e047"
+ ],
+ [
+  "w4.jpg",
+  "public/m/w4.jpg",
+  "51cd887da577fb1b29f8ed833fc37b949f29d85e7a1fc2e61976da685b5e831b"
+ ],
+ [
+  "w5.mp4",
+  "public/m/w5.mp4",
+  "f23c25891aee0911bfa7b6729f26cfb1c390501c79cc3110ad06aa39ae98f535"
+ ],
+ [
+  "w5.jpg",
+  "public/m/w5.jpg",
+  "1f5b873ca9dc2cff58cd15df5498415994660303d7158e29aa7bba1b671050b7"
+ ],
+ [
+  "w6.mp4",
+  "public/m/w6.mp4",
+  "63f624f8c36b16dd3cab9dcaeb5077929451622e224336955a56a4da76018eea"
+ ],
+ [
+  "w6.jpg",
+  "public/m/w6.jpg",
+  "7a85351ba6f0114fc53b8a8e01d690a4e826e4548f106aa2f7a29ae0afeafb6d"
+ ],
+ [
+  "w7.mp4",
+  "public/m/w7.mp4",
+  "3a2c73eed4724d6f452e6daf9082ebb0ed46baf4b8e82d4d5bc650cf1a99fcc2"
+ ],
+ [
+  "w7.jpg",
+  "public/m/w7.jpg",
+  "de16f4c42960e9bc648a9b5c2bffc591b6944f804dc80fbb0c4ae3b52a07ad4a"
+ ]
+]) {
+  let ok = false;
+  for (let i = 0; i < 6 && !ok; i++) {
+    try {
+      const r = await fetch(SRC + name, { cache: 'no-store' });
+      if (r.ok) {
+        const b = Buffer.from(await r.arrayBuffer());
+        if (crypto.createHash('sha256').update(b).digest('hex') === sha) { fs.writeFileSync(out, b); ok = true; }
+      }
+    } catch (e) {}
+    if (!ok) await new Promise((s) => setTimeout(s, 4000));
+  }
+  if (!ok) throw new Error('p17: could not get ' + name);
+}
+swap('public/a.js', [
+ [
+  "var RD=[['Roof moss','Moss lifted from a garden building'],['Roof clean','Roof cleaning from the tower'],['Porch roof','Moss removal by pole'],['Stonework','Stone cills brought back'],['On site','Kitted out for every surface'],['Roof clean','Safe access, every time'],['The van','Arriving on site']];",
+  "var RD=[['Roof clean','Steam lifting moss off slate'],['Stone path','A stone path coming back'],['Drone footage','Moss on a garage roof, from above'],['Gutters','Camera and vacuum in the gutter'],['Same roof','Half done, half to go'],['On site','What turns up at your house'],['Biocide','The last step of a full roof clean']];"
+ ],
+ [
+  "poster='/m/reel${i+1}.jpg'><source src='/m/reel${i+1}.mp4'",
+  "poster='/m/w${i+1}.jpg'><source src='/m/w${i+1}.mp4'"
+ ]
+]);
+for (let n = 1; n <= 7; n++) for (const x of ['mp4', 'jpg']) fs.rmSync(`public/m/reel${n}.${x}`, { force: true });
+console.log('p17 part 3: Watch us work, 7 new clips');
