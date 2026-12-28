@@ -442,3 +442,450 @@ swap('public/a.js', [
 ]);
 for (let n = 1; n <= 7; n++) for (const x of ['mp4', 'jpg']) fs.rmSync(`public/m/reel${n}.${x}`, { force: true });
 console.log('p17 part 3: Watch us work, 7 new clips');
+
+// ---- Part 4 (Ayush, 28 Dec 2026): gallery rebuilt from the shoot-day originals and high-resolution job photos (g1 to g24),
+// nine before and afters lined up from job photos and drone frames (ba-*), booking any open day inside the form.
+for (const [name, out, sha] of [
+ [
+  "g1.webp",
+  "public/m/g1.webp",
+  "d36c439613af1e5f995c3ea17fbdd57596d75b07a6f0554d7cb79d708d511ad2"
+ ],
+ [
+  "g1s.webp",
+  "public/m/g1s.webp",
+  "30983ae5154fb2845738d3eaf5aaf030178576778aca1b32233bd38ae508d94f"
+ ],
+ [
+  "g2.webp",
+  "public/m/g2.webp",
+  "06927e521f91d99e0b6684e46dc3fe71c2e5b18a0f013dd4dc513283881b644f"
+ ],
+ [
+  "g2s.webp",
+  "public/m/g2s.webp",
+  "88dd190d85044228538deffe4db5e2f566f8a1850271e626aaa94ae5bb93611c"
+ ],
+ [
+  "g3.webp",
+  "public/m/g3.webp",
+  "6bd5f2c1910e9db264cc6f52216585675b0930edcac144c5498f5b761ada7db4"
+ ],
+ [
+  "g3s.webp",
+  "public/m/g3s.webp",
+  "1d626c66d04d9299443599e386427c6f4e2d59a20082dd6491a6255920d62468"
+ ],
+ [
+  "g4.webp",
+  "public/m/g4.webp",
+  "b28631140f1bb741a37d4032c72db45dcb4c68fbeedd432514e055e1b24a8852"
+ ],
+ [
+  "g4s.webp",
+  "public/m/g4s.webp",
+  "0d3d7e8a157c2fa1963ab2be059aeba747ba6063c06f1a9e4600a22b99a5bede"
+ ],
+ [
+  "g5.webp",
+  "public/m/g5.webp",
+  "804acaad21305ab7d31f23a644ed4fd42a4b003434aa088a50a4050909b46a23"
+ ],
+ [
+  "g5s.webp",
+  "public/m/g5s.webp",
+  "b97125cbd32da337bc13364acd39fbfc80e7dba20d9a8495cf427f8bc052f3c9"
+ ],
+ [
+  "g6.webp",
+  "public/m/g6.webp",
+  "b23a8c9671c55c925a743b3805012d2104be54433d73d687c396ee6469bed5d3"
+ ],
+ [
+  "g6s.webp",
+  "public/m/g6s.webp",
+  "35b72c49d9df7a220911f996944e74a54dd504859722db5168c2dde78e3a0aa6"
+ ],
+ [
+  "g7.webp",
+  "public/m/g7.webp",
+  "a06b268388ec32ca41ce6639e64b9400d71d8f472cb6314a8feb4d59e640e4b1"
+ ],
+ [
+  "g7s.webp",
+  "public/m/g7s.webp",
+  "14eedaf5896d959c262e707a02b63ef4869d8f4e1c94a72386c4275ea5c88e52"
+ ],
+ [
+  "g8.webp",
+  "public/m/g8.webp",
+  "e81f23cd0e878203c371e4b74c8f8c044eadb1ff7d95df37939189f6b748ccc0"
+ ],
+ [
+  "g8s.webp",
+  "public/m/g8s.webp",
+  "21ef91cee899e77b58c92986a5cfcbba8f986ebba78eb0eb13bee256cb4485b6"
+ ],
+ [
+  "g9.webp",
+  "public/m/g9.webp",
+  "ed7b95bfed2e9e36256d6f9790b2970ed58800d698244c1dc981da30191a76fd"
+ ],
+ [
+  "g9s.webp",
+  "public/m/g9s.webp",
+  "f9a7446e887ba5e55de49c8b07f6f77ad3d5716908e3c25d6d76da1d5c65f34c"
+ ],
+ [
+  "g10.webp",
+  "public/m/g10.webp",
+  "acd342f37f72366f5bb3a3a0a206703ef13b59ad71d14026c47d592a9b36ea3e"
+ ],
+ [
+  "g10s.webp",
+  "public/m/g10s.webp",
+  "445f705e8ea3e53afaca85d5eab172af729a45967aec5ddc639c75fcd1a013f5"
+ ],
+ [
+  "g11.webp",
+  "public/m/g11.webp",
+  "caa4f6b7cbb9cee65256e60dbb85bee530be8f85f04561eb27f5372cec3eb298"
+ ],
+ [
+  "g11s.webp",
+  "public/m/g11s.webp",
+  "eacf96b816e670a922de1468e530b089eaededc8ca9fbb9cdf5c3e86ebc294c8"
+ ],
+ [
+  "g12.webp",
+  "public/m/g12.webp",
+  "7a5258724e3f0b1a7c8fa2ad184bb823c80c40aa73ac2c6bc00fa9c1bd339ec4"
+ ],
+ [
+  "g12s.webp",
+  "public/m/g12s.webp",
+  "1155865b1dde5ae51ee4825b5f5e0e5db4314bac511e55be96934db3ed41024c"
+ ],
+ [
+  "g13.webp",
+  "public/m/g13.webp",
+  "472d6896898f586549da20c4780a39d25c9166b21f9ff3828434e34ee5b85bb3"
+ ],
+ [
+  "g13s.webp",
+  "public/m/g13s.webp",
+  "26d15ae696c2b2dd21733609ab216eb938a40d89802b0f3fbff75fa218086639"
+ ],
+ [
+  "g14.webp",
+  "public/m/g14.webp",
+  "cf3ed222e557f8894b35baed1a5e6e251854988e040d896e502c5250d83c240d"
+ ],
+ [
+  "g14s.webp",
+  "public/m/g14s.webp",
+  "12039ba77223636ae6b0322b0e244f65c11d734581151d556a1fb8499cce263f"
+ ],
+ [
+  "g15.webp",
+  "public/m/g15.webp",
+  "3f25e4abc7504402d3709a6e1304230e62464c65c9dbcf80d71b1dd2519917a2"
+ ],
+ [
+  "g15s.webp",
+  "public/m/g15s.webp",
+  "f7b2011e960407aba45c8905018e705111cb16725b02f985edfe0ae2ae3a1e73"
+ ],
+ [
+  "g16.webp",
+  "public/m/g16.webp",
+  "53e10bd71ce2e785ab1ae05ce2d11310c72612612cf100b115ff8554b31b4f61"
+ ],
+ [
+  "g16s.webp",
+  "public/m/g16s.webp",
+  "e854fd3d154fa451108173fe8d3b060eeb9d4edae587ccea7803e50422b0e15e"
+ ],
+ [
+  "g17.webp",
+  "public/m/g17.webp",
+  "1d37e4e5d001493b9194f4e45c8498fb39ddbd89c47d530da416bb5da97f88ce"
+ ],
+ [
+  "g17s.webp",
+  "public/m/g17s.webp",
+  "404b7646fffb0228a7689ea35b471ec77e2915312c8f99deec1958e7d9abba81"
+ ],
+ [
+  "g18.webp",
+  "public/m/g18.webp",
+  "77cae18a56f3d954c964fd2289cd8b0517f8008ced785ac062e7325e5bc5273b"
+ ],
+ [
+  "g18s.webp",
+  "public/m/g18s.webp",
+  "c749b12d0c684c7d9b85d58c3693f18feb985de7d7263d53015b922956f94d57"
+ ],
+ [
+  "g19.webp",
+  "public/m/g19.webp",
+  "5f8e8805f8d451464c75f469254b4e51da3d02f2b7bc2b76e5b280a20bbc121c"
+ ],
+ [
+  "g19s.webp",
+  "public/m/g19s.webp",
+  "7684ce0b2a1d6a63688c4eb65415ad7ac99b0202ce27c959c73b637d0792095a"
+ ],
+ [
+  "g20.webp",
+  "public/m/g20.webp",
+  "0bbf700e3f1e39f9a86c930396fa72b901024b654e36dae39faebb98f29242df"
+ ],
+ [
+  "g20s.webp",
+  "public/m/g20s.webp",
+  "0e71e083b4e84945b9ba32fe34b771d4f7e7fd1847d59d03bcc8664cd104e9aa"
+ ],
+ [
+  "g21.webp",
+  "public/m/g21.webp",
+  "5a296119cbb95ba9b69e5540a1da7047727417dc7ef4eb2322afdaebe500f698"
+ ],
+ [
+  "g21s.webp",
+  "public/m/g21s.webp",
+  "945e6589539f4ff06807cbb9d14052fe9a9e990d804ba3083c596a6ff6ba3685"
+ ],
+ [
+  "g22.webp",
+  "public/m/g22.webp",
+  "f9901ee76fa7db17df3af7c80fb212b1de24676ae32046ed7a36367a93945695"
+ ],
+ [
+  "g22s.webp",
+  "public/m/g22s.webp",
+  "282fc6274b4c3175f37c9a006ce676be6429f7925beef702cc806752486af8a5"
+ ],
+ [
+  "g23.webp",
+  "public/m/g23.webp",
+  "0cab0316ab1e250f6cb706a323d6923ba9d44294d978fb13b5be80a81ebcfc75"
+ ],
+ [
+  "g23s.webp",
+  "public/m/g23s.webp",
+  "0cfef0639d2ace117c74b83ed04bf0a1b1384090b1376f9e9f7b881a1e3556c4"
+ ],
+ [
+  "g24.webp",
+  "public/m/g24.webp",
+  "5376b5e50bd37a2d7dfe1f04e660d2d470c1f4f268287cf7d26c51f14dec97cc"
+ ],
+ [
+  "g24s.webp",
+  "public/m/g24s.webp",
+  "cf7898ae11c8dc2378d08b577075d4d760e7f4d4ce4e591e598b75af109ebb40"
+ ],
+ [
+  "ba-drone.webp",
+  "public/m/ba-drone.webp",
+  "b0f83bac4f76705b999aa576f1301d6afe5bcf057de9dfa71d36a2d5bfa059fd"
+ ],
+ [
+  "ba-drones.webp",
+  "public/m/ba-drones.webp",
+  "3180a60dcee30a02d0e4b32d77604dc313dbcebec3668fd0644a99158cb33ef1"
+ ],
+ [
+  "ba-stones.webp",
+  "public/m/ba-stones.webp",
+  "b18ac24fd47972a473569e495e639267a97339d7d984b8deb3805f36f3a40239"
+ ],
+ [
+  "ba-stoness.webp",
+  "public/m/ba-stoness.webp",
+  "54128787d30a30a17c1fc2038122526abe7afad999d8ee170435ab76c6d4cc63"
+ ],
+ [
+  "ba-garage.webp",
+  "public/m/ba-garage.webp",
+  "957d0388b3fbe1df428f4dd7131f0b723b0adc428a363b7db21661a9393a1c63"
+ ],
+ [
+  "ba-garages.webp",
+  "public/m/ba-garages.webp",
+  "a4f17719d713963212939beb7ce054fa292ef7ca33c2fddf82361dc8bcaf22db"
+ ],
+ [
+  "ba-water.webp",
+  "public/m/ba-water.webp",
+  "992707e9932f99e95174d0ecef3e3e3ad4ac35929e91929789b873bc5d3438e9"
+ ],
+ [
+  "ba-waters.webp",
+  "public/m/ba-waters.webp",
+  "e0518761ec20125ea6f66a6a6b65e7a7ef5765a582dedc2156a8dfc37a5d7faa"
+ ],
+ [
+  "ba-porch.webp",
+  "public/m/ba-porch.webp",
+  "b6bc26b4f12acfed200143ce3c144fe96dde6732508e850ce0e47ddbbb572d8f"
+ ],
+ [
+  "ba-porchs.webp",
+  "public/m/ba-porchs.webp",
+  "250696184aacd150a474e36514489ab89b7cd7876a86c983e4a706f8f63d4d74"
+ ],
+ [
+  "ba-patio.webp",
+  "public/m/ba-patio.webp",
+  "2b77cfb6a3c8ca2a0c9af011f9563813a78a56f7c88ec476b491c272acdd9782"
+ ],
+ [
+  "ba-patios.webp",
+  "public/m/ba-patios.webp",
+  "88b7232b51160c0927519b1ee5a2d7c318aa03b59cdd2d2c637f67de9369d9e3"
+ ],
+ [
+  "ba-brick.webp",
+  "public/m/ba-brick.webp",
+  "4eed6de1b592ff96faac652aa246cc4139294cc9ddbd4774bcf825589841c494"
+ ],
+ [
+  "ba-bricks.webp",
+  "public/m/ba-bricks.webp",
+  "cd5c3cbf63ed845ba8c14023e7b0c0fc22db155384c92d510344b1131697f940"
+ ],
+ [
+  "ba-tiles.webp",
+  "public/m/ba-tiles.webp",
+  "8dd7b5b815834da75fff73a27d8ae11c833ecbdf72560d222f133b9144ae4066"
+ ],
+ [
+  "ba-tiless.webp",
+  "public/m/ba-tiless.webp",
+  "5b29182f3400efefa2c2f4c88444be731a5eb97da3655e8902a9300c1726699c"
+ ],
+ [
+  "ba-edge.webp",
+  "public/m/ba-edge.webp",
+  "889af3b5466c39d12d06e737ddd974d922afc82b16aca045f3637a398ec7b0ea"
+ ],
+ [
+  "ba-edges.webp",
+  "public/m/ba-edges.webp",
+  "e2879f5057d30d2b75689df855ce9d4d9940c415408500bf97043cb407db9109"
+ ]
+]) {
+  let ok = false;
+  for (let i = 0; i < 6 && !ok; i++) {
+    try {
+      const r = await fetch(SRC + name, { cache: 'no-store' });
+      if (r.ok) {
+        const b = Buffer.from(await r.arrayBuffer());
+        if (crypto.createHash('sha256').update(b).digest('hex') === sha) { fs.writeFileSync(out, b); ok = true; }
+      }
+    } catch (e) {}
+    if (!ok) await new Promise((s) => setTimeout(s, 4000));
+  }
+  if (!ok) throw new Error('p17: could not get ' + name);
+}
+swap('public/a.js', [
+ [
+  "var GD=[[62,'roof','Low-pressure hot water roof clean on slate',.667],[64,'roof','Slate garage roof with moss, before',1.5],[63,'roof','Steam lifting moss from the slates',.667],[65,'roof','Slates part cleaned, moss lifting',.667],[66,'roof','Slate roof after cleaning',.667],[67,'roof','Treating a slate roof from above',.729],[1,'roof','Roof moss removal from a scaffold tower',1.365],[20,'patio','Slate and porcelain patio after cleaning',.75],[21,'patio','Slate patio, mid clean',.75],[22,'patio','Slate water feature after cleaning',.75],[0,'stone','Stone cills and canopy cleaned',.75],[8,'stone','Reaching the upper cills with a water-fed pole',.75],[60,'team','Paul Dorning, director, with the van',.75],[61,'team','The Refresh Revive van',.667],[68,'roof','Setting up the gutter vacuum',.667],[69,'roof','Clearing a gutter with the vacuum pole',.667],[15,'patio','Slate patio after cleaning',.75],[13,'patio','Water feature, before and after',1.506],[9,'stone','Stone cills and brickwork after cleaning',1.153],[2,'stone','Roofline and stone cills',.883],[16,'patio','Slate flags, mid clean',.75],[6,'patio','Slate flags, before and after',1.844],[17,'patio','Water feature, before and after',1.506],[70,'team','Window cleaning with a water-fed pole',.667],[71,'team','Setting up for a roof clean',.756],[5,'roof','Tiled canopy and gutter after cleaning',.75],[11,'stone','Stone cills restored',.75],[7,'patio','Patch test on a flagged path',.75],[56,'team','Fully equipped for every surface',1.333],[58,'team','On the road across the North West',1.333]];",
+  "var GD=[[1,'roof','Hot water lifting moss off slate',0.667],[2,'team','Paul Dorning with the van',1.467],[3,'patio','Porcelain and slate patio after cleaning',0.75],[4,'roof','Slate garage roof with moss, before',1.5],[5,'roof','The same slate roof after cleaning',0.607],[6,'gutter','Clearing a gutter with the vacuum pole',0.667],[7,'patio','Slate patio and stepping stones, finished',0.75],[8,'roof','Working along the ridge from the ground',0.667],[9,'team','Van open and hoses out',0.756],[10,'patio','Slate seating area after cleaning',0.75],[11,'gutter','High-reach gutter vacuum',0.667],[12,'roof','Checking the slates up close',0.762],[13,'patio','Porcelain stepping stones after cleaning',0.75],[14,'roof','Treating a slate roof',0.685],[15,'team','Water-fed pole in use',0.667],[16,'team','Set up on a cobbled drive',1.662],[17,'roof','Slates part cleaned, moss lifting',0.667],[18,'patio','Slate patio after cleaning',0.75],[19,'gutter','Camera fixed to the gutter pole',0.667],[20,'roof','Getting the surface cleaner ready',0.667],[21,'patio','Fire bowl patio after cleaning',0.75],[22,'roof','Reaching the ridge on the pole',0.667],[23,'gutter','Gutter vacuum ready to go',0.667],[24,'team','The Refresh Revive van',0.855]];"
+ ],
+ [
+  "data-full='/m/p${g[0]}.webp'",
+  "data-full='/m/g${g[0]}.webp'"
+ ],
+ [
+  "<img src='/m/p${g[0]}s.webp'",
+  "<img src='/m/g${g[0]}s.webp'"
+ ],
+ [
+  "var BB=[['Slate patio flags','p6.webp','p6s.webp'],['Slate water feature','p17.webp','p17s.webp']];",
+  "var BB=[['Slate roof, seen from the drone','ba-drone.webp','ba-drones.webp'],['Porcelain stepping stones','ba-stones.webp','ba-stoness.webp'],['Garage roof moss removal','ba-garage.webp','ba-garages.webp'],['Water feature and slate patio','ba-water.webp','ba-waters.webp'],['Porch roof moss removal','ba-porch.webp','ba-porchs.webp'],['Slate patio, half cleaned','ba-patio.webp','ba-patios.webp'],['Porch tiles and gutter','ba-brick.webp','ba-bricks.webp'],['Tiled roof, half cleaned','ba-tiles.webp','ba-tiless.webp'],['Grass cleared from the roof edge','ba-edge.webp','ba-edges.webp']];"
+ ]
+]);
+swap('public/index.html', [
+ [
+  "<button aria-pressed='false' data-f='stone'>Stonework</button>",
+  "<button aria-pressed='false' data-f='gutter'>Gutters</button>"
+ ],
+ [
+  "<p class='rv d2'>Photos taken on our own jobs, before we started and after we finished. Tap any result to view it larger.</p>",
+  "<p class='rv d2'>Our own jobs, before we started, part way through and after we finished. Tap any result to view it larger.</p>"
+ ],
+ [
+  "<p class='qbk'>Online booking is for Thursdays and Fridays. For Monday to Wednesday, call Paul on 07549 064190.</p>",
+  "<p class='qbk'>Pick a day and time that suits you, Monday to Saturday. Rather message? <a data-wa href='https://wa.me/447549064190' target='_blank' rel='noopener'>WhatsApp Paul</a>.</p>"
+ ],
+ [
+  "hidden>Pick a Thursday or Friday</a>",
+  "hidden>Pick your day and time</a>"
+ ],
+ [
+  "<div class='qdbtns'>",
+  "<div class='qpick' id='qpick' hidden aria-live='polite'></div>\n<div class='qdbtns'>"
+ ],
+ [
+  "</svg>Send more photos on WhatsApp</a>",
+  "</svg>Message us on WhatsApp</a>"
+ ],
+ [
+  "porcelain, cleaned, treated and re-sanded where needed.",
+  "porcelain, cleaned and treated so moss comes back slower. Joint re-sanding is an optional extra."
+ ]
+]);
+swap('public/q.js', [
+ [
+  "var bk=document.getElementById('qbook');bk.hidden=false;",
+  "if(sent)window.rrPick(d,extra);"
+ ],
+ [
+  "'<li><b>Now</b>Pick a Thursday or Friday for Paul to come out, using the button below. For Monday to Wednesday, call 07549 064190.</li><li><b>Today</b>Paul looks over your request and confirms the price.</li>'",
+  "'<li><b>Now</b>Pick a day and time for Paul to come out.</li><li><b>Today</b>Paul looks over your request and confirms the price.</li>'"
+ ],
+ [
+  "(sent the booking link)",
+  "(day and time picked in the form)"
+ ]
+]);
+fs.appendFileSync('public/q.js', "\n/* p17 part 4: pick a day and time inside the form (28 Dec 2026) */\nwindow.rrPick=function(d,extra){\nvar B='https://app.ascdev.tech/api/book',K='ac67c38a8602e85d',box=document.getElementById('qpick'),old=document.getElementById('qbook'),days=[],day=null,time=null;\nfunction el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}\nfunction fail(){box.hidden=true;old.hidden=false}\nfunction load(note){box.hidden=false;box.innerHTML='';box.appendChild(el('p','qpl','Finding free times...'));\nvar ct=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ct)ct.abort()},12000);\nfetch(B+'?t='+K,{signal:ct?ct.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);/* Paul reopens Mon 4 Jan 2027 */days=(j.days||[]).filter(function(x){return x.day>='2027-01-04'});if(!j.ok||!days.length)return fail();day=null;time=null;draw(note)},function(){clearTimeout(to);fail()})}\nfunction chips(list,cur,on){var w=el('div','qpc');list.forEach(function(x){var b=el('button','',x.label);b.type='button';b.setAttribute('aria-pressed',String(x===cur));b.onclick=function(){on(x)};w.appendChild(b)});return w}\nfunction draw(note){var a=box.querySelector('input'),keep=a?a.value:'';box.innerHTML='';\nif(note)box.appendChild(el('p','qpe',note));\nbox.appendChild(el('p','qph','Pick a day'));box.appendChild(chips(days,day,function(x){day=x;time=null;draw()}));\nif(day){box.appendChild(el('p','qph','Pick a time'));box.appendChild(chips(day.times,time,function(x){time=x;draw();var i=box.querySelector('input');if(i&&!i.value)i.focus({preventScroll:true})}))}\nif(time){var l=el('label','qpa','House number and street'),i=el('input');i.type='text';i.autocomplete='street-address';i.value=keep;i.maxLength=200;l.appendChild(i);box.appendChild(l);\nvar er=el('p','qpe');er.hidden=true;i.oninput=function(){er.hidden=true};er.setAttribute('role','alert');box.appendChild(er);\nvar go=el('button','qbook','Confirm '+day.label+' at '+time.label);go.type='button';box.appendChild(go);\ngo.onclick=function(){if(!i.value.trim()){er.textContent='Add your house number and street so Paul can find you.';er.hidden=false;i.focus();return}\ngo.disabled=true;go.textContent='Booking...';\nfetch(B,{method:'POST',body:JSON.stringify({t:K,day:day.day,time:time.time,name:d.name,phone:d.phone,email:d.email,address:i.value.trim()+(d.postcode?', '+d.postcode:''),what:(d.service||'Website booking')+'\\n'+d.message})}).then(function(r){return r.json()}).then(function(j){\nif(j.ok){box.innerHTML='';box.className='qpick ok';box.appendChild(el('p','qph','You are booked in'));box.appendChild(el('p','qpw',j.when||day.label+' at '+time.label));box.appendChild(el('p','qpl','We have sent you a text to confirm. Reply to it if you need to change anything.'));var nx=document.querySelector('#qdone .next');if(nx)nx.style.display='none';box.scrollIntoView({behavior:'smooth',block:'center'});return}\nif(j.code==='taken')return load(j.error);er.textContent=j.error||'That did not go through. Please try again or message us on WhatsApp.';er.hidden=false;go.disabled=false;go.textContent='Try again'},function(){er.textContent='That did not go through. Please try again or message us on WhatsApp.';er.hidden=false;go.disabled=false;go.textContent='Try again'})}}}\nload()};\n");
+fs.appendFileSync('public/s.css', "\n/* p17 part 4: booking inside the form */\n.qbk a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}.qpick{margin:4px 0 20px;padding:18px;border:1.5px solid var(--line);border-radius:16px;text-align:left;background:#fff}.qpick[hidden]{display:none}.qpick p{margin:0}.qpick .qph{font-weight:800;font-size:16px;margin:0 0 10px}.qpick .qpc+.qph{margin-top:18px}.qpc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.qpc button{min-height:46px;padding:8px 4px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 14.5px/1.2 var(--sans);cursor:pointer}.qpc button:hover{border-color:var(--ink)}.qpc button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.qpa{display:block;margin-top:18px;font-weight:700;font-size:15px}.qpa input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:14px;border:1.5px solid var(--line);border-radius:12px;font:500 16px var(--sans);background:#fff;color:var(--ink)}.qpick .qbook{width:100%;margin-top:14px;border:0;font:700 16px var(--sans);cursor:pointer}.qpick .qbook:disabled{opacity:.6}.qpick .qpe{color:#a51c27;font-weight:600;font-size:14.5px;margin:12px 0}.qpick .qpl{color:var(--txt);font-size:14.5px}.qpick.ok{text-align:center;border-color:#1f9d55}.qpick .qpw{font-weight:800;font-size:20px;margin-bottom:8px}#ba2 span{font-weight:700}@media(min-width:900px){#ba2{grid-template-columns:repeat(3,1fr)!important}}\n");
+if (/Thursday/.test(fs.readFileSync('public/index.html', 'utf8') + fs.readFileSync('public/q.js', 'utf8'))) throw new Error('p17 part 4: old booking day wording left');
+// Paul, 28 Dec 2026: gutters and roofs ahead of driveways until spring (end of March 2027), and joint re-sanding is an
+// optional extra, not part of 'from £150'. To put driveways back in spring, change ORDER, the tile move and the menu move.
+{
+  let t = fs.readFileSync('public/a.js', 'utf8');
+  const m = t.match(/var SV=(\[\[[\s\S]*?\]\]);/);
+  if (!m) throw new Error('p17 part 4: services list not found');
+  const sv = m[1].replace('cleaned, treated and re-sanded where needed.', 'cleaned and treated so moss comes back slower. Joint re-sanding is an optional extra.');
+  if (sv === m[1]) throw new Error('p17 part 4: driveway card wording not found');
+  const rows = sv.slice(1, -1).split(/(?<=\]),(?=\[)/);
+  const ORDER = ['Roof cleaning', 'Gutters', 'Render', 'Driveways', 'Windows', 'Commercial'];
+  const out = ORDER.map((k) => rows.find((r) => r.startsWith(`['${k}`)));
+  if (rows.length !== ORDER.length || out.some((r) => !r)) throw new Error('p17 part 4: services order');
+  fs.writeFileSync('public/a.js', t.replace(m[0], () => `var SV=[${out.join(',')}];`));
+}
+{
+  let h = fs.readFileSync('public/index.html', 'utf8');
+  const move = (re, after) => {
+    const m = h.match(re);
+    if (!m) throw new Error('p17 part 4: could not find ' + re);
+    h = h.replace(m[0], () => '');
+    const n = h.match(after);
+    if (!n) throw new Error('p17 part 4: could not find ' + after);
+    h = h.replace(n[0], () => n[0] + m[0]);
+  };
+  move(/<label class='tile'><input type='checkbox' name='svc' value='Gutters, fascias and soffits'>[\s\S]*?<\/label>\s*/, /<label class='tile'><input type='checkbox' name='svc' value='Roof cleaning'>[\s\S]*?<\/label>\s*/);
+  move(/<li><a href='\/gutter-cleaning-bolton\/'>Gutter, fascia and soffit cleaning<\/a><\/li>/, /<li><a href='\/roof-cleaning-bolton\/'>Roof cleaning and moss removal<\/a><\/li>/);
+  fs.writeFileSync('public/index.html', h);
+}
+for (const f of fs.readdirSync('public', { recursive: true })) {
+  if (!/(\.html|a\.js|q\.js|llms\.txt)$/.test(f)) continue;
+  const t = fs.readFileSync('public/' + f, 'utf8').match(/(treated,? and re-sanded|joints? (are )?re-sanded|re-sand block paving joints)[^.<]*/i);
+  if (t) console.log('p17 part 4: check re-sanding wording in ' + f + ': ' + t[0]);
+}
+console.log('p17 part 4: new gallery, nine before and afters, booking inside the form');
