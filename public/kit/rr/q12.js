@@ -53,7 +53,7 @@ function biz(){var p=val('prop');return p==='Business premises'||p==='Flats or a
 function lines(){var s=svcs(),p=val('prop'),g=GUT[p],out=[],B=biz();
 s.forEach(function(v){var L=null;
 if(B&&v!=='Something else'){L={n:v,t:'Quoted individually'}}
-else if(v==='Roof cleaning')L={n:'Roof moss wash',t:'from '+gbp(595),a:595,from:1,note:'No biocide. The full roof clean adds a biocide and a 2-year guarantee (typical semi about '+gbp(795)+').'};
+else if(v==='Roof cleaning')L={n:'Roof moss wash',t:'from '+gbp(595),a:595,from:1,note:'No biocide. The full roof clean adds a biocide and a 2-year guarantee, and is quoted separately.'};
 else if(v==='Render cleaning')L={n:'Render soft washing',t:'from '+gbp(320),a:320,from:1};
 else if(v==='Driveway cleaning')L={n:'Driveway cleaning',t:'from '+gbp(150),a:150,from:1};
 else if(v==='Patio cleaning')L={n:'Patio cleaning',t:'from '+gbp(150),a:150,from:1};
