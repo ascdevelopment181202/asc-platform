@@ -28,6 +28,7 @@ export function blogSite(c: Client, cfg: SeoConfig, token: string): BlogSite {
   const towns = cfg.towns ?? [];
   return {
     business: cfg.facts?.businessName || clientLabel(c),
+    brand: b.brand,
     siteUrl,
     token,
     appUrl: env.appUrl,
@@ -89,6 +90,7 @@ export async function publishNextPost(clientId: string): Promise<string> {
       `It is ${month}.`,
       done.length ? `Already published (pick a clearly different topic and angle): ${done.map((d) => d.title).join(" | ")}` : "This is the first post.",
       nextTopic ? `Write about: ${nextTopic}` : "Pick the most useful topic for someone in the area thinking about one of these services this time of year.",
+      cfg.blog?.serviceLinks?.length ? `Service pages on this website: ${cfg.blog.serviceLinks.join(" | ")}. Link to the one that matches the topic once in the body, with natural link text, using its path as the href.` : "",
       `Length: 700 to 1000 words.`,
       `Return {"title": "under 65 characters, natural, includes a service and ideally a town", "description": "meta description, 140 to 155 characters", "topic": "two to five word topic label", "html": "the article body"}`,
     ].join("\n\n"),
