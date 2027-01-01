@@ -28,14 +28,6 @@
    "title": "Exterior Cleaning Bolton | Roofs & Render | Refresh Revive",
    "description": "Roof moss removal, render soft washing, driveway and gutter cleaning in Bolton. 5.0 on Google, £5m insured, free written quote within one working day."
   },
-  "/exterior-cleaning-horwich/": {
-   "title": "Exterior Cleaning in Horwich | Refresh Revive",
-   "description": "Roof moss removal, render soft washing, driveway and gutter cleaning in Horwich and BL6. 5.0 on Google, £5m insured, free written quote in one working day."
-  },
-  "/exterior-cleaning-westhoughton/": {
-   "title": "Exterior Cleaning in Westhoughton | Refresh Revive",
-   "description": "Roof moss removal, render soft washing, driveway and gutter cleaning in Westhoughton. 5.0 on Google, £5m insured, free written quote in one working day."
-  },
   "/exterior-cleaning-bury/": {
    "title": "Driveway and Exterior Cleaning in Bury | Refresh Revive",
    "description": "Driveway cleaning in Bury from £150 with hot water and a rotary cleaner, plus conservatory roofs, gutters, render and roofs. 5.0 on Google, free quote."
@@ -43,14 +35,6 @@
   "/exterior-cleaning-wigan/": {
    "title": "Roof and Exterior Cleaning in Wigan | Refresh Revive",
    "description": "Roof moss wash in Wigan from £495, or a full roof clean with hot water, biocide and a two-year moss guarantee. Driveways from £150. Free written quote."
-  },
-  "/exterior-cleaning-chorley/": {
-   "title": "Exterior and Conservatory Cleaning Chorley | Refresh Revive",
-   "description": "Conservatory roof cleaning in Chorley from £110 as an add-on, plus driveways from £150, gutters from £120, render and roofs. 5.0 on Google, free quote."
-  },
-  "/exterior-cleaning-cheshire/": {
-   "title": "Exterior Cleaning in Cheshire | Refresh Revive",
-   "description": "Roof, render, driveway and gutter cleaning in Wilmslow, Alderley Edge, Altrincham, Hale and Bowdon. 5.0 on Google, £5m insured, free written quote."
   }
  },
  "pages": [
@@ -2840,34 +2824,617 @@
     ]
    },
    "llms": "Window and conservatory cleaning in Bolton"
-  }
- ],
- "edits": [
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li><a href='/roof-cleaning-bolton/'>Roof cleaning and moss removal</a> from £450</li>",
-   "replace": "<li><a href='/roof-cleaning-horwich/'>Roof cleaning and moss removal in Horwich</a> from £450</li>"
   },
   {
    "path": "/exterior-cleaning-horwich/",
-   "find": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li>",
-   "replace": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li><li>Block paving driveways are cleaned and treated, with joint re-sanding as an optional extra, see <a href='/driveway-cleaning-horwich/'>driveway and patio cleaning in Horwich</a></li>"
+   "updated": "2027-01-04",
+   "title": "Exterior Cleaning in Horwich | Refresh Revive",
+   "description": "Exterior cleaning in Horwich for terraces, stone cottages and newer estates. Roofs, gutters, render and driveways. Based 5 miles away, free written quote.",
+   "crumbs": [
+    [
+     "Home",
+     "/"
+    ],
+    [
+     "Exterior cleaning in Horwich",
+     null
+    ]
+   ],
+   "h1": "Exterior cleaning in Horwich",
+   "lead": "Horwich homes sit close to the moors, so they stay wet for longer and the roof is usually the first thing to go green. We clean roofs, gutters, render, driveways and patios across Horwich and BL6 from our base in Bolton, about 5 miles away.",
+   "price": "",
+   "trust": [
+    "Director-led by Paul Dorning",
+    "5.0 on Google from 30 reviews",
+    "£5m public liability insurance",
+    "Free written quote, normally within one working day"
+   ],
+   "html": "\n<p class='btns' style='margin:22px 0 0'><a class='btn b1' href='/#contact'>Get a free quote</a><a class='call' href='tel:07549064190'>Call 07549 064190</a><a class='btn' style='border:1.5px solid var(--line)' href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20quote%20for%20my%20house%20in%20Horwich'>WhatsApp photos of your house</a></p>\n<h2>What we look at first, by type of house</h2>\n<h3>Brick terraces around the town centre and Loco Works</h3>\n<p>These streets were built for railway and mill families, mostly with slate roofs, and the front door is often close to the pavement. Moss builds up on the slope that faces away from the sun, drops into the gutter and blocks it. Because the gutter can run across several houses, next door may notice the overflow before you do. Start with the gutters and ask us to look at the roof on the same visit.</p>\n<h3>Stone cottages near Church Street</h3>\n<p>Old stone and pointing do not like high pressure. Green growth on stone walls, steps and flags needs a gentle method and a small test patch first. We will show you the result on a hidden corner before we do the rest.</p>\n<h3>Homes on the moor side</h3>\n<p>The closer you are to Winter Hill and Rivington, the more wind and rain the house takes. Look for thick moss on the north slope of the roof and green streaks on the gable end. If you only do one job, make it the <a href='/roof-cleaning-horwich/'>roof</a>.</p>\n<h3>Newer estates and Rivington Chase</h3>\n<p>Concrete tiles, block paving and through-coloured render are common on newer homes. The render and the drive tend to show green before the roof does. Render should be <a href='/render-cleaning-horwich/'>soft washed</a>, never blasted.</p>\n<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0'><img src='/m/g4.webp' alt='Slate garage roof with moss before cleaning' loading='lazy' style='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'><img src='/m/g5.webp' alt='The same slate roof after the moss was removed' loading='lazy' style='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'></div><p style='margin:8px 0 22px;font-size:.92em'>One of our own slate roofs, before and after. This one was not in Horwich.</p>\n<h2>The right order if several jobs need doing</h2>\n<ol class='how'><li><b>Roof.</b> Moss and dirty water come down, so this goes first.</li><li><b>Gutters.</b> A gutter clean is included free with our roof cleans.</li><li><b>Walls.</b> Render and stone are cleaned once nothing else is going to run down them.</li><li><b>Ground.</b> Drives, paths and patios go last.</li></ol>\n<h2>Prices in Horwich</h2>\n<p>The same as in Bolton, with no extra for travel: roof moss wash from £495 (no biocide), gutters from £120, one wall of render from £320 and driveways or patios from £150. You get the price in writing first.</p>\n<h2>More about each service</h2>\n<ul class='tick'><li><a href='/roof-cleaning-horwich/'>Roof cleaning and moss removal in Horwich</a></li><li><a href='/render-cleaning-horwich/'>Render cleaning in Horwich</a></li><li><a href='/driveway-cleaning-horwich/'>Driveway and patio cleaning in Horwich</a></li><li><a href='/gutter-cleaning-bolton/'>Gutter cleaning</a></li></ul>\n<h2>Nearby</h2>\n<p>We also work in Blackrod and Lostock, where we have cleared gutters, and in <a href='/exterior-cleaning-westhoughton/'>Westhoughton</a>.</p>\n",
+   "faqTitle": "Questions from Horwich",
+   "faq": [
+    {
+     "q": "Why does my Horwich roof go green before my friend's in Bolton?",
+     "a": "Height and shelter. Homes nearer the moors catch more rain and mist and dry out more slowly, and moss needs that damp to grow."
+    },
+    {
+     "q": "Can you work on a terrace with no side access?",
+     "a": "Usually, yes. We work from the ground with long poles where we can. Tell us how you get to the back and we will plan it with you."
+    },
+    {
+     "q": "Do you clean old stone?",
+     "a": "Yes, gently, and we test a small area first. We do not use high pressure on old stone or soft pointing."
+    },
+    {
+     "q": "Is there a travel charge?",
+     "a": "No. Horwich is about 5 miles from our base at Nelson Mill, and the prices are the same as in Bolton."
+    }
+   ],
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://www.refreshrevivecleaning.co.uk/#business",
+      "name": "Refresh Revive Exterior Cleaning",
+      "legalName": "Refresh Revive Exterior Cleaning Ltd",
+      "url": "https://www.refreshrevivecleaning.co.uk/",
+      "telephone": "+447549064190",
+      "email": "info@refreshrevivecleaning.co.uk",
+      "image": "https://www.refreshrevivecleaning.co.uk/m/hero.jpg",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "Unit 5, Nelson Mill, Gaskell Street",
+       "addressLocality": "Bolton",
+       "postalCode": "BL1 2QE",
+       "addressCountry": "GB"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 53.585261,
+       "longitude": -2.440043
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Horwich"
+       },
+       {
+        "@type": "City",
+        "name": "Blackrod"
+       },
+       {
+        "@type": "City",
+        "name": "Lostock"
+       },
+       {
+        "@type": "City",
+        "name": "Bolton"
+       }
+      ],
+      "priceRange": "From £120",
+      "sameAs": [
+       "https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning",
+       "https://find-and-update.company-information.service.gov.uk/company/16672313"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.refreshrevivecleaning.co.uk/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Exterior cleaning in Horwich",
+        "item": "https://www.refreshrevivecleaning.co.uk/exterior-cleaning-horwich/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Why does my Horwich roof go green before my friend's in Bolton?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Height and shelter. Homes nearer the moors catch more rain and mist and dry out more slowly, and moss needs that damp to grow."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Can you work on a terrace with no side access?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Usually, yes. We work from the ground with long poles where we can. Tell us how you get to the back and we will plan it with you."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Do you clean old stone?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes, gently, and we test a small area first. We do not use high pressure on old stone or soft pointing."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Is there a travel charge?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "No. Horwich is about 5 miles from our base at Nelson Mill, and the prices are the same as in Bolton."
+        }
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "path": "/exterior-cleaning-westhoughton/",
-   "find": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li>",
-   "replace": "<li>Gutters are cleared with a high-reach vacuum and filmed, so you can see every run</li><li>Block paving driveways are cleaned and treated, with joint re-sanding as an optional extra, see <a href='/driveway-cleaning-bolton/'>driveway and patio cleaning for Westhoughton homes</a></li>"
+   "updated": "2027-01-04",
+   "title": "Exterior Cleaning in Westhoughton | Refresh Revive",
+   "description": "Exterior cleaning in Westhoughton and BL5. Green drives, leaf-filled gutters, stained render and mossy roofs, sorted in one visit. Free written quote.",
+   "crumbs": [
+    [
+     "Home",
+     "/"
+    ],
+    [
+     "Exterior cleaning in Westhoughton",
+     null
+    ]
+   ],
+   "h1": "Exterior cleaning in Westhoughton",
+   "lead": "Westhoughton is a town of estates, with older terraces in the middle and trees and open fields around the edge. That mix means green block paving, leaves in gutters and tired render more than anything else. We sort all of it, from our base in Bolton about 5 miles away.",
+   "price": "",
+   "trust": [
+    "Director-led by Paul Dorning",
+    "5.0 on Google from 30 reviews",
+    "£5m public liability insurance",
+    "Free written quote, normally within one working day"
+   ],
+   "html": "\n<p class='btns' style='margin:22px 0 0'><a class='btn b1' href='/#contact'>Get a free quote</a><a class='call' href='tel:07549064190'>Call 07549 064190</a><a class='btn' style='border:1.5px solid var(--line)' href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20quote%20for%20my%20house%20in%20Westhoughton'>WhatsApp photos of your house</a></p>\n<h2>Five problems to look for on a Westhoughton home</h2>\n<ol class='how'>\n<li><b>Green, uneven block paving.</b> Most estate homes have a drive, and the joints hold soil and moss. Once moss lifts the sand out, blocks start to rock. See <a href='/driveway-cleaning-westhoughton/'>driveway cleaning in Westhoughton</a>.</li>\n<li><b>Gutters packed with leaves.</b> If you live near Hall Lee Bank Park, Cunningham Clough or Eatock Lodge, have them checked once the leaves are down. See <a href='/gutter-cleaning-bolton/'>how we clear gutters</a>.</li>\n<li><b>Render that has lost its colour.</b> Green on a shaded wall is algae, and it spreads. A low-pressure <a href='/render-cleaning-westhoughton/'>soft wash</a> lifts it without marking the finish.</li>\n<li><b>Moss on the back roof.</b> People notice the front. The back slope, facing trees or away from the sun, is often worse. See <a href='/roof-cleaning-westhoughton/'>roof cleaning in Westhoughton</a>.</li>\n<li><b>A cloudy conservatory roof.</b> Algae and leaf dirt settle in the ridges. We can wash it as an add-on, from £110, while we are there for another job.</li>\n</ol>\n<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0'><img src='/m/g13.webp' alt='Porcelain stepping stones after cleaning' loading='lazy' style='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'><img src='/m/g7.webp' alt='Slate patio and stepping stones after cleaning' loading='lazy' style='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'></div><p style='margin:8px 0 22px;font-size:.92em'>Our own patio work, after cleaning. Not in Westhoughton.</p>\n<h2>Older streets, newer estates</h2>\n<p>Around Market Street and in the older parts of Wingates and Daisy Hill you will find terraces and cottages from the coal and cotton days. Here we check the gutters, any painted render and the yard flags. Painted render needs extra care, because a pressure washer can take the paint off with the dirt.</p>\n<p>On the estates it is usually about keeping things tidy before they become a repair. Clearing moss from a drive costs far less than relaying it.</p>\n<h2>Getting several jobs done together</h2>\n<p>Many homes need two or three of these at once. Tell us everything that is bothering you and we will put it all in one written quote, with each job priced separately so you can choose.</p>\n<table style='width:100%;border-collapse:collapse;font-size:15px;margin:16px 0'><tbody>\n<tr><td style='padding:8px;border-bottom:1px solid var(--line)'>Driveway or patio</td><td style='padding:8px;border-bottom:1px solid var(--line)'>From £150</td></tr>\n<tr><td style='padding:8px;border-bottom:1px solid var(--line)'>Gutters</td><td style='padding:8px;border-bottom:1px solid var(--line)'>From £120</td></tr>\n<tr><td style='padding:8px;border-bottom:1px solid var(--line)'>Render, one wall</td><td style='padding:8px;border-bottom:1px solid var(--line)'>From £320</td></tr>\n<tr><td style='padding:8px'>Roof moss wash (no biocide)</td><td style='padding:8px'>From £495</td></tr></tbody></table>\n<p>Re-sanding block paving is an optional extra. There is no travel charge for BL5.</p>\n<h2>Where we cover</h2>\n<p>The town centre, Daisy Hill, Wingates, White Horse, Chequerbent, Hart Common, Over Hulton and Hunger Hill, and on to <a href='/exterior-cleaning-horwich/'>Horwich</a>.</p>\n",
+   "faqTitle": "Westhoughton questions",
+   "faq": [
+    {
+     "q": "My drive is only a few years old. Why is it green already?",
+     "a": "Shade and damp are enough. A north-facing drive, or one beside a hedge, can turn green within a couple of winters whatever its age."
+    },
+    {
+     "q": "Can you do the drive and gutters on the same day?",
+     "a": "Often, yes. It depends on the size of the drive and the weather. We will tell you on the quote."
+    },
+    {
+     "q": "Will you re-sand the blocks?",
+     "a": "We can. Re-sanding is an optional extra, so it is priced separately."
+    },
+    {
+     "q": "Do you cover Daisy Hill and Over Hulton?",
+     "a": "Yes, and the rest of BL5, at the same prices as Bolton."
+    }
+   ],
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://www.refreshrevivecleaning.co.uk/#business",
+      "name": "Refresh Revive Exterior Cleaning",
+      "legalName": "Refresh Revive Exterior Cleaning Ltd",
+      "url": "https://www.refreshrevivecleaning.co.uk/",
+      "telephone": "+447549064190",
+      "email": "info@refreshrevivecleaning.co.uk",
+      "image": "https://www.refreshrevivecleaning.co.uk/m/hero.jpg",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "Unit 5, Nelson Mill, Gaskell Street",
+       "addressLocality": "Bolton",
+       "postalCode": "BL1 2QE",
+       "addressCountry": "GB"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 53.585261,
+       "longitude": -2.440043
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Westhoughton"
+       },
+       {
+        "@type": "City",
+        "name": "Daisy Hill"
+       },
+       {
+        "@type": "City",
+        "name": "Wingates"
+       },
+       {
+        "@type": "City",
+        "name": "Over Hulton"
+       },
+       {
+        "@type": "City",
+        "name": "Bolton"
+       }
+      ],
+      "priceRange": "From £120",
+      "sameAs": [
+       "https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning",
+       "https://find-and-update.company-information.service.gov.uk/company/16672313"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.refreshrevivecleaning.co.uk/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Exterior cleaning in Westhoughton",
+        "item": "https://www.refreshrevivecleaning.co.uk/exterior-cleaning-westhoughton/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "My drive is only a few years old. Why is it green already?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Shade and damp are enough. A north-facing drive, or one beside a hedge, can turn green within a couple of winters whatever its age."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Can you do the drive and gutters on the same day?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Often, yes. It depends on the size of the drive and the weather. We will tell you on the quote."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Will you re-sand the blocks?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "We can. Re-sanding is an optional extra, so it is priced separately."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Do you cover Daisy Hill and Over Hulton?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes, and the rest of BL5, at the same prices as Bolton."
+        }
+       }
+      ]
+     }
+    ]
+   }
   },
   {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li><a href='/render-cleaning-bolton/'>Render soft washing</a> from ",
-   "replace": "<li><a href='/render-cleaning-horwich/'>Render cleaning and soft washing in Horwich</a> from "
+   "path": "/exterior-cleaning-chorley/",
+   "updated": "2027-01-04",
+   "title": "Exterior and Conservatory Cleaning Chorley | Refresh Revive",
+   "description": "Conservatory roofs, gutters, roofs, render and driveways cleaned in Chorley, Euxton and Buckshaw Village. Conservatories from £110 as an add-on. Free quote.",
+   "crumbs": [
+    [
+     "Home",
+     "/"
+    ],
+    [
+     "Exterior cleaning in Chorley",
+     null
+    ]
+   ],
+   "h1": "Exterior cleaning in Chorley",
+   "lead": "From stone terraces in the town to modern homes in Buckshaw Village, Chorley has houses that need very different care. We clean conservatories, gutters, roofs, render and driveways here, and we choose the method to suit what your house is made of.",
+   "price": "",
+   "trust": [
+    "Director-led by Paul Dorning",
+    "5.0 on Google from 30 reviews",
+    "£5m public liability insurance",
+    "Free written quote, normally within one working day"
+   ],
+   "html": "\n<p class='btns' style='margin:22px 0 0'><a class='btn b1' href='/#contact'>Get a free quote</a><a class='call' href='tel:07549064190'>Call 07549 064190</a><a class='btn' style='border:1.5px solid var(--line)' href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20quote%20for%20my%20house%20in%20Chorley'>WhatsApp photos of your house</a></p>\n<h2>Conservatory cleaning in Chorley</h2>\n<p>This is one of the jobs people here search for most. A conservatory roof catches whatever comes off the house above it, so moss, leaves and green algae collect in the ridges and block the light.</p>\n<p>We wash the roof panels back to clear, from £110 as an add-on to another job. Outside windows, frames and sills can be cleaned with pure water on a long pole, so no ladder has to lean on the glass. If the gutter above is full, have it cleared first or the dirt will be back on the panels after the next heavy rain. See <a href='/window-cleaning-bolton/'>window and conservatory cleaning</a>.</p>\n<div style='margin:20px 0'><img src='/m/p70.webp' alt='Water-fed pole cleaning a first-floor window from the ground' loading='lazy' style='width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'></div>\n<h2>In the town: brick and stone</h2>\n<p>The streets around the centre are mainly red brick, with some stone terraces and old weavers' cottages. The roofs here are often slate. Slate is strong but brittle, so it should never be jet washed or walked on carelessly. We take thick moss off by hand.</p>\n<p>Stone can hold green growth in its texture for years. It comes back well with low pressure and patience, and badly with a jet washer.</p>\n<h2>In Buckshaw Village and Euxton: newer homes</h2>\n<p>Buckshaw Village only dates from this century, so most roofs are still sound. The usual trouble is lower down: pale render turning green on the shaded side, block paving with moss in the joints, and gutters that nobody has looked in since the house was built.</p>\n<p>A small clean now is cheaper than a big one later. If your house is under ten years old, start by checking the gutters and the north-facing wall.</p>\n<h2>Towards Adlington and the moors</h2>\n<p>East and south of the town the ground rises and the weather gets wetter. Roof moss is the main problem here, and it ends up in the gutters. Our <a href='/roof-cleaning-bolton/'>roof cleans</a> include a free gutter clean for that reason.</p>\n<h2>What it costs</h2>\n<ul class='tick'><li>Conservatory roof: from £110, as an add-on</li><li><a href='/gutter-cleaning-bolton/'>Gutters</a>: from £120 terraced, £180 semi, £240 detached</li><li><a href='/driveway-cleaning-bolton/'>Driveway or patio</a>: from £150</li><li><a href='/render-cleaning-bolton/'>Render</a>: from £320 for one wall</li><li>Roof moss wash: from £495, with no biocide</li></ul>\n<p>We are about 9 miles away in Bolton and charge the same in Chorley. <a href='https://app.ascdev.tech/b/ac67c38a8602e85d'>Book a visit online</a> or send photos for a written quote.</p>\n",
+   "faqTitle": "Chorley questions",
+   "faq": [
+    {
+     "q": "Do you clean conservatories in Chorley?",
+     "a": "Yes. We wash conservatory roofs back to clear from £110 as an add-on, and clean the outside windows, frames and sills with pure water from a water-fed pole."
+    },
+    {
+     "q": "Can I book only a conservatory clean?",
+     "a": "The £110 price is for an add-on to another job. If that is all you need, send a photo and we will quote for it."
+    },
+    {
+     "q": "Do new-build homes in Buckshaw Village need their gutters cleaned?",
+     "a": "They can do. Grit from the tiles and leaves collect in new gutters too. If water drips over the edge in the rain, have them checked."
+    },
+    {
+     "q": "Is it safe to clean a slate roof?",
+     "a": "Yes, with the right method. We take moss off by hand and never jet wash slate."
+    }
+   ],
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://www.refreshrevivecleaning.co.uk/#business",
+      "name": "Refresh Revive Exterior Cleaning",
+      "legalName": "Refresh Revive Exterior Cleaning Ltd",
+      "url": "https://www.refreshrevivecleaning.co.uk/",
+      "telephone": "+447549064190",
+      "email": "info@refreshrevivecleaning.co.uk",
+      "image": "https://www.refreshrevivecleaning.co.uk/m/hero.jpg",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "Unit 5, Nelson Mill, Gaskell Street",
+       "addressLocality": "Bolton",
+       "postalCode": "BL1 2QE",
+       "addressCountry": "GB"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 53.585261,
+       "longitude": -2.440043
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Chorley"
+       },
+       {
+        "@type": "City",
+        "name": "Euxton"
+       },
+       {
+        "@type": "City",
+        "name": "Buckshaw Village"
+       },
+       {
+        "@type": "City",
+        "name": "Astley Village"
+       },
+       {
+        "@type": "City",
+        "name": "Adlington"
+       }
+      ],
+      "priceRange": "From £120",
+      "sameAs": [
+       "https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning",
+       "https://find-and-update.company-information.service.gov.uk/company/16672313"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.refreshrevivecleaning.co.uk/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Exterior cleaning in Chorley",
+        "item": "https://www.refreshrevivecleaning.co.uk/exterior-cleaning-chorley/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Do you clean conservatories in Chorley?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes. We wash conservatory roofs back to clear from £110 as an add-on, and clean the outside windows, frames and sills with pure water from a water-fed pole."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Can I book only a conservatory clean?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "The £110 price is for an add-on to another job. If that is all you need, send a photo and we will quote for it."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Do new-build homes in Buckshaw Village need their gutters cleaned?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "They can do. Grit from the tiles and leaves collect in new gutters too. If water drips over the edge in the rain, have them checked."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Is it safe to clean a slate roof?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes, with the right method. We take moss off by hand and never jet wash slate."
+        }
+       }
+      ]
+     }
+    ]
+   }
   },
   {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li><a href='/driveway-cleaning-bolton/'>Driveway and patio cleaning</a> from ",
-   "replace": "<li><a href='/driveway-cleaning-horwich/'>Driveway and patio cleaning in Horwich</a> from "
-  },
+   "path": "/exterior-cleaning-cheshire/",
+   "updated": "2027-01-04",
+   "title": "Exterior Cleaning in Cheshire | Refresh Revive",
+   "description": "Exterior cleaning for larger homes in Altrincham, Hale, Bowdon and Wilmslow. Roofs, render, stone and patios, planned as one project. Free written quote.",
+   "crumbs": [
+    [
+     "Home",
+     "/"
+    ],
+    [
+     "Exterior cleaning in Cheshire",
+     null
+    ]
+   ],
+   "h1": "Exterior cleaning in Cheshire",
+   "lead": "Altrincham, Hale and Bowdon have large, older houses, long drives and mature trees. The work is less about one dirty patch and more about looking after the whole property without damaging older materials. We plan it as one job, quote it in writing and travel from our base in Bolton, about 20 miles away by road.",
+   "price": "",
+   "trust": [
+    "Director-led by Paul Dorning",
+    "5.0 on Google from 30 reviews",
+    "£5m public liability insurance",
+    "Free written quote, normally within one working day"
+   ],
+   "html": "\n<p class='btns' style='margin:22px 0 0'><a class='btn b1' href='/#contact'>Get a free quote</a><a class='call' href='tel:07549064190'>Call 07549 064190</a><a class='btn' style='border:1.5px solid var(--line)' href='https://wa.me/447549064190?text=Hi%20Paul%2C%20I%27d%20like%20a%20quote%20for%20my%20house%20in%20Cheshire'>WhatsApp photos of your house</a></p>\n<h2>Bigger houses, older materials</h2>\n<p>Bowdon, The Devisdale and the streets around Hale station are conservation areas, and many of the houses in and around them are Victorian or Edwardian. That usually means slate or clay roofs, soft brick, sandstone around the windows and the original pointing.</p>\n<p>These are the materials a pressure washer ruins. So we start by working out what each surface is, test a small area, and use the lowest pressure that does the job. If your house is listed, check with your council before any work on the outside.</p>\n<h2>Living under mature trees</h2>\n<p>Trees are a big part of why people choose these roads. They also keep roofs in the shade, drop leaves into the valleys and gutters, and leave green film and sap on paving.</p>\n<ul class='tick'><li><b>Roof valleys</b> fill with leaves, which hold water against the slates</li><li><b>Long gutter runs</b> block in the middle, where you cannot see it from the ground</li><li><b>York stone, sandstone and porcelain</b> go green and slippery in the shade</li><li><b>Painted and rendered walls</b> pick up algae on the side nearest the trees</li></ul>\n<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0'><img src='/m/g10.webp' alt='Slate seating area after cleaning' loading='lazy' style='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'><img src='/m/g18.webp' alt='Slate patio after cleaning' loading='lazy' style='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block'></div><p style='margin:8px 0 22px;font-size:.92em'>Our own patio work, after cleaning. Not in Cheshire.</p>\n<h2>How we plan a larger property</h2>\n<ol class='how'><li><b>Photos first.</b> Send pictures of each side of the house, the roof from the garden and the drive.</li><li><b>One quote, priced by area.</b> Each surface has its own price, so you can do everything or start with the most urgent.</li><li><b>Top to bottom.</b> Roof, gutters, walls and glass, then the patio and drive.</li><li><b>Care with the garden.</b> Tell us about ponds, pets and prized plants before we start.</li><li><b>Proof at the end.</b> You get photos of the areas you cannot see from the ground.</li></ol>\n<h2>What it is likely to cost</h2>\n<p>Our starting prices are the same as in Bolton: <a href='/driveway-cleaning-bolton/'>drives and patios</a> from £150, <a href='/gutter-cleaning-bolton/'>gutters</a> from £240 for a detached house, <a href='/render-cleaning-bolton/'>render</a> from £320 for one wall and a <a href='/roof-cleaning-bolton/'>roof moss wash</a> from £495 with no biocide. A large house with a long drive will cost more than those starting prices, and the written quote will say exactly how much.</p>\n<h2>Where we cover</h2>\n<p>Altrincham, Hale and Bowdon, and further south to Wilmslow and Alderley Edge. Apartment blocks and managed properties are quoted separately: see <a href='/commercial-exterior-cleaning/'>commercial exterior cleaning</a>.</p>\n",
+   "faqTitle": "Questions from Cheshire homeowners",
+   "faq": [
+    {
+     "q": "Do you really travel from Bolton?",
+     "a": "Yes. It is about 20 miles by road, and our starting prices are the same as in Bolton."
+    },
+    {
+     "q": "Can you clean sandstone and York stone?",
+     "a": "Yes, at controlled pressure and after a test patch. Strong acids and high pressure can damage natural stone, so we avoid both."
+    },
+    {
+     "q": "Can you quote without visiting?",
+     "a": "Often we can give a guide from good photos. For larger or older houses we may want to see it before we confirm the price."
+    },
+    {
+     "q": "My house is in a conservation area. Does that matter?",
+     "a": "Gentle cleaning is usually fine, but rules vary. If your house is listed, ask the council's conservation team first."
+    }
+   ],
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://www.refreshrevivecleaning.co.uk/#business",
+      "name": "Refresh Revive Exterior Cleaning",
+      "legalName": "Refresh Revive Exterior Cleaning Ltd",
+      "url": "https://www.refreshrevivecleaning.co.uk/",
+      "telephone": "+447549064190",
+      "email": "info@refreshrevivecleaning.co.uk",
+      "image": "https://www.refreshrevivecleaning.co.uk/m/hero.jpg",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "Unit 5, Nelson Mill, Gaskell Street",
+       "addressLocality": "Bolton",
+       "postalCode": "BL1 2QE",
+       "addressCountry": "GB"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 53.585261,
+       "longitude": -2.440043
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Altrincham"
+       },
+       {
+        "@type": "City",
+        "name": "Hale"
+       },
+       {
+        "@type": "City",
+        "name": "Bowdon"
+       },
+       {
+        "@type": "City",
+        "name": "Wilmslow"
+       },
+       {
+        "@type": "City",
+        "name": "Alderley Edge"
+       }
+      ],
+      "priceRange": "From £120",
+      "sameAs": [
+       "https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning",
+       "https://find-and-update.company-information.service.gov.uk/company/16672313"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.refreshrevivecleaning.co.uk/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Exterior cleaning in Cheshire",
+        "item": "https://www.refreshrevivecleaning.co.uk/exterior-cleaning-cheshire/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Do you really travel from Bolton?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes. It is about 20 miles by road, and our starting prices are the same as in Bolton."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Can you clean sandstone and York stone?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Yes, at controlled pressure and after a test patch. Strong acids and high pressure can damage natural stone, so we avoid both."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Can you quote without visiting?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Often we can give a guide from good photos. For larger or older houses we may want to see it before we confirm the price."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "My house is in a conservation area. Does that matter?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Gentle cleaning is usually fine, but rules vary. If your house is listed, ask the council's conservation team first."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "edits": [
   {
    "path": "/roof-cleaning-bolton/",
    "find": "</style>",
@@ -2944,16 +3511,6 @@
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
   },
   {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<h2>Services in Westhoughton</h2><ul class='tick'><li><a href='/roof-cleaning-bolton/'>Roof cleaning and moss removal</a>",
-   "replace": "<h2>Services in Westhoughton</h2><ul class='tick'><li><a href='/roof-cleaning-westhoughton/'>Roof cleaning and moss removal in Westhoughton</a>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
-   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed, see <a href='/roof-cleaning-westhoughton/'>roof cleaning and moss removal in Westhoughton</a></li>"
-  },
-  {
    "path": "/driveway-cleaning-bolton/",
    "find": "</style>",
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
@@ -2979,46 +3536,6 @@
    "replace": "gutter clearing from "
   },
   {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter cleaning from "
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter clearing from "
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter cleaning from "
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter clearing from "
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter cleaning from "
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter clearing from "
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter cleaning from "
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "gutters and roofline from ",
-   "replace": "gutter clearing from "
-  },
-  {
    "path": "/exterior-cleaning-wigan/",
    "find": "gutters and roofline from ",
    "replace": "gutter cleaning from "
@@ -3034,26 +3551,6 @@
    "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
   },
   {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "Gutter, fascia and soffit cleaning</a> from ",
-   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "Gutter, fascia and soffit cleaning</a> from ",
-   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "Gutter, fascia and soffit cleaning</a> from ",
-   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "Gutter, fascia and soffit cleaning</a> from ",
-   "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
-  },
-  {
    "path": "/exterior-cleaning-wigan/",
    "find": "Gutter, fascia and soffit cleaning</a> from ",
    "replace": "Gutter clearing</a> (fascias and soffits quoted separately) from "
@@ -3062,21 +3559,6 @@
    "path": "/exterior-cleaning-bury/",
    "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
    "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide treatment for algae and lichen. With the full roof clean, if moss grows back within two years, we'll come back and remove it</li>"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
-   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide treatment for algae and lichen. With the full roof clean, if moss grows back within two years, we'll come back and remove it</li>"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
-   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed; the full service adds a biocide treatment for algae and lichen. With the full roof clean, if moss grows back within two years, we'll come back and remove it</li>"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li>Roofs are treated after moss removal so moss grows back slower</li>",
-   "replace": "<li>Roof moss is scraped off by hand and the tiles cleaned with low-pressure hot water, never jet washed, see <a href='/roof-cleaning-horwich/'>roof cleaning and moss removal in Horwich</a></li>"
   },
   {
    "path": "/exterior-cleaning-wigan/",
@@ -3109,32 +3591,7 @@
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
   },
   {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<li><a href='/render-cleaning-bolton/'>Render soft washing</a> from ",
-   "replace": "<li><a href='/render-cleaning-westhoughton/'>Render soft washing in Westhoughton</a> from "
-  },
-  {
    "path": "/exterior-cleaning-bury/",
-   "find": "<li>5.0 on Google from 29 reviews</li>",
-   "replace": "<li>5.0 on Google from 30 reviews</li>"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "<li>5.0 on Google from 29 reviews</li>",
-   "replace": "<li>5.0 on Google from 30 reviews</li>"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "<li>5.0 on Google from 29 reviews</li>",
-   "replace": "<li>5.0 on Google from 30 reviews</li>"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li>5.0 on Google from 29 reviews</li>",
-   "replace": "<li>5.0 on Google from 30 reviews</li>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
    "find": "<li>5.0 on Google from 29 reviews</li>",
    "replace": "<li>5.0 on Google from 30 reviews</li>"
   },
@@ -3259,86 +3716,6 @@
    "replace": "<span class='mono'>Included with a full roof clean</span>\n<h3 id='popt'>Drone roof inspection</h3>\n<p>Once your full roof clean is booked and the deposit is paid, we fly our drone over your roof to help plan the work. Gutter cleaning is from £120 for a terraced house.</p>\n<a class='btn' href='#contact' id='popgo'>Get my free quote</a>"
   },
   {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "cleaning from £135, render soft",
-   "replace": "cleaning from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with",
-   "replace": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "the method with you before work starts and sends photo and video proof when it is finished.\"}}]}]}",
-   "replace": "the method with you before work starts and send photo and video proof when it is finished.\"}}]}]}"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li>Run by director Paul Dorning, who is on site for jobs</li><li>5.0 on Google from 30 reviews</li>",
-   "replace": "<li>Director-led by Paul Dorning</li><li><a href='https://search.google.com/local/reviews?placeid=ChIJh_mN7wRVkUcRJvaN8wdmDH0' target='_blank' rel='noopener'>5.0 on Google from 30 reviews</a></li>"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": " (fascias and soffits quoted separately) from £135</li>",
-   "replace": " (soffit washing is an optional add-on) from £120</li>"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "clearing from £135, render soft",
-   "replace": "clearing from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<p>Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with ",
-   "replace": "<p>Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with "
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": " the method with you before work starts and sends photo and video proof when it is finished.</p>",
-   "replace": " the method with you before work starts and send photo and video proof when it is finished.</p>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "cleaning from £135, render soft",
-   "replace": "cleaning from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with",
-   "replace": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "the method with you before work starts and sends photo and video proof when it is finished.\"}}]}]}",
-   "replace": "the method with you before work starts and send photo and video proof when it is finished.\"}}]}]}"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<li>Run by director Paul Dorning, who is on site for jobs</li><li>5.0 on Google from 30 reviews</li>",
-   "replace": "<li>Director-led by Paul Dorning</li><li><a href='https://search.google.com/local/reviews?placeid=ChIJh_mN7wRVkUcRJvaN8wdmDH0' target='_blank' rel='noopener'>5.0 on Google from 30 reviews</a></li>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": " (fascias and soffits quoted separately) from £135</li>",
-   "replace": " (soffit washing is an optional add-on) from £120</li>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "clearing from £135, render soft",
-   "replace": "clearing from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<p>Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with ",
-   "replace": "<p>Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with "
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": " the method with you before work starts and sends photo and video proof when it is finished.</p>",
-   "replace": " the method with you before work starts and send photo and video proof when it is finished.</p>"
-  },
-  {
    "path": "/exterior-cleaning-bury/",
    "find": "cleaning from £135, render soft",
    "replace": "cleaning from £120, render soft"
@@ -3424,86 +3801,6 @@
    "replace": " the method with you before work starts and send photo and video proof when it is finished.</p>"
   },
   {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "cleaning from £135, render soft",
-   "replace": "cleaning from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with",
-   "replace": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "the method with you before work starts and sends photo and video proof when it is finished.\"}}]}]}",
-   "replace": "the method with you before work starts and send photo and video proof when it is finished.\"}}]}]}"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "<li>Run by director Paul Dorning, who is on site for jobs</li><li>5.0 on Google from 30 reviews</li>",
-   "replace": "<li>Director-led by Paul Dorning</li><li><a href='https://search.google.com/local/reviews?placeid=ChIJh_mN7wRVkUcRJvaN8wdmDH0' target='_blank' rel='noopener'>5.0 on Google from 30 reviews</a></li>"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": " (fascias and soffits quoted separately) from £135</li>",
-   "replace": " (soffit washing is an optional add-on) from £120</li>"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "clearing from £135, render soft",
-   "replace": "clearing from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "<p>Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with ",
-   "replace": "<p>Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with "
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": " the method with you before work starts and sends photo and video proof when it is finished.</p>",
-   "replace": " the method with you before work starts and send photo and video proof when it is finished.</p>"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "cleaning from £135, render soft",
-   "replace": "cleaning from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with",
-   "replace": "work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "the method with you before work starts and sends photo and video proof when it is finished.\"}}]}]}",
-   "replace": "the method with you before work starts and send photo and video proof when it is finished.\"}}]}]}"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "<li>Run by director Paul Dorning, who is on site for jobs</li><li>5.0 on Google from 30 reviews</li>",
-   "replace": "<li>Director-led by Paul Dorning</li><li><a href='https://search.google.com/local/reviews?placeid=ChIJh_mN7wRVkUcRJvaN8wdmDH0' target='_blank' rel='noopener'>5.0 on Google from 30 reviews</a></li>"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": " (fascias and soffits quoted separately) from £135</li>",
-   "replace": " (soffit washing is an optional add-on) from £120</li>"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "clearing from £135, render soft",
-   "replace": "clearing from £120, render soft"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "<p>Refresh Revive is run by director Paul Dorning, who is on site for jobs, agrees the method with ",
-   "replace": "<p>Refresh Revive is a director-led company, run by Paul Dorning. We agree the method with "
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": " the method with you before work starts and sends photo and video proof when it is finished.</p>",
-   "replace": " the method with you before work starts and send photo and video proof when it is finished.</p>"
-  },
-  {
    "path": "/",
    "find": "cleaning from £120, render soft washing from £320 and roof cleaning with moss removal",
    "replace": "cleaning from £120, render soft washing from £320 and a roof moss wash (no biocide)"
@@ -3514,56 +3811,6 @@
    "replace": "clearing from £120, render soft washing from £320 and a roof moss wash (no biocide)"
   },
   {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "cleaning from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "cleaning from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "removal</a> ",
-   "replace": "removal</a>, moss wash "
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": " hand and the tiles cleaned with low-pressure hot water,",
-   "replace": " hand,"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": " service adds",
-   "replace": " roof clean adds low-pressure hot water and"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "clearing from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "clearing from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "cleaning from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "cleaning from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "removal in Westhoughton</a> ",
-   "replace": "removal in Westhoughton</a>, moss wash "
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": " hand and the tiles cleaned",
-   "replace": " hand, never jet washed,"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": " water, never jet washed,",
-   "replace": " water on the full roof clean,"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "clearing from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "clearing from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
    "path": "/exterior-cleaning-bury/",
    "find": "cleaning from £120, render soft washing from £320, and roof cleaning with moss removal",
    "replace": "cleaning from £120, render soft washing from £320, and a roof moss wash (no biocide)"
@@ -3585,56 +3832,6 @@
   },
   {
    "path": "/exterior-cleaning-bury/",
-   "find": "clearing from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "clearing from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "cleaning from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "cleaning from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "removal</a> ",
-   "replace": "removal</a>, moss wash "
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": " hand and the tiles cleaned with low-pressure hot water,",
-   "replace": " hand,"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": " service adds",
-   "replace": " roof clean adds low-pressure hot water and"
-  },
-  {
-   "path": "/exterior-cleaning-cheshire/",
-   "find": "clearing from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "clearing from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "cleaning from £120, render soft washing from £320, and roof cleaning with moss removal",
-   "replace": "cleaning from £120, render soft washing from £320, and a roof moss wash (no biocide)"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "removal in Horwich</a> ",
-   "replace": "removal in Horwich</a>, moss wash "
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": " hand and the tiles cleaned",
-   "replace": " hand, never jet washed,"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": " water, never jet washed,",
-   "replace": " water on the full roof clean,"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
    "find": "clearing from £120, render soft washing from £320, and roof cleaning with moss removal",
    "replace": "clearing from £120, render soft washing from £320, and a roof moss wash (no biocide)"
   },
@@ -3709,16 +3906,6 @@
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
   },
   {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<a href='/driveway-cleaning-bolton/'>driveway and patio cleaning for Westhoughton homes</a>",
-   "replace": "<a href='/driveway-cleaning-westhoughton/'>driveway and patio cleaning in Westhoughton</a>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<li><a href='/driveway-cleaning-bolton/'>Driveway and patio cleaning</a> from ",
-   "replace": "<li><a href='/driveway-cleaning-westhoughton/'>Driveway and patio cleaning in Westhoughton</a> from "
-  },
-  {
    "path": "/exterior-cleaning-bury/",
    "find": "<h1>Exterior cleaning in Bury</h1><p class='lead'>Roof cleaning, render soft washing, driveway and patio cleaning, and gutter cleaning in Bury. We are based in Bolton, about 6 miles away, and cover Bury and nearby Ramsbottom and Harwood.</p>",
    "replace": "<h1>Driveway cleaning and exterior cleaning in Bury</h1><p class='lead'>Driveway cleaning in Bury starts from £150: block paving, tarmac, Indian sandstone and porcelain are cleaned with hot water and a 20-inch rotary surface cleaner, then treated. Re-sanding block paving joints is an optional extra. We also wash conservatory roofs back to clear from £110 as an add-on, clear gutters from £120 and soft wash render from £320. We are based at Nelson Mill in Bolton, about 6 miles away, and cover Bury, Ramsbottom and Harwood.</p>"
@@ -3739,26 +3926,6 @@
    "replace": "\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How much does driveway cleaning cost in Bury?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Driveway and patio cleaning in Bury starts from £150, the same as in Bolton. Block paving, tarmac, Indian sandstone and porcelain are cleaned with hot water and a 20-inch rotary surface cleaner, and treated. Re-sanding block paving joints is an optional extra. Send a photo for a free written quote, normally within one working day.\"}},{\"@type\":\"Question\",\"name\":\"Do you clean conservatory roofs in Bury?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. We wash conservatory roofs back to clear as an add-on from £110, often at the same visit as a gutter clean.\"}},"
   },
   {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "and gutter cleaning in Chorley. We are based in Bolton, about 9 miles away,",
-   "replace": "and gutter cleaning in Chorley, and conservatory roofs washed back to clear from £110 as an add-on. We are based in Bolton, about 9 miles away,"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "<h2>Why people in Chorley use us</h2>",
-   "replace": "<h2>Conservatory cleaning in Chorley</h2><p>A conservatory roof collects green algae, leaves and dirt in its ridges until it looks cloudy from inside. We wash conservatory roofs back to clear as an add-on from £110, priced in writing before we start, and many customers book it at the same visit as a <a href='/gutter-cleaning-bolton/'>gutter clean</a>. Windows, frames and sills are cleaned on the outside with pure water from a water-fed pole, so no ladder goes against your house.</p><div style='margin:20px 0'><img src='/m/p8.webp' alt='Water-fed pole cleaning a first-floor window from the ground' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p>See our <a href='/window-cleaning-bolton/'>window and conservatory cleaning page</a> for what is included.</p><h2>Why people in Chorley use us</h2>"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "<h2>Questions</h2>",
-   "replace": "<h2>Questions</h2><details><summary>Do you clean conservatories in Chorley?</summary><p>Yes. We wash conservatory roofs back to clear as an add-on from £110, and clean windows, frames and sills on the outside with pure water from a water-fed pole. Send a photo for a free written quote.</p></details>"
-  },
-  {
-   "path": "/exterior-cleaning-chorley/",
-   "find": "\"FAQPage\",\"mainEntity\":[",
-   "replace": "\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do you clean conservatories in Chorley?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. We wash conservatory roofs back to clear as an add-on from £110, and clean windows, frames and sills on the outside with pure water from a water-fed pole. Send a photo for a free written quote.\"}},"
-  },
-  {
    "path": "/",
    "find": "<li><b>Window clean, with any gutter clean</b><span>Free</span></li>\n",
    "replace": ""
@@ -3772,46 +3939,6 @@
    "path": "/driveway-cleaning-bromley-cross/",
    "find": "</style>",
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "\"telephone\":\"+447549064190\",\"areaServed\":{\"@type\":\"Place\",\"name\":\"Horwich\"}}",
-   "replace": "\"telephone\":\"+447549064190\",\"email\":\"info@refreshrevivecleaning.co.uk\",\"image\":\"https://www.refreshrevivecleaning.co.uk/m/hero.jpg\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Unit 5, Nelson Mill, Gaskell Street\",\"addressLocality\":\"Bolton\",\"postalCode\":\"BL1 2QE\",\"addressCountry\":\"GB\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":53.585261,\"longitude\":-2.440043},\"areaServed\":[{\"@type\":\"City\",\"name\":\"Horwich\"},{\"@type\":\"City\",\"name\":\"Blackrod\"},{\"@type\":\"City\",\"name\":\"Lostock\"},{\"@type\":\"City\",\"name\":\"Bolton\"},{\"@type\":\"City\",\"name\":\"Westhoughton\"}],\"priceRange\":\"From £120\",\"sameAs\":[\"https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning\",\"https://find-and-update.company-information.service.gov.uk/company/16672313\"]}"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "send photo and video proof when it is finished.\"}}]}",
-   "replace": "send photo and video proof when it is finished.\"}},{\"@type\":\"Question\",\"name\":\"How much does roof cleaning cost in Horwich?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.\"}},{\"@type\":\"Question\",\"name\":\"How much is gutter cleaning in Horwich?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.\"}},{\"@type\":\"Question\",\"name\":\"Do I need to be home?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.\"}}]}"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "<li>You get photo, video and drone proof of the finished job</li></ul>",
-   "replace": "<li>You get photo, video and drone proof of the finished job</li></ul><h2>Roof cleaning in Horwich</h2><p>Horwich sits right under Winter Hill on the edge of the West Pennine Moors, so roofs on the upper side of town, on shaded slopes and near trees stay damp for longer and go green first. Our <a href='/roof-cleaning-horwich/'>roof cleaning in Horwich</a> comes in two levels. The moss wash starts from £495 and does not include biocide. The full roof clean adds low-pressure hot water and a biocide treatment for algae and lichen, and a typical semi-detached roof comes to about £795. With the full roof clean, if moss grows back within two years, we'll come back and remove it. Thick moss is scraped off by hand and we never jet wash a roof. A gutter clean is included with both.</p><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0'><img src='/m/p62.webp' alt='Paul Dorning cleaning a slate garage roof with low-pressure hot water' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'><img src='/m/p66.webp' alt='Slate roof tiles after the moss was removed and the roof washed' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p style='margin:8px 0 0;font-size:.92em'>Our own photos: low-pressure hot water on a slate roof, and the slates once the moss was off. No jet washing.</p><h2>Gutter clearing in Horwich</h2><p>We clear gutters from the ground with a high-reach vacuum that reaches up to 40 ft, with a camera so you can see each run is clear. Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing is an optional add-on at half the gutter price. Most houses take 1 to 2 hours, and you don't need to be home. We clean gutters; we do not repair them. See <a href='/gutter-cleaning-bolton/'>gutter cleaning</a> for how it works.</p><img src='/m/p69.webp' alt='Paul Dorning clearing a garage gutter from the ground with the vacuum pole, the ladder left lying on the path' loading='lazy' style='width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin:16px 0'><h2>Where we work around Horwich</h2><p>We are based at Nelson Mill in Bolton, about 5 miles away, and work across Horwich and BL6: Lee Lane and the town centre, Chorley New Road, Middlebrook, Blackrod and Lostock, and out to <a href='/exterior-cleaning-westhoughton/'>Westhoughton</a>. There is no extra charge for Horwich.</p>"
-  },
-  {
-   "path": "/exterior-cleaning-horwich/",
-   "find": "send photo and video proof when it is finished.</p></details>",
-   "replace": "send photo and video proof when it is finished.</p></details><details><summary>How much does roof cleaning cost in Horwich?</summary><p>Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.</p></details><details><summary>How much is gutter cleaning in Horwich?</summary><p>Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.</p></details><details><summary>Do I need to be home?</summary><p>No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.</p></details>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "\"telephone\":\"+447549064190\",\"areaServed\":{\"@type\":\"Place\",\"name\":\"Westhoughton\"}}",
-   "replace": "\"telephone\":\"+447549064190\",\"email\":\"info@refreshrevivecleaning.co.uk\",\"image\":\"https://www.refreshrevivecleaning.co.uk/m/hero.jpg\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Unit 5, Nelson Mill, Gaskell Street\",\"addressLocality\":\"Bolton\",\"postalCode\":\"BL1 2QE\",\"addressCountry\":\"GB\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":53.585261,\"longitude\":-2.440043},\"areaServed\":[{\"@type\":\"City\",\"name\":\"Westhoughton\"},{\"@type\":\"City\",\"name\":\"Daisy Hill\"},{\"@type\":\"City\",\"name\":\"Wingates\"},{\"@type\":\"City\",\"name\":\"Over Hulton\"},{\"@type\":\"City\",\"name\":\"Bolton\"},{\"@type\":\"City\",\"name\":\"Horwich\"}],\"priceRange\":\"From £120\",\"sameAs\":[\"https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning\",\"https://find-and-update.company-information.service.gov.uk/company/16672313\"]}"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "send photo and video proof when it is finished.\"}}]}",
-   "replace": "send photo and video proof when it is finished.\"}},{\"@type\":\"Question\",\"name\":\"How much does roof cleaning cost in Westhoughton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.\"}},{\"@type\":\"Question\",\"name\":\"How much is gutter cleaning in Westhoughton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.\"}},{\"@type\":\"Question\",\"name\":\"Do I need to be home?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.\"}}]}"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "<li>You get photo, video and drone proof of the finished job</li></ul>",
-   "replace": "<li>You get photo, video and drone proof of the finished job</li></ul><h2>Roof cleaning in Westhoughton</h2><p>Westhoughton sits on raised ground about 4 miles south-west of Bolton, and weather coming across that open ground keeps roofs damp. North-facing slopes, roofs in shade and houses with trees close by go green first. Our <a href='/roof-cleaning-westhoughton/'>roof cleaning in Westhoughton</a> comes in two levels. The moss wash starts from £495 and does not include biocide. The full roof clean adds low-pressure hot water and a biocide treatment for algae and lichen, and a typical semi-detached roof comes to about £795. With the full roof clean, if moss grows back within two years, we'll come back and remove it. Thick moss is scraped off by hand and we never jet wash a roof. A gutter clean is included with both.</p><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0'><img src='/m/p62.webp' alt='Paul Dorning cleaning a slate garage roof with low-pressure hot water' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'><img src='/m/p66.webp' alt='Slate roof tiles after the moss was removed and the roof washed' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p style='margin:8px 0 0;font-size:.92em'>Our own photos: low-pressure hot water on a slate roof, and the slates once the moss was off. No jet washing.</p><h2>Gutter clearing in Westhoughton</h2><p>We clear gutters from the ground with a high-reach vacuum that reaches up to 40 ft, with a camera so you can see each run is clear. Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing is an optional add-on at half the gutter price. Most houses take 1 to 2 hours, and you don't need to be home. We clean gutters; we do not repair them. See <a href='/gutter-cleaning-bolton/'>gutter cleaning</a> for how it works.</p><img src='/m/p69.webp' alt='Paul Dorning clearing a garage gutter from the ground with the vacuum pole, the ladder left lying on the path' loading='lazy' style='width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin:16px 0'><h2>Where we work around Westhoughton</h2><p>We are based at Nelson Mill in Bolton, about 5 miles away, and work across Westhoughton and BL5: the town centre and Market Street, Daisy Hill, Wingates, White Horse, Chequerbent, Hart Common, Over Hulton and Hunger Hill, and on to <a href='/exterior-cleaning-horwich/'>Horwich</a>. There is no extra charge for Westhoughton.</p>"
-  },
-  {
-   "path": "/exterior-cleaning-westhoughton/",
-   "find": "send photo and video proof when it is finished.</p></details>",
-   "replace": "send photo and video proof when it is finished.</p></details><details><summary>How much does roof cleaning cost in Westhoughton?</summary><p>Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.</p></details><details><summary>How much is gutter cleaning in Westhoughton?</summary><p>Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.</p></details><details><summary>Do I need to be home?</summary><p>No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.</p></details>"
   },
   {
    "path": "/",
