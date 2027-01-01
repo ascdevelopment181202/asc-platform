@@ -2,15 +2,15 @@
  "version": "2026-12-10",
  "indexnow": "c23bb1cf555a5f8669d41f408f894c26",
  "lastmod": {
-  "/": "2026-12-28",
+  "/": "2027-01-01",
   "/roof-cleaning-bolton/": "2026-12-30",
   "/render-cleaning-bolton/": "2026-12-26",
   "/driveway-cleaning-bolton/": "2026-12-28",
   "/gutter-cleaning-bolton/": "2026-12-31",
   "/window-cleaning-bolton/": "2026-12-25",
   "/commercial-exterior-cleaning/": "2026-12-24",
-  "/exterior-cleaning-horwich/": "2026-12-28",
-  "/exterior-cleaning-westhoughton/": "2026-12-28",
+  "/exterior-cleaning-horwich/": "2027-01-01",
+  "/exterior-cleaning-westhoughton/": "2027-01-01",
   "/exterior-cleaning-bury/": "2026-12-28",
   "/exterior-cleaning-wigan/": "2026-12-28",
   "/exterior-cleaning-chorley/": "2026-12-28",
@@ -3772,6 +3772,51 @@
    "path": "/driveway-cleaning-bromley-cross/",
    "find": "</style>",
    "replace": "/* WhatsApp button */.wafab{position:fixed;right:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#0b2e1a;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px -12px rgba(11,46,26,.55)}.wafab:hover{background:#1fbe5b}.wafab svg{width:26px;height:26px;flex:none;fill:#0b2e1a}@media(max-width:700px){.wafab{right:14px;bottom:80px;padding:13px}.wafab span{display:none}}</style>"
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "\"telephone\":\"+447549064190\",\"areaServed\":{\"@type\":\"Place\",\"name\":\"Horwich\"}}",
+   "replace": "\"telephone\":\"+447549064190\",\"email\":\"info@refreshrevivecleaning.co.uk\",\"image\":\"https://www.refreshrevivecleaning.co.uk/m/hero.jpg\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Unit 5, Nelson Mill, Gaskell Street\",\"addressLocality\":\"Bolton\",\"postalCode\":\"BL1 2QE\",\"addressCountry\":\"GB\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":53.585261,\"longitude\":-2.440043},\"areaServed\":[{\"@type\":\"City\",\"name\":\"Horwich\"},{\"@type\":\"City\",\"name\":\"Blackrod\"},{\"@type\":\"City\",\"name\":\"Lostock\"},{\"@type\":\"City\",\"name\":\"Bolton\"},{\"@type\":\"City\",\"name\":\"Westhoughton\"}],\"priceRange\":\"From £120\",\"sameAs\":[\"https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning\",\"https://find-and-update.company-information.service.gov.uk/company/16672313\"]}"
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "send photo and video proof when it is finished.\"}}]}",
+   "replace": "send photo and video proof when it is finished.\"}},{\"@type\":\"Question\",\"name\":\"How much does roof cleaning cost in Horwich?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.\"}},{\"@type\":\"Question\",\"name\":\"How much is gutter cleaning in Horwich?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.\"}},{\"@type\":\"Question\",\"name\":\"Do I need to be home?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.\"}}]}"
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "<li>You get photo, video and drone proof of the finished job</li></ul>",
+   "replace": "<li>You get photo, video and drone proof of the finished job</li></ul><h2>Roof cleaning in Horwich</h2><p>Horwich sits right under Winter Hill on the edge of the West Pennine Moors, so roofs on the upper side of town, on shaded slopes and near trees stay damp for longer and go green first. Our <a href='/roof-cleaning-horwich/'>roof cleaning in Horwich</a> comes in two levels. The moss wash starts from £495 and does not include biocide. The full roof clean adds low-pressure hot water and a biocide treatment for algae and lichen, and a typical semi-detached roof comes to about £795. With the full roof clean, if moss grows back within two years, we'll come back and remove it. Thick moss is scraped off by hand and we never jet wash a roof. A gutter clean is included with both.</p><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0'><img src='/m/p62.webp' alt='Paul Dorning cleaning a slate garage roof with low-pressure hot water' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'><img src='/m/p66.webp' alt='Slate roof tiles after the moss was removed and the roof washed' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p style='margin:8px 0 0;font-size:.92em'>Our own photos: low-pressure hot water on a slate roof, and the slates once the moss was off. No jet washing.</p><h2>Gutter clearing in Horwich</h2><p>We clear gutters from the ground with a high-reach vacuum that reaches up to 40 ft, with a camera so you can see each run is clear. Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing is an optional add-on at half the gutter price. Most houses take 1 to 2 hours, and you don't need to be home. We clean gutters; we do not repair them. See <a href='/gutter-cleaning-bolton/'>gutter cleaning</a> for how it works.</p><img src='/m/p69.webp' alt='Paul Dorning clearing a garage gutter from the ground with the vacuum pole, the ladder left lying on the path' loading='lazy' style='width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin:16px 0'><h2>Where we work around Horwich</h2><p>We are based at Nelson Mill in Bolton, about 5 miles away, and work across Horwich and BL6: Lee Lane and the town centre, Chorley New Road, Middlebrook, Blackrod and Lostock, and out to <a href='/exterior-cleaning-westhoughton/'>Westhoughton</a>. There is no extra charge for Horwich.</p>"
+  },
+  {
+   "path": "/exterior-cleaning-horwich/",
+   "find": "send photo and video proof when it is finished.</p></details>",
+   "replace": "send photo and video proof when it is finished.</p></details><details><summary>How much does roof cleaning cost in Horwich?</summary><p>Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.</p></details><details><summary>How much is gutter cleaning in Horwich?</summary><p>Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.</p></details><details><summary>Do I need to be home?</summary><p>No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.</p></details>"
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "\"telephone\":\"+447549064190\",\"areaServed\":{\"@type\":\"Place\",\"name\":\"Westhoughton\"}}",
+   "replace": "\"telephone\":\"+447549064190\",\"email\":\"info@refreshrevivecleaning.co.uk\",\"image\":\"https://www.refreshrevivecleaning.co.uk/m/hero.jpg\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Unit 5, Nelson Mill, Gaskell Street\",\"addressLocality\":\"Bolton\",\"postalCode\":\"BL1 2QE\",\"addressCountry\":\"GB\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":53.585261,\"longitude\":-2.440043},\"areaServed\":[{\"@type\":\"City\",\"name\":\"Westhoughton\"},{\"@type\":\"City\",\"name\":\"Daisy Hill\"},{\"@type\":\"City\",\"name\":\"Wingates\"},{\"@type\":\"City\",\"name\":\"Over Hulton\"},{\"@type\":\"City\",\"name\":\"Bolton\"},{\"@type\":\"City\",\"name\":\"Horwich\"}],\"priceRange\":\"From £120\",\"sameAs\":[\"https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning\",\"https://find-and-update.company-information.service.gov.uk/company/16672313\"]}"
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "send photo and video proof when it is finished.\"}}]}",
+   "replace": "send photo and video proof when it is finished.\"}},{\"@type\":\"Question\",\"name\":\"How much does roof cleaning cost in Westhoughton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.\"}},{\"@type\":\"Question\",\"name\":\"How much is gutter cleaning in Westhoughton?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.\"}},{\"@type\":\"Question\",\"name\":\"Do I need to be home?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.\"}}]}"
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "<li>You get photo, video and drone proof of the finished job</li></ul>",
+   "replace": "<li>You get photo, video and drone proof of the finished job</li></ul><h2>Roof cleaning in Westhoughton</h2><p>Westhoughton sits on raised ground about 4 miles south-west of Bolton, and weather coming across that open ground keeps roofs damp. North-facing slopes, roofs in shade and houses with trees close by go green first. Our <a href='/roof-cleaning-westhoughton/'>roof cleaning in Westhoughton</a> comes in two levels. The moss wash starts from £495 and does not include biocide. The full roof clean adds low-pressure hot water and a biocide treatment for algae and lichen, and a typical semi-detached roof comes to about £795. With the full roof clean, if moss grows back within two years, we'll come back and remove it. Thick moss is scraped off by hand and we never jet wash a roof. A gutter clean is included with both.</p><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0'><img src='/m/p62.webp' alt='Paul Dorning cleaning a slate garage roof with low-pressure hot water' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'><img src='/m/p66.webp' alt='Slate roof tiles after the moss was removed and the roof washed' loading='lazy' style='width:100%;height:auto;border-radius:14px;display:block'></div><p style='margin:8px 0 0;font-size:.92em'>Our own photos: low-pressure hot water on a slate roof, and the slates once the moss was off. No jet washing.</p><h2>Gutter clearing in Westhoughton</h2><p>We clear gutters from the ground with a high-reach vacuum that reaches up to 40 ft, with a camera so you can see each run is clear. Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing is an optional add-on at half the gutter price. Most houses take 1 to 2 hours, and you don't need to be home. We clean gutters; we do not repair them. See <a href='/gutter-cleaning-bolton/'>gutter cleaning</a> for how it works.</p><img src='/m/p69.webp' alt='Paul Dorning clearing a garage gutter from the ground with the vacuum pole, the ladder left lying on the path' loading='lazy' style='width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin:16px 0'><h2>Where we work around Westhoughton</h2><p>We are based at Nelson Mill in Bolton, about 5 miles away, and work across Westhoughton and BL5: the town centre and Market Street, Daisy Hill, Wingates, White Horse, Chequerbent, Hart Common, Over Hulton and Hunger Hill, and on to <a href='/exterior-cleaning-horwich/'>Horwich</a>. There is no extra charge for Westhoughton.</p>"
+  },
+  {
+   "path": "/exterior-cleaning-westhoughton/",
+   "find": "send photo and video proof when it is finished.</p></details>",
+   "replace": "send photo and video proof when it is finished.</p></details><details><summary>How much does roof cleaning cost in Westhoughton?</summary><p>Our moss wash starts from £495 and does not include biocide. A typical semi-detached roof with the full roof clean comes to about £795. We measure your roof on Google Earth before we price it, and the quote is free and in writing.</p></details><details><summary>How much is gutter cleaning in Westhoughton?</summary><p>Guide prices are £120 for a terraced house, £180 for a semi-detached and £240 for a detached house, confirmed once we have seen photos. Soffit washing can be added at half the gutter price.</p></details><details><summary>Do I need to be home?</summary><p>No. You don't need to be home while we work. For a roof clean we just need an outside tap. You get before and after photos of the finished job.</p></details>"
+  },
+  {
+   "path": "/",
+   "find": "\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":53.5846,\"longitude\":-2.437}",
+   "replace": "\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":53.585261,\"longitude\":-2.440043},\"sameAs\":[\"https://www.myjobquote.co.uk/t/refresh-revive-exterior-cleaning\", \"https://find-and-update.company-information.service.gov.uk/company/16672313\"]"
   }
  ]
 }
