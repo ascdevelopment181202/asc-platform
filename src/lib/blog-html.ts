@@ -4,6 +4,7 @@ export type BlogPost = { slug: string; title: string; description: string; body_
 
 export type BlogSite = {
   business: string;
+  brand?: string; // short name for the end of page titles; the business name when empty
   siteUrl: string; // canonical origin of the client's site
   token: string; // tracking token, for visit counts
   appUrl: string;
@@ -107,7 +108,7 @@ const org = (site: BlogSite) => ({ "@type": "Organization", "@id": `${site.siteU
 
 export function renderIndex(site: BlogSite, posts: BlogPost[]): string {
   const canonical = `${site.siteUrl}/blog`;
-  const title = `Blog | ${site.business}`;
+  const title = `Blog | ${site.brand || site.business}`;
   const description = `Advice, guides and recent jobs from ${site.business}${site.area ? `, ${site.area}` : ""}.`;
   const items = posts.length
     ? posts.map((p) => `<li><a href="/blog/${esc(p.slug)}"><b>${esc(p.title)}</b><span>${esc(p.description)}</span><small>${dateLabel(p.published_at)} · ${readMins(p.body_html)} min read</small></a></li>`).join("")
@@ -125,7 +126,7 @@ export function renderPost(site: BlogSite, post: BlogPost, more: BlogPost[]): st
   const canonical = `${site.siteUrl}/blog/${post.slug}`;
   const others = more.filter((m) => m.slug !== post.slug).slice(0, 3);
   return shell(site, {
-    title: `${post.title} | ${site.business}`,
+    title: `${post.title} | ${site.brand || site.business}`,
     description: post.description,
     canonical,
     schema: [

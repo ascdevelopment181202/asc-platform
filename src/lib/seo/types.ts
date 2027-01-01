@@ -73,6 +73,8 @@ export type GridConfig = {
 export type BlogConfig = {
   enabled?: boolean;
   siteUrl?: string; // "https://refreshrevivecleaning.co.uk", no trailing slash
+  brand?: string; // short name for page titles, e.g. "Refresh Revive"
+  serviceLinks?: string[]; // "Roof cleaning: /roof-cleaning-bolton/"; each new post links to the best match
   days?: number[]; // 1 = Monday ... 7 = Sunday; default Monday and Thursday
   hour?: number; // UK hour posts go live; default 7
   theme?: { ink?: string; accent?: string; paper?: string; logo?: string; font?: string; fontUrl?: string };
