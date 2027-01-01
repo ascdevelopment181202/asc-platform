@@ -3821,7 +3821,7 @@
   {
    "path": "/",
    "find": "<span class='eb'>Exterior cleaning · Bolton &amp; the North West</span>\n<h1 class='h1'><span><i>Clean.</i></span><span><i>Restored.</i></span><span><i><em>Revived.</em></i></span></h1>",
-   "replace": "<h1 class='eb' style='margin:0'>Exterior cleaning in Bolton &amp; the North West</h1>\n<p class='h1'><span><i>Clean.</i></span><span><i>Restored.</i></span><span><i><em>Revived.</em></i></span></p>"
+   "replace": "<h1 class='eb' style='margin:0;letter-spacing:min(.08em,.1vw)'>Exterior cleaning in Bolton &amp; the North West</h1>\n<p class='h1'><span><i>Clean.</i></span><span><i>Restored.</i></span><span><i><em>Revived.</em></i></span></p>"
   }
  ]
 }
